@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F5F1E8,#0F1419);--panel:light-dark(#FFFDF8,#161B22);--line:light-dark(#DDD5C3,#2A323D);--ink:light-dark(#1A1F26,#ECE7DA);--mute:light-dark(#5F6672,#8B94A3);--gold:light-dark(#9A7414,#C9A227);--gold2:light-dark(#B8892A,#E3C158);--up:light-dark(#21784F,#4FAE7E);--down:light-dark(#B4432C,#D9634A);--field:light-dark(#FFFFFF,#0F1419)}
+:root{color-scheme:light dark;--bg:light-dark(#F5F1E8,#0F1419);--panel:light-dark(#FFFDF8,#161B22);--line:light-dark(#DDD5C3,#2A323D);--ink:light-dark(#1A1F26,#ECE7DA);--mute:light-dark(#5F6672,#8B94A3);--gold:light-dark(#9A7414,#C9A227);--gold2:light-dark(#B8892A,#E3C158);--up:light-dark(#21784F,#4FAE7E);--down:light-dark(#B4432C,#D9634A);--field:light-dark(#FFFFFF,#0F1419);--blue:light-dark(#2A689C,#8DBDEB);--c1:light-dark(#9A7414,#B8921F);--c2:light-dark(#2A689C,#4A8FD0);--c3:light-dark(#B4432C,#D9634A);--c4:light-dark(#21784F,#2F9E75)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -82,7 +82,7 @@ label span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
         <text x="85" y="114" text-anchor="middle" font-size="12" fill="var(--mute)">of FIRE number</text>
       </svg>
       <div>
-        <div class="t">At your current pace you reach FIRE</div>
+        <div class="t">With tax and setbacks, you reach FIRE</div>
         <div class="f" id="fireWhen">—</div>
         <div class="t" id="fireSub"></div>
       </div>
@@ -120,7 +120,7 @@ main section:first-of-type,main section[data-tab]{border-top:0}
 </div></nav>
 
 <style>
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
 .fgrid label.ck{display:flex;gap:10px;align-items:center;align-self:end;min-height:44px}
 .fgrid label.ck input{width:22px;min-height:22px;height:22px}
 .fgrid label.ck span{display:inline;margin:0;font-size:15px;color:var(--ink)}
@@ -134,7 +134,71 @@ main section:first-of-type,main section[data-tab]{border-top:0}
 .out.key .v{color:var(--gold)}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
 .tiers div{font-size:13px;color:var(--mute)}.tiers b{display:block;color:var(--ink);font-weight:500}
-#proj{width:100%;height:280px;display:block}
+.vd{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(25px,3.4vw,32px);line-height:1.2;margin:8px 0 10px;text-wrap:balance}.vd em{font-style:normal;color:var(--gold)}
+.vs{margin:0 0 6px;max-width:70ch;font-size:16px;color:var(--mute)}.vs b{color:var(--blue);font-weight:600}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hero2{display:grid;gap:18px;margin-bottom:12px}
+.h2top{display:none;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}.h2top .big{font-size:76px;color:var(--gold);line-height:.95}.h2top b{display:block;font-size:18px;font-weight:600;line-height:1.25}.h2top span{font-size:14px;color:var(--mute)}
+.tl{position:relative;height:74px;margin:0 6px}.tl .rail{position:absolute;left:0;right:0;top:33px;height:8px;border-radius:4px;background:var(--line)}
+.tl .band{position:absolute;top:27px;height:20px;border-radius:10px;background:var(--gold);opacity:.28}.tl .fill{position:absolute;left:0;top:33px;height:8px;border-radius:4px;background:var(--gold)}
+.tl .pt{position:absolute;top:28px;width:18px;height:18px;margin-left:-9px;border-radius:9px;border:2px solid var(--panel)}
+.tl .lb{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600}
+.meter{display:grid;gap:6px}.meter div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:14px}.meter div:first-child span{color:var(--mute)}
+.meter .bar{height:14px;border-radius:7px}.meter .bar i{border-radius:7px 0 0 7px}
+.nearB{width:100%}
+.nudge{width:100%;border-color:var(--gold);font-weight:600;font-size:15px}
+.ptabs,#tilesBox,.shf{display:none}
+.more{font-size:14px;min-height:44px;padding:6px 12px;color:var(--gold);background:transparent;display:none}
+.read{min-height:22px;font-size:14px;color:var(--mute);margin-bottom:4px}.read b{color:var(--ink);font-weight:600}
+#projBox{touch-action:pan-y}#cross{position:absolute;top:60px;bottom:50px;width:1px;background:var(--ink);opacity:.5;pointer-events:none}
+.sw .eb{display:block;height:8px;border-radius:0 4px 4px 0;margin-top:6px;min-width:3px;background:var(--line)}.sw[aria-pressed=true] .eb.b{background:var(--down)}.sw[aria-pressed=true] .eb.g,.sw .eb.g2{background:var(--up)}.sw[aria-pressed=false] .eb{opacity:.45}.sw[aria-pressed=false] .eb.b{background:var(--down)}
+.sw svg,.tile svg,#stackC svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sw svg{color:var(--mute)}
+.two2{display:grid;gap:10px;margin:12px 0}.two2 .r{display:grid;gap:4px;font-size:14px}.two2 .r div:first-child{display:flex;justify-content:space-between}.two2 .r span{color:var(--mute)}
+.stk{display:flex;gap:2px;height:26px}.stk i{display:block;height:100%;min-width:3px}.stk i:last-child{border-radius:0 5px 5px 0}
+.sk{display:grid;gap:6px;font-size:14px;margin:10px 0}.sk div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center}.sk i{width:12px;height:12px;border-radius:3px}
+.how summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+@media(max-width:820px){
+ #vd,#vRange,#vNeed,#modeNote,.lnote,#basis,.out.dk,#fire>h2{display:none}
+ .h2top{display:grid}
+ .ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px;position:sticky;top:6px;z-index:15}
+ .ptabs button{border:0;background:transparent;padding:6px 2px;font-size:14px;font-weight:600;color:var(--mute);border-radius:9px}.ptabs button[aria-pressed=true]{background:var(--gold);color:light-dark(#fff,#14110A)}
+ #fire:not([data-pv=path]) .p-path,#fire:not([data-pv=life]) .p-life,#fire:not([data-pv=if]) .p-if,#fire:not([data-pv=sum]) .p-sum{display:none!important}
+ #fire .pgrid{margin-top:0}.pcol:not(:has(.p-if)){gap:0}#fire[data-pv=path] .pgrid,#fire[data-pv=life] .pgrid{display:none}#fire[data-pv=sum] .pgrid,#fire[data-pv=sum] .pcol{gap:0}
+ .more{display:block}#fire:not(.exp) .sw small{display:none}
+ .sw{min-height:60px}
+ #tilesBox{display:block}.tprog{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px;font-size:14px}.tprog b{font-weight:600}
+ .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+ .tile{display:grid;gap:4px;justify-items:start;text-align:start;padding:14px;min-height:104px;border-radius:14px;border:1px dashed var(--mute);background:transparent}
+ .tile b{font-size:15px;font-weight:600;line-height:1.25}.tile span{font-size:13px;color:var(--mute);line-height:1.3}.tile svg{width:26px;height:26px;color:var(--mute)}
+ .tile.on{border:1px solid var(--line);background:var(--panel)}.tile.on svg{color:var(--gold)}.tile.on span{color:var(--ink)}
+ #lifeBox{margin:0}#lifeBox>summary{display:none}
+ #sheet{display:none;position:fixed;inset:0;z-index:45;background:rgba(5,8,12,.6);align-items:flex-end}#sheet.on{display:flex}
+ .shb{width:100%;max-height:85dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--bg);border-radius:18px 18px 0 0;border-top:1px solid var(--line)}
+ #life{overflow:auto;padding:10px 18px 14px}#life .lf{display:none;border:0}#life .lf.cur{display:block}#life .lf .q b{font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.2}
+ .shf{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+ #fire .legend{gap:4px 18px}
+ #fire:not([data-pv=path]) .hero2>:not(.h2top){display:none}#fire[data-pv=if] .hero2>.nearB{display:block}#fire[data-pv=if] .hero2{gap:10px}#fire:not([data-pv=path]) .hero2{padding:10px 16px}#fire:not([data-pv=path]) .h2top .big{font-size:46px}#fire:not([data-pv=path]) .h2top b{font-size:16px}
+ #fire[data-pv=if] .hero2{position:sticky;top:6px;z-index:15;box-shadow:0 6px 18px rgba(0,0,0,.35)}#fire[data-pv=if] .ptabs{position:static}
+}
+.assume{margin-bottom:12px}
+.lf{border-top:1px solid var(--line);padding:12px 0}.lf:first-child{border-top:0}
+.lf .q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:6px 14px;align-items:center}.lf .q b{font-weight:600;font-size:15px}
+.lf .fgrid{margin-top:10px}.lf .say{margin:8px 0 0;font-size:14px;color:var(--mute)}.lf .say b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.lf .q{grid-template-columns:minmax(0,1fr)}}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px;margin:8px 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.bd span{color:var(--mute)}.bd b{font-weight:500;text-align:end}.bd .t{color:var(--ink);font-weight:600}
+.pcard h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:21px;line-height:1.2;margin:0}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;background:transparent;font-size:14px;font-weight:600;padding:8px 14px}.seg button[aria-pressed=true]{background:var(--gold);color:light-dark(#fff,#14110A)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px;margin-top:12px;align-items:start}
+.pcol{display:grid;gap:12px}.outs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.sw{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;text-align:start}
+.sw i{flex:none;width:40px;height:24px;border-radius:12px;padding:3px;background:light-dark(#A9AEB6,#3A4350)}.sw i::before{content:"";display:block;width:18px;height:18px;border-radius:9px;background:#fff}
+.sw[aria-pressed=true] i{background:var(--gold)}.sw[aria-pressed=true] i::before{margin-left:16px}
+.sw span{flex:1}.sw b{display:block;font-size:15px;font-weight:600;line-height:1.3}.sw small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+.sw em{flex:none;font-style:normal;font-size:14px;font-weight:600;white-space:nowrap;color:var(--mute)}.sw em.up{color:var(--up)}.sw em.down{color:var(--down)}
+#projBox{position:relative;height:350px}#proj{position:absolute;inset:0;width:100%;height:350px;display:block;overflow:visible}
+#projL div{position:absolute;white-space:pre;line-height:1.25;font-size:14px;font-weight:600}#projL .ax{font-size:12px;font-weight:400;color:var(--mute)}
+.legend b{font-weight:400}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
 .legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px;background:var(--gold)}
 .legend i.t{background:var(--mute)}
@@ -142,7 +206,11 @@ main section:first-of-type,main section[data-tab]{border-top:0}
 <main class="wrap">
 <section id="fire" data-tab="plan">
   <h2>FIRE plan</h2>
-  <p class="lede">Your FIRE number is the corpus whose yearly withdrawal, at your safe withdrawal rate, covers your expenses. Both the target and your corpus grow each month in this model, so the date accounts for inflation and your step-up SIP.</p>
+  <p class="vd" id="vd"></p>
+  <p class="vs" id="vRange"></p>
+  <p class="vs" id="vNeed" style="margin-bottom:18px"></p>
+  <div class="pcard hero2" id="hero2"></div>
+  <div class="ptabs" role="group" aria-label="Parts of your plan"><button type="button" data-pv="path" aria-pressed="true">Path</button><button type="button" data-pv="life" aria-pressed="false">My life</button><button type="button" data-pv="if" aria-pressed="false">What if</button><button type="button" data-pv="sum" aria-pressed="false">Total</button></div>
   <style>
   .assume summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
   .assume summary::-webkit-details-marker{display:none}
@@ -151,14 +219,17 @@ main section:first-of-type,main section[data-tab]{border-top:0}
   .assume[open] summary::after{content:"Done"}
   .assume[open] summary{margin-bottom:14px}
   </style>
-  <details class="assume" id="assume"><summary><b>Your numbers</b><span id="assumeSum"></span></summary>
+  <div class="p-life" id="tilesBox"><div class="tprog"><b id="tileN"></b><div class="bar"><i id="tileBar"></i></div></div><div class="tiles" id="tiles"></div></div>
+  <details class="assume p-life" id="assume"><summary><b>Your numbers</b><span id="assumeSum"></span></summary>
   <div class="fgrid">
     <label><span>Your age</span><input id="f_age" type="number" inputmode="decimal" min="16" max="80" step="1"></label>
     <label><span>Retire by age</span><input id="f_retire" type="number" inputmode="decimal" min="20" max="80" step="1"></label>
     <label><span>Monthly expenses (₹, today)</span><input id="f_exp" type="number" inputmode="decimal" min="0" step="1000"></label>
     <label><span>Monthly investment (₹)</span><input id="f_sip" type="number" inputmode="decimal" min="0" step="1000"></label>
     <label><span>Yearly step-up (%)</span><input id="f_step" type="number" inputmode="decimal" min="0" max="50" step="1"></label>
-    <label><span>Expected return (%/yr)</span><input id="f_ret" type="number" inputmode="decimal" min="0" max="30" step="0.5"></label>
+    <label><span>Shares and funds grow (%/yr)</span><input id="f_eq" type="number" inputmode="decimal" min="0" max="30" step="0.5"></label>
+    <label><span>FDs and bonds earn (%/yr)</span><input id="f_fd" type="number" inputmode="decimal" min="0" max="20" step="0.25"></label>
+    <label><span>Return on goal savings (%/yr)</span><input id="f_ret" type="number" inputmode="decimal" min="0" max="30" step="0.5"></label>
     <label><span>Inflation (%/yr)</span><input id="f_infl" type="number" inputmode="decimal" min="0" max="20" step="0.5"></label>
     <label><span>Safe withdrawal rate (%)</span><input id="f_swr" type="number" inputmode="decimal" min="1" max="10" step="0.25"></label>
     <label class="ck"><input id="f_recv" type="checkbox"><span>Count money owed to me</span></label>
@@ -166,15 +237,30 @@ main section:first-of-type,main section[data-tab]{border-top:0}
   <p class="note" id="sampleNote">Age and monthly expenses are placeholders until you change them.</p>
   </details>
 
-  <div class="outs">
-    <div class="out key"><div class="k">FIRE number in today's money</div><div class="v num" id="oNum">—</div><div class="s" id="oNumS"></div>
-      <div class="tiers"><div>Lean (70%)<b class="num" id="oLean">—</b></div><div>Regular<b class="num" id="oReg">—</b></div><div>Fat (150%)<b class="num" id="oFat">—</b></div></div></div>
-    <div class="out"><div class="k">Monthly investment needed to retire by your target age</div><div class="v num" id="oSip">—</div><div class="s" id="oSipS"></div></div>
-    <div class="out"><div class="k">Coast FIRE today</div><div class="v num" id="oCoast">—</div><div class="s" id="oCoastS"></div></div>
+  <details class="assume life p-life" id="lifeBox" open><summary><b>Your life</b><span id="lifeSum"></span></summary>
+    <p class="note lnote" style="margin:0 0 10px">Your FIRE number and path use these answers. Until you answer, tax on interest, a home and big expenses aren't counted, and hospital bills count in full.</p>
+    <div id="sheet"><div class="shb"><div id="life"></div><div class="shf"><button type="button" id="shX">Close</button><button type="button" class="pri" id="shN">Next</button></div></div></div>
+  </details>
+  <div class="pcard p-path">
+    <div class="phead"><h3>Two paths to your goal</h3><div class="seg" role="group" aria-label="Show amounts in"><button type="button" id="mToday" aria-pressed="true">Today's money</button><button type="button" id="mFuture" aria-pressed="false">Future rupees</button></div></div>
+    <p class="note" id="modeNote" style="margin:6px 0 10px"></p>
+    <div class="read" id="read" aria-live="polite"></div>
+    <div id="projBox"><svg id="proj" role="img" aria-label="Projected savings against your FIRE goal by age"></svg><div id="projL" aria-hidden="true"></div><div id="cross" hidden></div></div>
+    <div class="legend"><span><i></i><b id="lgNow"></b></span><span><i style="background:var(--blue)"></i><b id="lgNeed"></b></span><span><i class="t"></i><b id="lgGoal"></b></span></div>
   </div>
-
-  <svg id="proj" role="img" aria-label="Projected corpus against FIRE target by age"></svg>
-  <div class="legend"><span><i></i>Projected corpus</span><span><i class="t"></i>FIRE target (grows with inflation)</span></div>
+  <div class="pgrid">
+    <div class="pcard p-if"><div class="phead"><h3>What pushes it later</h3><button type="button" class="more" id="moreBtn" aria-pressed="false">Explain these</button></div><p class="note" id="basis" style="margin:4px 0 8px"></p><div id="risks"></div></div>
+    <div class="pcol">
+      <div class="pcard p-if"><h3>What brings it closer</h3><p class="note lnote" style="margin:4px 0 8px">Switch these on to compare. They are what-ifs, not advice, and they aren't saved.</p><div id="levers"></div></div>
+      <div class="outs2 p-sum">
+        <div class="out" style="grid-column:1/-1"><div class="k" id="oNumK">Your FIRE number</div><div class="v num" id="oNum">—</div><div id="stackC"></div><details class="how"><summary>See how it adds up</summary><div id="build"></div><div class="s" id="oNumS"></div></details>
+          <div class="tiers" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div>Lean (70%)<b class="num" id="oLean">—</b></div><div>Fat (150%)<b class="num" id="oFat">—</b></div></div></div>
+        <div class="out dk"><div class="k">If you keep going as you are</div><div class="v num" id="oNow" style="color:var(--gold)">—</div><div class="s" id="oNowS"></div></div>
+        <div class="out dk"><div class="k" id="oSipK">To retire by your target age</div><div class="v num" id="oSip" style="color:var(--blue)">—</div><div class="s" id="oSipS"></div></div>
+        <div class="out"><div class="k">To stop investing today (Coast FIRE)</div><div class="v num" id="oCoast">—</div><div class="s" id="oCoastS"></div></div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <style>
@@ -196,7 +282,7 @@ main section:first-of-type,main section[data-tab]{border-top:0}
 .card .st{font-size:14px;font-weight:500}
 .card .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
 .card .chk input{width:22px;height:22px;min-height:22px}
-.gapbox{margin-top:22px;border:1px solid var(--gold);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:center}
+.gapbox[hidden]{display:none}.gapbox{margin-top:22px;border:1px solid var(--gold);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:center}
 @media(max-width:700px){.gapbox{grid-template-columns:minmax(0,1fr)}}
 .gapbox .big2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,34px)}
 .stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:6px 0 10px}
@@ -300,7 +386,7 @@ h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:34px 0
 </section>
 
 <section data-tab="home" style="font-size:13px;color:var(--mute)">
-  <p>Projections assume steady returns and inflation, which real markets never give. Use them to plan, not as financial advice. Your data lives in your own Supabase project, behind your login.</p>
+  <p>Projections use average returns, today's tax rates and example setbacks. Real life will differ. Use them to plan, not as financial advice. Your data lives in your own Supabase project, behind your login.</p>
 </section>
 </main>
 <style>
@@ -332,6 +418,29 @@ h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:34px 0
 .rv span{color:var(--mute)}
 .wfoot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
 </style>
+<style>
+#near{position:fixed;inset:0;z-index:48;background:rgba(5,8,12,.6);display:none;align-items:center;justify-content:center;padding:14px}#near.on{display:flex}
+.nb{background:var(--bg);border:1px solid var(--line);border-radius:18px;width:min(620px,100%);max-height:calc(100dvh - 28px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.nh{padding:16px 20px 12px;border-bottom:1px solid var(--line);display:grid;gap:12px}.nh .r1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.nh .big{font-size:58px;color:var(--gold);line-height:.95;min-width:1.15em}.nh h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px;line-height:1.2;margin:0}.nh .r1 span{font-size:14px;color:var(--mute)}
+.nc{overflow:auto;padding:14px 20px 18px;display:grid;gap:18px}.nc h4{font-size:15px;font-weight:600;margin:0 0 8px}
+.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pre button{display:grid;gap:2px;padding:10px 6px;text-align:center;justify-items:center}.pre b{font-family:'Fraunces',Georgia,serif;font-size:24px;line-height:1.1}.pre span{font-size:13px;color:var(--mute);line-height:1.25}.pre button[aria-pressed=true]{border-color:var(--gold);outline:1px solid var(--gold)}
+.sl{display:grid;gap:2px;margin-bottom:12px}.sl div{display:flex;justify-content:space-between;gap:10px;font-size:15px;align-items:baseline}.sl b{font-weight:600;text-align:end}.sl small{font-size:13px;color:var(--mute)}
+.sl input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:transparent;accent-color:var(--gold);margin:0}
+.only{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.only button{display:grid;gap:4px;justify-items:start;text-align:start;padding:12px}.only svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.only b{font-size:15px;font-weight:600;line-height:1.25}.only span{font-size:13px;color:var(--mute);line-height:1.3}
+.nf{padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:10px}
+@media(max-width:820px){#near{align-items:flex-end;padding:0}.nb{border-radius:18px 18px 0 0;max-height:92dvh}}
+</style>
+<div id="near" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="nb">
+  <div class="nh"><div class="r1"><div class="big" id="nAge" aria-live="polite">—</div><div><h3 id="nT"></h3><span id="nSub"></span></div><button type="button" id="nX" aria-label="Close">✕</button></div><div class="tl" id="nTl" aria-hidden="true"></div></div>
+  <div class="nc">
+    <div><h4>Suggested plans</h4><div class="pre" id="nPre"></div><p class="note" id="nWhy"></p></div>
+    <div><h4>Or set your own</h4><div id="nSl"></div></div>
+    <div><h4 id="nOnlyT"></h4><div class="only" id="nOnly"></div></div>
+    <p class="note" style="margin:0">These are calculations from your answers, not financial advice.</p>
+  </div>
+  <div class="nf"><button type="button" id="nReset">Reset</button><button type="button" class="pri" id="nSave">Save as my target</button></div>
+</div></div>
 <div id="wiz" role="dialog" aria-modal="true" aria-labelledby="wizT">
   <div class="wbox">
     <div class="whead"><div class="dots" id="dots"></div><button type="button" id="wizX" aria-label="Close planner">✕</button></div>
@@ -380,7 +489,7 @@ h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:34px 0
 {
 const $=id=>document.getElementById(id);
 const CATS=['Fixed Deposit','Debt / Bonds','Bonds + Gold','Gold','Mutual Funds','Equity / Stocks','EPF / PF','NPS','Cash / Savings','Salary / Business Balance','P2P / Other','Receivable','Real Estate','Other'];
-const DEF={age:30,retireAge:45,exp:50000,sip:15000,step:10,ret:11,infl:6,swr:3.5,recv:false,goalAmt:50000000,goalYear:2040,touched:false};
+const DEF={age:30,retireAge:45,exp:50000,sip:15000,step:10,ret:11,infl:6,swr:3.5,recv:false,eq:11,fd:6.5,goalAmt:50000000,goalYear:2040,touched:false};
 let S={...DEF};
 const H=new Map();
 let SNAPS=[];
@@ -404,23 +513,85 @@ function totals(list){
   return{inv,cur,recv,gain:cur-inv,pct:inv?(cur-inv)/inv*100:0};
 }
 
-/* ---------- FIRE maths ---------- */
-function rates(){return{r:Math.pow(1+n(S.ret)/100,1/12)-1,inf:n(S.infl)/100,st:n(S.step)/100}}
-function T0(){return n(S.exp)*12/Math.max(.001,n(S.swr)/100)}
-function target(m){return T0()*Math.pow(1+rates().inf,m/12)}
-function balAt(c0,sip,months){const{r,st}=rates();let b=c0;for(let m=1;m<=months;m++)b=b*(1+r)+sip*Math.pow(1+st,Math.floor((m-1)/12));return b}
-function simulate(c0){
-  const{r,st}=rates();let b=c0,fire=c0>=T0()?0:null;const yr=[{y:0,b:c0,t:T0()}];
-  for(let m=1;m<=600;m++){b=b*(1+r)+n(S.sip)*Math.pow(1+st,Math.floor((m-1)/12));const t=target(m);if(fire===null&&b>=t)fire=m;if(m%12===0)yr.push({y:m/12,b,t})}
-  return{yr,fire};
+/* ---------- FIRE maths ----------
+   Money sits in two pots. Growth (shares, funds, NPS) follows markets; everything else earns the FD rate.
+   Setbacks are saved in S.risks. What-ifs (LV) are for the plan screen only and are never saved. */
+const CAP=720,GROW=['Mutual Funds','Equity / Stocks','NPS'],LTCG=.13,GAINS=.7; // 12.5% + 4% cess; 70% of each sale taken as profit
+const RISK0={slab:true,sell:true,last:true,job:true,med:true,home:true,newfd:false,crash:false};
+const LV={step:false,more:false,shift:false,spend:false};
+let FUT=false;
+const base=()=>({...RISK0,...(S.risks||{})});
+const mrate=p=>Math.pow(1+p/100,1/12)-1;
+const spendK=f=>f.x?f.x.spend:f.spend?.8:1;
+const stepOf=f=>f.x?f.x.step:f.step?Math.max(10,n(S.step)):n(S.step),swrOf=f=>f.last?Math.min(n(S.swr),3):n(S.swr),expOf=f=>n(S.exp)*spendK(f),sipOf=f=>f.x?f.x.sip:n(S.sip)+(f.more?20000:0);
+/* ---------- answers about your life (S.life; planned expenses are goal milestones) ---------- */
+const life=k=>(S.life&&S.life[k])||{};
+const ITEMS=[{k:'car',n:'Car',a:1000000,y:3,i:5},{k:'wed',n:'Wedding',a:2000000,y:5,i:7},{k:'edu',n:'Children’s education',a:2500000,y:18,i:10},{k:'parents',n:'Parents’ care',a:1000000,y:10,i:8},{k:'other',n:'Any other big expense',a:1000000,y:5,i:6}];
+/* Income tax for tax year 2026-27, resident under 60. Returns tax with rebate, marginal relief, surcharge and cess. */
+const SLABS={new:[[4e5,0],[8e5,5],[12e5,10],[16e5,15],[20e5,20],[24e5,25],[Infinity,30]],old:[[25e4,0],[5e5,5],[10e5,20],[Infinity,30]]};
+function slabAt(ti,reg){return SLABS[reg].find(s=>ti<=s[0])[1]}
+function taxOn(ti,reg){
+  const raw=x=>{let lo=0,s=0;for(const[hi,r]of SLABS[reg]){if(x>lo)s+=(Math.min(x,hi)-lo)*r/100;lo=hi}
+    return reg==='new'?(x<=12e5?0:Math.min(s,x-12e5)):(x<=5e5?0:s)};
+  const sur=x=>{const T=[[2e7,.25],[1e7,.15],[5e6,.1]];for(const[th,r]of T)if(x>th)return Math.min(raw(x)*(1+r),sur(th)+x-th);return raw(x)};
+  return sur(ti)*1.04;
 }
-function sipFor(c0,months,goal){
-  if(months<1)return c0>=goal?0:null;
-  if(balAt(c0,0,months)>=goal)return 0;
-  let lo=0,hi=1e8;if(balAt(c0,hi,months)<goal)return null;
-  for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(balAt(c0,mid,months)>=goal)hi=mid;else lo=mid}
-  return hi;
+function taxInfo(){
+  const L=life('tax'),inc=n(L.inc);if(!(inc>0))return null;
+  let base=0,all=0;for(const[,h]of H){if(GROW.includes(h.category))continue;const v=n(h.current);all+=v;if(h.category!=='EPF / PF'&&h.category!=='Receivable')base+=v}
+  const int=base*n(S.fd)/100,sal=L.kind!=='biz';
+  const one=reg=>{const ti=Math.max(0,inc-(sal?(reg==='new'?75000:50000):0)-(reg==='old'?n(L.ded):0)),a=taxOn(ti,reg),b=taxOn(ti+int,reg);return{reg,ti,total:b,onInt:b-a,slab:slabAt(ti+int,reg)}};
+  const A=one('new'),B=one('old'),pick=L.reg==='new'?A:L.reg==='old'?B:A.total<=B.total?A:B;
+  return{...pick,int,other:pick===A?B:A,eff:int?pick.onInt/int:0,share:all?base/all:0};
 }
+const mN=()=>Math.max(0,Math.round((n(S.retireAge)-n(S.age))*12));
+const emiOf=(P,r,m)=>{const i=r/1200;return m<1?0:i?P*i/(1-Math.pow(1+i,-m)):P/m};
+const goalsIn=f=>[...MSD].filter(([id,m])=>m.kind==='goal'&&f['g_'+id]!==false&&!(life('home').st==='buy'&&/^life_house$|^house down payment$/i.test(id==='life_house'?id:m.name||'')));
+const billOf=()=>life('ins').bill===undefined?1e6:n(life('ins').bill);
+function outOfPocket(){const L=life('ins'),b=billOf();return L.st==='own'||(L.st==='emp'&&144<mN())?Math.max(0,b-n(L.cov)):b}
+const CTX=new Map();
+/* Month by month: what each answer costs, and how much you need to be free at that point. */
+function ctx(f){
+  const key=JSON.stringify(f.x?{...f,x:f.x.spend}:f);if(CTX.has(key))return CTX.get(key);if(CTX.size>300)CTX.clear();
+  const q=Math.pow(1+n(S.infl)/100,1/12),I=new Float64Array(CAP+1),cost=new Float64Array(CAP+1),less=new Float64Array(CAP+1),after=new Float64Array(CAP+1),debt=new Float64Array(CAP+1);
+  I[0]=1;for(let m=1;m<=CAP;m++)I[m]=I[m-1]*q;
+  const h=f.plain?{}:life('home'),own=h.st==='loan',buy=h.st==='buy'&&f.home,x={emi:own?n(h.emi):0,rent:buy?n(h.rent):0,prem:f.plain?0:n(life('ins').prem)/12,emiB:0,bm:0,down:0};
+  if(own){const e=Math.round(n(h.yrs)*12);for(let m=0;m<=CAP;m++)debt[m]=x.emi*Math.max(0,e-m)}
+  if(buy){const bm=Math.min(CAP,Math.max(1,monthsTo(h.year||yNow()+5))),P=n(h.price)*I[bm],dp=(h.dp===undefined?20:n(h.dp))/100,ten=Math.round((h.ten===undefined?20:n(h.ten))*12),emi=emiOf(P*(1-dp),h.rate===undefined?8.5:n(h.rate),ten);
+    x.bm=bm;x.emiB=emi;x.down=P*(dp+.07);cost[bm]+=x.down;
+    for(let m=0;m<=CAP;m++){if(m<bm)debt[m]=n(h.price)*1.07*I[m];else{debt[m]=emi*Math.max(0,bm+ten-m);if(m>bm&&m<=bm+ten)less[m]=Math.max(0,emi-x.rent*I[m])}}}
+  if(!f.plain&&!f.nog)for(const[,g]of goalsIn(f)){const m=Math.max(1,monthsTo(g.year));if(m>CAP)continue;const c=n(g.amount)*Math.pow(1+n(g.infl)/100,m/12);cost[m]+=c;for(let j=0;j<m;j++)after[j]+=c/I[m]}
+  if(f.med)cost[144]+=outOfPocket()*I[144];
+  const live=Math.max(0,n(S.exp)-x.emi-x.rent)*spendK(f),month=live+x.prem,pot=month*12/Math.max(.001,swrOf(f)/100),gross=pot/(f.sell?1-LTCG*GAINS:1),goal=new Float64Array(CAP+1);
+  for(let m=0;m<=CAP;m++)goal[m]=(gross+after[m])*I[m]+debt[m];
+  const r={I,cost,less,after,debt,goal,x,live,month,pot,gross};CTX.set(key,r);return r;
+}
+function T0(f=base()){const c=ctx(f),N=Math.min(CAP,mN());return c.goal[N]/c.I[N]}
+function target(m,f=base()){return ctx(f).goal[Math.min(CAP,m)]}
+function growShare(){let g=0;for(const[,h]of H)if(GROW.includes(h.category))g+=n(h.current);const c=corpus();return c>0?Math.min(1,g/c):0}
+/* o.stop: month investing stops. o.shocks: yearly market surprises. */
+function run(c0,sip,months,f=base(),o={}){
+  const share=f.plain?1:f.x?f.x.share:f.shift?Math.max(.6,growShare()):growShare(),rg=1+mrate(f.plain?9:n(S.eq)),ti=f.slab?taxInfo():null,rb=1+mrate(n(S.fd)*(ti?1-ti.eff*ti.share:1)),C=ctx(f),up=1+stepOf(f)/100,ex=n(S.exp);
+  let g=c0*share,b=c0-g,add=sip,k=rg;const out=[c0];
+  for(let m=1;m<=months;m++){
+    if(m>1&&(m-1)%12===0)add*=up;
+    if(o.shocks&&(m-1)%12===0)k=rg*Math.exp(o.shocks[(m-1)/12]/12);
+    let a=o.stop!==undefined&&m>o.stop?0:add,cost=C.cost[m];
+    if(f.job&&m>60&&m<=66){a=0;cost+=ex*C.I[m]}
+    a-=C.less[m];if(a<0){cost-=a;a=0}
+    g=g*k+(f.newfd?0:a);b=b*rb+(f.newfd?a:0);
+    if(f.crash&&m===216)g*=.6;
+    const d=Math.min(b,cost);b-=d;g=Math.max(0,g-(cost-d));out.push(g+b);
+  }
+  return out;
+}
+function hitAt(a,f){const t=ctx(f).goal;for(let m=0;m<a.length;m++)if(a[m]>=t[m])return m;return null}
+function simulate(c0,f=base()){const a=run(c0,sipOf(f),CAP,f),yr=[];for(let m=0;m<=CAP;m+=12)yr.push({y:m/12,b:a[m],t:target(m,f)});return{yr,fire:hitAt(a,f),a}}
+function solve(fn,goal,hi){if(fn(0)>=goal)return 0;if(fn(hi)<goal)return null;let lo=0;for(let i=0;i<45;i++){const mid=(lo+hi)/2;if(fn(mid)>=goal)hi=mid;else lo=mid}return hi}
+function sipFor(c0,months,goal,f=base()){if(months<1)return c0>=goal?0:null;return solve(x=>run(c0,x,months,f)[months],goal,1e8)}
+function coastFor(N,f=base()){return N?solve(x=>run(x,0,N,f)[N],target(N,f),1e10):T0(f)}
+let seed=1;const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+const SHOCKS=Array.from({length:300},()=>Array.from({length:60},()=>.2*Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())));
 function corpus(){const t=totals(visible());return S.recv?t.cur:t.cur-t.recv}
 
 /* ---------- render ---------- */
@@ -437,52 +608,271 @@ function renderTop(){
   if(old){st.style.display='block';st.textContent=old+' of '+visible().length+' holdings were last updated over 90 days ago, so these totals may be out of date.'}else st.style.display='none';
 }
 function renderFire(){
+  CTX.clear();
   const c0=corpus(),{yr,fire}=simulate(c0),now=new Date(),y0=now.getFullYear();
   const N=Math.max(0,Math.round((n(S.retireAge)-n(S.age))*12));
   const pct=T0()?Math.min(100,c0/T0()*100):0;
   $('ringArc').setAttribute('stroke-dasharray',(4.524*pct).toFixed(1)+' 453');$('ringArc').style.opacity=pct>0.5?1:0;
   $('ringPct').textContent=H.size?Math.round(pct)+'%':'—';
   if(!H.size){$('fireWhen').textContent='—';$('fireSub').textContent='Add holdings to see your date.'}
-  else if(fire===null){$('fireWhen').textContent='Not within 50 years';$('fireSub').textContent='Raise your monthly investment or return, or lower expenses.'}
-  else if(fire===0){$('fireWhen').textContent='Already there';$('fireSub').textContent='Your corpus covers your expenses at a '+S.swr+'% withdrawal rate.'}
+  else if(fire===null){$('fireWhen').textContent='Not by '+Math.round(n(S.age)+CAP/12);$('fireSub').textContent='Raise your monthly investment or return, or lower expenses.'}
+  else if(fire===0){$('fireWhen').textContent='Already there';$('fireSub').textContent='Your corpus covers your expenses at a '+swrOf(base())+'% withdrawal rate.'}
   else{const age=n(S.age)+fire/12;$('fireWhen').textContent='at age '+age.toFixed(1);
     const gap=fire-N;$('fireSub').textContent='Around '+(y0+Math.floor((now.getMonth()+fire)/12))+'. '+(N?(gap<=0?Math.abs(gap/12).toFixed(1)+' years ahead of your target age of '+S.retireAge+'.':(gap/12).toFixed(1)+' years after your target age of '+S.retireAge+'.'):'')}
-  $('oNum').textContent=cr(T0());
-  $('oNumS').textContent=N?'About '+cr(target(N))+' in rupees of the year you turn '+S.retireAge+'.':'';
-  $('oLean').textContent=cr(T0()*.7);$('oReg').textContent=cr(T0());$('oFat').textContent=cr(T0()*1.5);
-  const need=sipFor(c0,N,target(N));
-  if(!N){$('oSip').textContent='—';$('oSipS').textContent='Set a retirement age above your current age.'}
-  else if(need===null){$('oSip').textContent='Out of reach';$('oSipS').textContent='Try a later age or lower expenses.'}
-  else{$('oSip').textContent=need===0?'₹0':inr(need);
-    $('oSipS').textContent=need===0?'Your current corpus gets there on its own.':'Starting now, stepping up '+S.step+'% a year. You invest '+inr(n(S.sip))+' a month today'+(need>n(S.sip)?', '+inr(need-n(S.sip))+' short.':', which is enough.')}
-  const coast=N?target(N)/Math.pow(1+n(S.ret)/100,N/12):T0();
-  $('oCoast').textContent=cr(coast);
-  $('oCoastS').textContent=c0>=coast?'You have this already: with no new investment, your corpus would still reach FIRE by '+S.retireAge+'.':'Corpus needed today to stop investing and still reach FIRE by '+S.retireAge+'. You are '+cr(coast-c0)+' short.';
-  drawProj(yr,fire,N);renderMilestones(yr);
+  renderPlan(c0,N);renderMilestones(yr);
 }
-function drawProj(yr,fire,N){
-  const svg=$('proj'),W=svg.clientWidth||600,Hh=280,pl=64,pr=14,pt=14,pb=30;
-  const end=Math.min(40,Math.max(10,Math.ceil(Math.max(N/12,fire?fire/12:0))+5));
-  const pts=yr.filter(p=>p.y<=end);
-  if(!H.size||pts.length<2){svg.innerHTML='';return}
-  const max=Math.max(...pts.map(p=>Math.max(p.b,p.t)))*1.05||1;
-  const x=y=>pl+(W-pl-pr)*y/end,yv=v=>pt+(Hh-pt-pb)*(1-v/max);
+const IC={tax:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',sell:'M4 17l5-5 3 3 8-8M15 7h5v5',last:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',ins:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 9v6M9 12h6',home:'M3 11l9-7 9 7v9H3zM10 20v-6h4v6',car:'M4 16v-4l2-5h12l2 5v4zM4 16v3M20 16v3M4 12h16M7.5 14h.01M16.5 14h.01',wed:'M12 20s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z',edu:'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5',parents:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6',other:'M12 4l2.4 5 5.6.7-4 3.8 1 5.5-5-2.7L7 19l1-5.5-4-3.8L9.6 9z',med:'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z',job:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',newfd:'M4 9l8-5 8 5zM6 10v7M10 10v7M14 10v7M18 10v7M4 20h16',crash:'M4 7l5 5 3-3 8 8M15 17h5v-5',step:'M4 20v-5h5v-5h5V5h6',more:'M12 5v14M5 12h14',shift:'M12 3v9h9A9 9 0 1 1 12 3z',spend:'M4 7h16v12H4zM4 11h16M15 15h2',flag:'M5 21V4h11l-2 4 2 4H5'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]||IC.flag}"/></svg>`;
+const gico=id=>ico(id.replace(/^(g_)?life_/,''));
+let rangeV=null,lastHero=null,CHART=null;
+function renderHero(){
+  if(!lastHero)return;const{fire,need,sip,N,age0}=lastHero,R=n(S.retireAge),at=fire===null?null:age0+fire/12,box=$('hero2');
+  if(!H.size){box.innerHTML='<p class="note" style="margin:0">Add your holdings to see your plan.</p>';return}
+  const top=age0+CAP/12,lo=rangeV&&Math.min(top,age0+rangeV[0]/12),hi=rangeV&&Math.min(top,age0+rangeV[1]/12),end=Math.min(top,Math.max(at||top,hi||0,R)+4),x=a=>Math.max(0,Math.min(100,(a-age0)/(end-age0)*100)),late=at===null?null:Math.round(at)-R;
+  const pin=v=>Math.max(9,Math.min(91,v)),o=lifeOpen();
+  box.innerHTML=`<div class="h2top"><div class="big">${at===null?Math.round(top)+'+':Math.round(at)}</div><div><b>is when you can retire</b><span>${late===null?'Your goal is '+R:late>0?late+(late===1?' year':' years')+' later than you want':late<0?-late+(late===-1?' year':' years')+' earlier than you want':'Right on your goal'}</span></div></div>
+  <div><div class="tl" role="img" aria-label="Now ${Math.round(age0)}. You want to retire at ${R}. ${at===null?'Not reached by '+Math.round(top):'On this plan, '+Math.round(at)}.">
+    <div class="rail"></div>${rangeV?`<div class="band" style="left:${x(lo)}%;width:${x(hi)-x(lo)}%"></div>`:''}<div class="fill" style="width:${x(at===null?end:at)}%"></div>
+    <div class="pt" style="left:0;background:var(--ink)"></div><div class="lb" style="left:0;top:54px;transform:translateX(-8px)">Now ${Math.round(age0)}</div>
+    ${N?`<div class="pt" style="left:${x(R)}%;background:var(--blue)"></div><div class="lb" style="left:${pin(x(R))}%;top:4px">You want ${R}</div>`:''}
+    ${at===null?'':`<div class="pt" style="left:${x(at)}%;background:var(--gold)"></div><div class="lb" style="left:${pin(x(at))}%;top:54px">This plan ${Math.round(at)}</div>`}</div>
+    ${rangeV?`<p class="note" style="margin:2px 0 0">Shaded: half of simulated markets land here, ${Math.round(lo)} to ${rangeV[1]>=1e9?'past '+Math.round(top):Math.round(hi)}</p>`:''}</div>
+  ${!N||need===null?'':`<div class="meter"><div><b>You invest ${esc(inr(sip))}</b><span>${need<=sip?'Enough for '+R:esc(inr(need))+' needed for '+R}</span></div><div class="bar"><i style="width:${need?Math.min(100,sip/need*100).toFixed(1):100}%"></i></div></div>`}
+  ${N&&H.size&&(at===null||fire>N)?`<button type="button" class="pri nearB" id="nearB">Get closer to ${R}</button>`:''}
+  ${S.aim&&N&&(at===null||fire>N)?`<p class="note" style="margin:0">Your saved target plan: ${esc(aimText())}</p>`:''}
+  ${o?`<button type="button" class="nudge" id="nudge">Answer ${o} question${o>1?'s':''} for your real figure</button>`:''}`;
+}
+$('hero2').addEventListener('click',e=>{if(e.target.closest('#nearB')){openNear();return}if(!e.target.closest('#nudge'))return;if(phone()){setPv('life');const k=LKEYS().find(k=>!answered(k));if(k)openSheet(k)}else{$('lifeBox').open=true;$('lifeBox').scrollIntoView({block:'start'})}});
+/* ---------- phone: four small screens, and one question at a time ---------- */
+const phone=()=>matchMedia('(max-width:820px)').matches;
+function setPv(v){$('fire').dataset.pv=v;document.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===v));if(phone())$('lifeBox').open=true;renderFire()}
+document.querySelector('.ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPv(b.dataset.pv)});
+$('fire').dataset.pv='path';
+$('moreBtn').addEventListener('click',()=>{const on=$('fire').classList.toggle('exp');$('moreBtn').setAttribute('aria-pressed',on);$('moreBtn').textContent=on?'Hide details':'Explain these'});
+let cur='';
+const LKEYS=()=>['tax','ins','home',...ITEMS.map(i=>i.k)];
+const answered=k=>k==='tax'?n(life('tax').inc)>0:MSD.has('life_'+k)||!!life(k).st;
+function markCur(){document.querySelectorAll('#life .lf').forEach(e=>e.classList.toggle('cur',e.dataset.k===cur));const L=LKEYS();$('shN').textContent=cur===L[L.length-1]?'Done':'Next'}
+let backTo=null;
+function openSheet(k){if(!$('sheet').classList.contains('on'))backTo=k;cur=k;$('lifeBox').open=true;$('sheet').classList.add('on');document.body.style.overflow='hidden';markCur();$('life').scrollTop=0;document.querySelector('#life .lf.cur select')?.focus({preventScroll:true})}
+function closeSheet(){$('sheet').classList.remove('on');document.body.style.overflow='';if(document.activeElement)document.activeElement.blur();renderFire();document.querySelector(`.tile[data-k="${cur}"]`)?.focus({preventScroll:true})}
+$('shX').addEventListener('click',closeSheet);
+$('shN').addEventListener('click',()=>{const L=LKEYS(),i=L.indexOf(cur);if(i<L.length-1)openSheet(L[i+1]);else closeSheet()});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet')&&phone())closeSheet()});
+$('sheet').addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeSheet()});
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openSheet(b.dataset.k)});
+matchMedia('(max-width:820px)').addEventListener('change',()=>{$('sheet').classList.remove('on');document.body.style.overflow='';renderFire()});
+function renderTiles(){
+  const ti=taxInfo(),X=life('ins'),HM=life('home'),L=LKEYS(),nm={tax:'Income and tax',ins:'Health insurance',home:'Home'};
+  const txt=k=>{if(!answered(k))return'Tap to answer';
+    if(k==='tax')return ti.slab+'% slab';if(k==='ins')return X.st==='none'?'No cover':(n(X.cov)?cr(n(X.cov))+' cover':'Covered')+(X.st==='emp'?' at work':'');
+    if(k==='home')return HM.st==='own'?'Owned, no loan':HM.st==='loan'?(n(HM.yrs)?'Loan until '+(yNow()+n(HM.yrs)):'On loan'):HM.st==='buy'?'Buying in '+n(HM.year||yNow()+5):'Not buying';
+    const m=MSD.get('life_'+k);return m?cr(n(m.amount))+' in '+n(m.year):life(k).st==='done'?'Already done':'Not needed'};
+  $('tiles').innerHTML=L.map(k=>`<button type="button" class="tile${answered(k)?' on':''}" data-k="${k}">${ico(k)}<b>${esc(nm[k]||ITEMS.find(i=>i.k===k).n)}</b><span>${esc(txt(k))}</span></button>`).join('');
+  const d=L.filter(answered).length;$('tileN').textContent=d+' of '+L.length+' answered';$('tileBar').style.width=d/L.length*100+'%';
+}
+/* ---------- "Get closer": nearest realistic plan to the age you want ---------- */
+let X0=null,XV=null,NQ=null,preOn=-1;
+const nearNow=()=>({sip:n(S.sip),step:n(S.step),spend:1,share:growShare()});
+const nearHit=x=>hitAt(run(corpus(),x.sip,CAP,{...base(),x}),{...base(),x});
+function aimText(){const a=S.aim,h=nearHit({...nearNow(),...a});return(h===null?'past '+Math.round(n(S.age)+CAP/12):'age '+Math.round(n(S.age)+h/12))+', investing '+inr(a.sip)+' a month'}
+/* What is left each month after income tax and spending. null until income is known. */
+function spare(){const ti=taxInfo();return ti?Math.max(0,(n(life('tax').inc)-(ti.total-ti.onInt))/12-n(S.exp)):null}
+function nearPrep(){
+  const N=mN(),c0=corpus(),B=nearNow(),f=x=>({...base(),x}),sp=spare(),need=sipFor(c0,N,target(N,f(B)),f(B)),up=v=>Math.ceil(v/500)*500;
+  const lim={sip:Math.max(B.sip,sp===null?B.sip*2:Math.floor(sp/500)*500),step:Math.max(B.step,10),spend:.85};if(need!==null)lim.sip=Math.max(B.sip,Math.min(lim.sip,up(need)));
+  const at=k=>({sip:Math.round((B.sip+(lim.sip-B.sip)*k)/500)*500||B.sip,step:Math.round((B.step+(lim.step-B.step)*k)*2)/2,spend:Math.round((1-(1-lim.spend)*k)*100)/100,share:B.share});
+  let k=1;const ok=v=>{const h=nearHit(at(v));return h!==null&&h<=N};
+  if(ok(1)){let lo=0,hi=1;for(let i=0;i<12;i++){const m=(lo+hi)/2;if(ok(m))hi=m;else lo=m}k=hi}
+  const pres=[['Small steps',at(k*.33)],['Halfway',at(k*.66)],['Nearest to '+n(S.retireAge),at(k)]].map(([l,x])=>({l,x,h:nearHit(x)}));
+  const one=(lo,hi,mk)=>{if(!((h=>h!==null&&h<=N)(nearHit(mk(hi)))))return null;for(let i=0;i<14;i++){const m=(lo+hi)/2,h=nearHit(mk(m));if(h!==null&&h<=N)hi=m;else lo=m}return hi};
+  NQ={N,B,sp,need,pres,lim,step:one(B.step,40,v=>({...B,step:v})),cut:one(0,.7,v=>({...B,spend:1-v})),share:one(B.share,.9,v=>({...B,share:v})),now:nearHit(B),max:Math.max(up(need||0),lim.sip,B.sip*3)};
+}
+function openNear(){
+  CTX.clear();nearPrep();const B=NQ.B,A=n(S.age);X0=B;XV=S.aim?{...B,...S.aim}:{...NQ.pres[2].x};preOn=S.aim?-1:2;
+  const age=h=>h===null?'—':Math.round(A+h/12);
+  $('nPre').innerHTML=NQ.pres.map((p,i)=>`<button type="button" data-i="${i}"><b>${age(p.h)}</b><span>${esc(p.l)}</span></button>`).join('');
+  $('nWhy').textContent=(NQ.sp===null?'Kept to at most double what you invest now. Add your income under “Your life” and this will use what you can really afford.':NQ.sp<B.sip?'After tax and spending you have about '+inr(NQ.sp)+' a month left, less than you invest now, so these plans don’t raise it.':'Kept within the '+inr(NQ.sp)+' a month you have left after tax and spending.')+' They don’t change how much you hold in shares.';
+  const s=(k,l,a,b,st)=>`<label class="sl"><div>${l}<b id="v_${k}"></b></div><input type="range" data-x="${k}" min="${a}" max="${b}" step="${st}"><small id="d_${k}"></small></label>`;
+  const sh=Math.round(B.share*100);
+  $('nSl').innerHTML=s('sip','Invest each month',Math.min(B.sip,Math.floor(B.sip/500)*500),NQ.max,500)+s('step','Raise it each year',Math.min(B.step,0),Math.max(20,B.step),.5)+s('spend','Spend in retirement',50,110,1)+s('share','Held in shares and funds',Math.min(sh,0),90,1);
+  const O=[['more',NQ.need===null?null:'Invest '+inr(NQ.need)+' a month','instead of '+inr(B.sip),{sip:NQ.need===null?0:Math.ceil(NQ.need/500)*500}],['step',NQ.step===null?null:'Raise investing '+(Math.ceil(NQ.step*2)/2)+'% a year','instead of '+B.step+'%',{step:NQ.step===null?0:Math.ceil(NQ.step*2)/2}],['spend',NQ.cut===null?null:'Live on '+inr(n(S.exp)*(1-NQ.cut))+' a month','instead of '+inr(n(S.exp)),{spend:NQ.cut===null?1:Math.floor((1-NQ.cut)*100)/100}],['shift',NQ.share===null?null:'Hold '+Math.ceil(NQ.share*100)+'% in shares','instead of '+sh+'%, with bigger falls',{share:NQ.share===null?0:Math.ceil(NQ.share*100)/100}]].filter(o=>o[1]);
+  $('nOnlyT').textContent='If you changed only one thing to reach '+n(S.retireAge);
+  $('nOnly').innerHTML=O.map(o=>`<button type="button" data-o='${JSON.stringify(o[3])}'>${ico(o[0])}<b>${esc(o[1])}</b><span>${esc(o[2])}</span></button>`).join('')+(NQ.now===null?'':`<button type="button" data-o='{}'>${ico('last')}<b>Retire at ${age(NQ.now)} instead</b><span>and change nothing</span></button>`);
+  $('near').classList.add('on');document.body.style.overflow='hidden';drawNear();document.querySelector('.nc').scrollTop=0;$('nX').focus({preventScroll:true});
+}
+function closeNear(){$('near').classList.remove('on');document.body.style.overflow='';renderFire();$('nearB')?.focus({preventScroll:true})}
+function drawNear(){
+  const A=n(S.age),R=n(S.retireAge),h=nearHit(XV),top=Math.round(A+CAP/12),at=h===null?top:A+h/12,now=NQ.now===null?top:A+NQ.now/12,d=Math.round(at)-R;
+  $('nAge').textContent=h===null?top+'+':Math.round(at);$('nT').textContent=h!==null&&h<=NQ.N?(d<0?-d+' year'+(d===-1?'':'s')+' before '+R:'You reach '+R):d<=0?'Almost '+R:d+' year'+(d===1?'':'s')+' short of '+R;
+  const g=Math.round(now)-Math.round(at);$('nSub').textContent=g>0?g+' year'+(g===1?'':'s')+' sooner than today’s '+Math.round(now)+(NQ.now===null?'+':''):g<0?-g+' years later than today’s '+Math.round(now):'Same as today';
+  const end=Math.max(at,now,R)+3,x=a=>Math.max(0,Math.min(100,(a-A)/(end-A)*100)),pin=v=>Math.max(9,Math.min(91,v)),near=Math.abs(x(now)-x(at))<20;
+  $('nTl').innerHTML=`<div class="rail"></div><div class="band" style="left:${x(Math.min(at,now))}%;width:${Math.abs(x(now)-x(at))}%;background:var(--up)"></div><div class="fill" style="width:${x(at)}%"></div><div class="pt" style="left:${x(now)}%;background:var(--mute)"></div>${near?'':`<div class="lb" style="left:${Math.min(84,x(now))}%;top:54px;color:var(--mute)">Today’s plan ${Math.round(now)}</div>`}<div class="pt" style="left:${x(R)}%;background:var(--blue)"></div><div class="lb" style="left:${pin(x(R))}%;top:4px">You want ${R}</div><div class="pt" style="left:${x(at)}%;background:var(--gold)"></div><div class="lb" style="left:${pin(x(at))}%;top:54px">This ${Math.round(at)}</div>`;
+  const B=X0,set=(k,v,txt,dt)=>{const e=document.querySelector(`#nSl [data-x=${k}]`);if(e!==document.activeElement||Number(e.value)!==v)e.value=v;$('v_'+k).textContent=txt;$('d_'+k).textContent=dt;e.setAttribute('aria-valuetext',txt)};
+  const over=NQ.sp!==null&&XV.sip>NQ.sp;
+  set('sip',XV.sip,inr(XV.sip),over?'More than the '+inr(NQ.sp)+' you have left each month':XV.sip===B.sip?'What you do now':(XV.sip>B.sip?inr(XV.sip-B.sip)+' more':inr(B.sip-XV.sip)+' less')+' than now');$('d_sip').className=over?'down':'';
+  set('step',XV.step,XV.step+'%',XV.step===B.step?'What you do now':'Now '+B.step+'%');
+  set('spend',Math.round(XV.spend*100),inr(n(S.exp)*XV.spend)+'/mo',Math.round(XV.spend*100)===100?'Same as today':Math.abs(100-Math.round(XV.spend*100))+'% '+(XV.spend<1?'less':'more')+' than today');
+  set('share',Math.round(XV.share*100),Math.round(XV.share*100)+'%',Math.round(XV.share*100)===Math.round(B.share*100)?'What you have now':'Now '+Math.round(B.share*100)+'%. '+(XV.share>B.share?'More growth, but bigger falls.':'Steadier, but slower.'));
+  document.querySelectorAll('#nPre button').forEach((b,i)=>b.setAttribute('aria-pressed',i===preOn));
+}
+$('nSl').addEventListener('input',e=>{const k=e.target.dataset.x,v=Number(e.target.value);if(!k)return;preOn=-1;XV={...XV,[k]:k==='spend'?v/100:k==='share'?(v===Math.round(X0.share*100)?X0.share:v/100):v};drawNear()});
+$('nPre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;preOn=+b.dataset.i;XV={...NQ.pres[preOn].x};drawNear()});
+$('nOnly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;preOn=-1;XV={...X0,...JSON.parse(b.dataset.o)};drawNear()});
+$('nReset').addEventListener('click',()=>{preOn=-1;XV={...X0};if(S.aim&&!readOnly){delete S.aim;queueSettings()}drawNear()});
+$('nSave').addEventListener('click',()=>{if(readOnly)return;const same=Math.round(XV.share*100)===Math.round(X0.share*100);S.aim={sip:XV.sip,step:XV.step,spend:XV.spend,...(same?{}:{share:XV.share})};queueSettings();closeNear()});
+$('nX').addEventListener('click',closeNear);
+$('near').addEventListener('click',e=>{if(e.target===$('near'))closeNear()});
+$('near').addEventListener('keydown',e=>{if(e.key==='Escape')closeNear()});
+/* ---------- your FIRE number as a picture ---------- */
+function renderStack(f,N,c0){
+  const c=ctx(f),I=c.I[N],P=[['Living costs for life',c.pot,'--c1'],['Home still to pay',c.debt[N]/I,'--c2'],['Tax when you sell',c.gross-c.pot,'--c3'],['Big expenses later',c.after[N],'--c4']].filter(p=>p[1]>0),tot=P.reduce((a,p)=>a+p[1],0),M=Math.max(tot,c0)||1;
+  $('stackC').innerHTML=`<div class="two2"><div class="r"><div><b>You have</b><span>${esc(cr(c0))} · ${Math.round(c0/(tot||1)*100)}%</span></div><div class="stk"><i style="width:${(c0/M*100).toFixed(1)}%;background:var(--mute)"></i></div></div>
+   <div class="r"><div><b>You need</b><span>${esc(cr(tot))}</span></div><div class="stk" style="width:${(tot/M*100).toFixed(1)}%">${P.map(p=>`<i title="${esc(p[0]+' '+cr(p[1]))}" style="flex:${p[1]};background:var(${p[2]})"></i>`).join('')}</div></div></div>
+   <div class="sk">${P.map(p=>`<div><i style="background:var(${p[2]})"></i><span>${esc(p[0])}</span><b class="num">${esc(cr(p[1]))}</b></div>`).join('')}</div>`;
+}
+let rangeT=null,rangeKey='';
+function renderPlan(c0,N){
+  const f={...base(),...LV},age0=n(S.age),A=y=>Math.round(age0+y),nice=m=>(age0+m/12).toFixed(1).replace('.0',''),t0=T0(f),sip=sipOf(f),{a,fire}=simulate(c0,f);
+  const real=(v,m)=>v/Math.pow(1+n(S.infl)/100,m/12),need=N?sipFor(c0,N,target(N,f),f):null,enough=need!==null&&need<=sip,short=N?real(target(N,f)-a[N],N):0,past='past '+A(CAP/12);
+  const has=H.size>0;lastHero={fire,need,sip,N,age0};
+  $('vd').innerHTML=!has?'Add your holdings to see your plan.':fire===0?'Your savings already <em>cover your expenses.</em>':'Realistically, investing '+esc(inr(sip))+' a month, <em>'+(fire===null?'you don’t reach your goal by '+A(CAP/12)+'.':'you can retire around '+Math.round(age0+fire/12)+'.')+'</em>';
+  $('vNeed').innerHTML=!N?'Set a retirement age above your age now.':enough?'That is enough to <b>retire by '+n(S.retireAge)+'.</b>':'To retire at '+n(S.retireAge)+' instead, <b>'+(need===null?'no monthly amount is enough. Try a later age.':'you’d need to invest '+esc(inr(need))+' a month.')+'</b>';
+  const key=JSON.stringify([S,LV,c0,growShare(),[...MSD]]);renderLife();renderTiles();renderStack(f,N,c0);renderHero();
+  if(key!==rangeKey){rangeKey=key;clearTimeout(rangeT);rangeT=setTimeout(()=>{
+    const ages=SHOCKS.map(z=>hitAt(run(c0,sip,CAP,f,{shocks:z}),f)).map(m=>m===null?1e9:m).sort((x,y)=>x-y),w=m=>m>=1e9?past:String(A(m/12));
+    rangeV=[ages[75],ages[224]];renderHero();
+    const pf={plain:true},pl=hitAt(run(c0,n(S.sip),CAP,pf),pf);
+    $('vRange').textContent=!H.size?'':'Markets decide a lot: half of 300 simulated futures land between '+w(ages[75])+' and '+w(ages[224])+'.'+(pl===null?'':' With no tax, setbacks or big expenses and 9% growth every year, it would be '+nice(pl)+'.')+(lifeOpen()?' '+lifeOpen()+' of your life questions are still unanswered, so this will change.':'')},$('vRange').textContent?300:0)}
+  $('oNum').textContent=cr(t0);renderBuild(f,N);$('oLean').textContent=cr(t0*.7);$('oFat').textContent=cr(t0*1.5);
+  $('oNow').textContent=fire===null?'Past '+A(CAP/12):fire===0?'You’re there':'Age '+nice(fire);
+  $('oNowS').textContent=N?'At '+n(S.retireAge)+' you’d have '+cr(real(a[N],N))+' in today’s money, '+(short>0?cr(short)+' short of your goal.':'enough for your goal.'):'';
+  $('oSipK').textContent='To retire at '+n(S.retireAge);$('oSip').textContent=!N?'—':need===null?'Out of reach':inr(need)+'/mo';
+  $('oSipS').textContent=!N||need===null?'Try a later age or lower expenses.':need===0?'What you have today gets there on its own.':enough?'You already invest enough.':inr(need-sip)+' more a month than this plan, rising '+stepOf(f)+'% each year.';
+  const coast=coastFor(N,f);$('oCoast').textContent=coast===null?'Out of reach':cr(coast);
+  $('oCoastS').textContent=!N||coast===null?'Set a later retirement age.':c0>=coast?'You have enough to stop now and still retire at '+n(S.retireAge)+'.':'Needed today to stop now and still retire at '+n(S.retireAge)+'. You’re '+cr(coast-c0)+' short.';
+  const gs=Math.round(growShare()*100);
+  $('basis').textContent=(100-gs)+'% of your money is in FDs, bonds, EPF, cash and other, counted at '+S.fd+'%. Shares, funds and NPS are counted at '+S.eq+'%. Switch any setback on or off.';
+  const rowsOf=(set,list)=>{const z=list.map(([k,name,note,ic])=>{const on=k.startsWith('g_')?f[k]!==false:!!f[k],o={...f,[k]:!on},h=hitAt(run(c0,sipOf(o),CAP,o),o),w=on?fire:h,wo=on?h:fire;let e='no change',d=0;
+      if(w===null&&wo!==null){e='out of reach';d=99}else if(w!==null&&wo===null){e='back in reach';d=-99}else if(w!==null){d=(w-wo)/12;if(Math.abs(d)<.05)d=0;else e=(d>0?'+':'−')+Math.abs(d).toFixed(1)+' yrs'}return{k,name,note,ic,on,e,d}}),mx=Math.max(1,...z.map(r=>Math.abs(r.d)).filter(v=>v<99));
+    return z.map(r=>`<button type="button" class="sw" data-set="${set}" data-k="${esc(r.k)}" aria-pressed="${r.on}"${readOnly?' disabled':''}><i aria-hidden="true"></i>${r.ic}<span><b>${esc(r.name)}</b><small>${esc(r.note)}</small><span class="eb ${r.d>0?'b':r.d<0?(set==='l'?'g2':'g'):''}" style="width:${Math.min(100,Math.abs(r.d)/mx*100).toFixed(1)}%"></span></span><em>${r.e}</em></button>`).join('')};
+  const put=(id,html)=>{const el=$(id),k=el.contains(document.activeElement)?document.activeElement.dataset.k:null;el.innerHTML=html;if(k)el.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})};
+  const ti=taxInfo(),hm=life('home'),oop=outOfPocket();
+  const hb=hm.st==='buy'?ctx({...f,home:true}).x:null;
+  put('risks',rowsOf('r',[['slab','Tax on interest',ti?'You’re in the '+ti.slab+'% slab. Your interest adds about '+inr(ti.onInt)+' of tax a year.':'Not counted yet. Add your income under “Your life”.',ico('tax')],
+   ['sell','Tax when you sell','12.5% plus cess on long-term gains, about 9% of what you take out.',ico('sell')],
+   ['last','Money for 40 years',n(S.swr)>3?'Take out 3% a year, not '+S.swr+'%, as early retirement is long.':'You already plan to take out 3% or less.',ico('last')],
+   ...(hb?[['home','Buying a home, '+n(hm.year||yNow()+5),cr(hb.down)+' from savings, then an EMI of '+inr(hb.emiB)+' a month.',ico('home')]]:[]),
+   ...[...MSD].filter(([,m])=>m.kind==='goal').filter(([id])=>goalsIn({...f,['g_'+id]:true}).some(z=>z[0]===id)).map(([id,m])=>['g_'+id,(m.name||'Goal')+', '+n(m.year),cr(n(m.amount))+' today, about '+cr(n(m.amount)*Math.pow(1+n(m.infl)/100,monthsTo(m.year)/12))+' by then.',gico(id)]),
+   ['med','Hospital bill at '+A(12),cr(billOf())+' bill. '+(oop>=billOf()?(life('ins').st?'You’d pay all of it, as you have no cover then.':'Counted in full until you answer the health insurance question.'):oop>0?'Your cover pays '+cr(billOf()-oop)+'. You pay '+cr(oop)+'.':'Your cover pays all of it.'),ico('med')],
+   ['job','6 months no income at '+A(5),'No investing, and living costs come from savings.',ico('job')],
+   ['newfd','New money into FDs','This plan assumes it all goes into shares and funds.',ico('newfd')],
+   ['crash','40% market fall at '+A(18),'On top of the ordinary bad years in the average.',ico('crash')]]));
+  put('levers',rowsOf('l',[['step','Raise investing 10% a year','Instead of '+S.step+'%.',ico('step')],
+   ['more','Invest ₹20,000 more','Every month, starting now.',ico('more')],
+   ['shift','60% in shares and funds','Instead of '+gs+'% today. More growth, but bigger falls.',ico('shift')],
+   ['spend','Spend 20% less','In retirement: '+inr(n(S.exp)*.8)+' a month instead of '+inr(n(S.exp))+'.',ico('spend')]]));
+  drawProj(c0,f,a,fire,N,need,sip);
+}
+$('fire').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b||readOnly)return;const k=b.dataset.k;
+  if(b.dataset.set==='l'){LV[k]=!LV[k];renderFire()}else{{const B=base();S.risks={...B,[k]:k.startsWith('g_')?B[k]===false:!B[k]}};renderAll();queueSettings()}});
+for(const[id,v]of[['mToday',false],['mFuture',true]])$(id).addEventListener('click',()=>{FUT=v;$('mToday').setAttribute('aria-pressed',!v);$('mFuture').setAttribute('aria-pressed',v);renderFire()});
+$('projBox').addEventListener('pointermove',scrub);$('projBox').addEventListener('pointerdown',scrub);$('projBox').addEventListener('pointerleave',()=>{$('cross').hidden=true});
+function scrub(e){const c=CHART;if(!c||!H.size)return;const X=e.clientX-$('projBox').getBoundingClientRect().left,m=Math.max(0,Math.min(c.E,Math.round((X-c.pl)/(c.W-c.pl-c.pr)*c.E/12)*12)),v=c.a[Math.min(m,CAP)];
+  $('cross').hidden=false;$('cross').style.left=c.x(m)+'px';$('read').dataset.on=1;$('read').innerHTML='At <b>'+Math.round(n(S.age)+m/12)+'</b> you’d have <b>'+esc(cr(c.val(v,m)))+'</b> of <b>'+esc(cr(c.T(m)))+'</b>'}
+const optd=(v,o)=>o.map(([k,l])=>`<option value="${k}"${v===k?' selected':''}>${l}</option>`).join('');
+const lifeOpen=()=>[n(life('tax').inc)>0,life('ins').st,life('home').st,...ITEMS.map(i=>MSD.has('life_'+i.k)||life(i.k).st)].filter(x=>!x).length;
+let lifeSig='',lifeSet=false;
+function renderLife(){
+  const box=$('life'),T=life('tax'),X=life('ins'),HM=life('home'),st=i=>MSD.has('life_'+i.k)?'plan':life(i.k).st||'';
+  const sel=(k,f,v,o,l)=>`<select data-l="${k}" data-p="${f}" aria-label="${l}">${optd(v||'',o)}</select>`;
+  const num=(k,f,l,s,d)=>`<label><span>${l}</span><input type="number" inputmode="decimal" min="0" step="${s||'any'}" data-l="${k}" data-p="${f}"${d!==undefined?` data-d="${d}"`:''}></label>`;
+  const q=(t,s,fields,say)=>`<div class="lf" data-k="${say}"><div class="q"><b>${t}</b>${s}</div>${fields?`<div class="fgrid">${fields}</div>`:''}<p class="say" data-say="${say}"></p></div>`;
+  const sig=JSON.stringify([T.kind,T.reg,X.st,HM.st,ITEMS.map(st)]);
+  if(sig!==lifeSig){lifeSig=sig;const ae=document.activeElement,fk=box.contains(ae)?[ae.dataset.l,ae.dataset.p]:null;
+    box.innerHTML=q('Your income and tax',sel('tax','kind',T.kind||'sal',[['sal','I’m salaried'],['biz','I run a business or freelance']],'Type of income'),
+      num('tax','inc',T.kind==='biz'?'Yearly taxable profit (₹)':'Yearly salary before tax (₹)',10000)+`<label><span>Tax regime</span>${sel('tax','reg',T.reg||'auto',[['auto','Not sure, use the lower tax'],['new','New regime'],['old','Old regime']],'Tax regime')}</label>`+(T.reg==='new'?'':num('tax','ded','Old-regime deductions a year (80C, HRA…)',10000)),'tax')
+     +q('Do you have health insurance?',sel('ins','st',X.st,[['','Not answered'],['own','Yes, my own policy'],['emp','Only from my employer'],['none','No']],'Health insurance'),
+      X.st?(X.st==='none'?'':num('ins','cov','Cover amount (₹)',100000))+num('ins','prem',X.st==='own'?'Yearly premium, if not in your monthly expenses (₹)':'Yearly premium for your own policy later (₹)',1000)+num('ins','bill','Hospital bill to plan for (₹)',100000,1000000):'','ins')
+     +q('Your home',sel('home','st',HM.st,[['','Not answered'],['own','Already bought, no loan'],['loan','Already bought, paying a loan'],['buy','I need to buy one'],['no','Not planning to buy']],'Home'),
+      HM.st==='loan'?num('home','emi','EMI, part of your monthly expenses (₹)',1000)+num('home','yrs','Years of EMI left',1):HM.st==='buy'?num('home','price','Price in today’s money (₹)',100000)+num('home','year','Year you’ll buy',1,yNow()+5)+num('home','rent','Rent you pay now, part of monthly expenses (₹)',1000)+num('home','dp','Down payment (%)',5,20)+num('home','rate','Loan rate (%)',.05,8.5)+num('home','ten','Loan length (years)',1,20):'','home')
+     +ITEMS.map(i=>q(i.n,sel(i.k,'st',st(i),[['','Not answered'],['plan','Yes, I need to plan for it'],['done','Already done'],['no','Not needed']],i.n),st(i)==='plan'?num(i.k,'amount','Cost in today’s money (₹)',10000)+num(i.k,'year','In year',1)+num(i.k,'infl','Its price rise (%/yr)',.5):'',i.k)).join('');
+    if(fk)box.querySelector(`[data-l="${fk[0]}"][data-p="${fk[1]}"]`)?.focus({preventScroll:true});
+    markCur();
+    if(readOnly)box.querySelectorAll('input,select').forEach(e=>e.disabled=true)}
+  box.querySelectorAll('input').forEach(e=>{if(e===document.activeElement)return;const it=MSD.get('life_'+e.dataset.l),v=(it?it:life(e.dataset.l))[e.dataset.p]??e.dataset.d??'';if(e.value!==String(v))e.value=v});
+  const say=(k,h)=>{const e=box.querySelector(`[data-say="${k}"]`);e.innerHTML=h;e.hidden=!h},b=x=>'<b>'+esc(x)+'</b>',ti=taxInfo(),f={...base(),...LV,home:true},c=ctx(f);
+  say('tax',!ti?'Your salary before tax is on your payslip or Form 16. Your slab is worked out from it.':'You’re in the '+b(ti.slab+'% slab')+' ('+ti.reg+' regime, '+inr(ti.ti)+' taxable plus about '+inr(ti.int)+' interest). Total tax is about '+b(inr(ti.total))+' a year, and '+b(inr(ti.onInt))+' of that is on your interest. '+(ti.other.total>ti.total?'The '+ti.other.reg+' regime would cost '+inr(ti.other.total-ti.total)+' more.':ti.other.total<ti.total?'The '+ti.other.reg+' regime would cost '+inr(ti.total-ti.other.total)+' less.':''));
+  const oop=outOfPocket();
+  say('ins',!X.st?'':X.st==='none'?'A '+b(cr(billOf()))+' bill would come entirely from your savings.':(oop?'Of a '+cr(billOf())+' bill, you’d pay '+b(cr(oop))+'.':'Your cover would pay a '+cr(billOf())+' bill in full.')+(X.st==='emp'?' Employer cover usually ends when you leave work, so you’d need your own policy to retire.':''));
+  say('home',HM.st==='own'?'No rent or loan to plan for.':HM.st==='loan'?(n(HM.emi)?'Your EMI ends in '+(yNow()+n(HM.yrs))+', so '+b(inr(n(HM.emi))+' a month')+' drops out of what you need after that.':'Add your EMI and years left.'):HM.st==='buy'?(n(HM.price)?b(cr(c.x.down))+' from savings in '+n(HM.year||yNow()+5)+' (down payment plus about 7% for stamp duty and registration), then an EMI of '+b(inr(c.x.emiB))+'. The part above your rent comes out of your investing.':'Add the price to count it.'):HM.st==='no'?'Rent stays in your monthly expenses for life.':'');
+  for(const i of ITEMS){const m=MSD.get('life_'+i.k);say(i.k,m?'About '+b(cr(n(m.amount)*Math.pow(1+n(m.infl)/100,monthsTo(m.year)/12)))+' by '+n(m.year)+'. The first figures are examples, so change them. It’s on your Goals tab too.':'')}
+  if(settingsReady&&!lifeSet){lifeSet=true;$('lifeBox').open=phone()||lifeOpen()>0}
+  const o=lifeOpen(),tot=3+ITEMS.length;$('lifeSum').textContent=(tot-o)+' of '+tot+' answered';
+}
+$('life').addEventListener('change',e=>{
+  const el=e.target,k=el.dataset.l,p=el.dataset.p;if(!k||readOnly||!db)return;const it=ITEMS.find(i=>i.k===k),v=el.tagName==='SELECT'?el.value:el.value===''?undefined:n(el.value),id='life_'+k;
+  const keep=o=>{S.life={...(S.life||{}),[k]:{...life(k),...o}};queueSettings()};
+  if(it&&p==='st'){
+    if(v==='plan'){status('Saving…');keep({st:'plan'});db.doc('milestones/'+id).set({kind:'goal',name:it.n,amount:it.a,year:yNow()+it.y,infl:it.i,saved:0,src:'life',order:Date.now()}).then(()=>status('All changes saved')).catch(onWriteErr)}
+    else{keep({st:v});if(MSD.has(id))db.doc('milestones/'+id).delete().catch(onWriteErr)}
+  }else if(it){if(MSD.has(id)){MSD.set(id,{...MSD.get(id),[p]:n(v)});msSave(id,{[p]:n(v)})}}
+  else keep({[p]:v});
+  renderAll();
+});
+function renderBuild(f,N){
+  const c=ctx(f),I=c.I[N],rows=[],add=(l,v,t)=>rows.push(`<span${t?' class="t"':''}>${esc(l)}</span><b class="num${t?' t':''}">${esc(v)}</b>`);
+  $('oNumK').textContent='Your FIRE number at '+n(S.retireAge)+', in today’s money';
+  add('Monthly expenses today',inr(n(S.exp)));
+  if(c.x.emi)add('Home loan EMI, gone once repaid','−'+inr(c.x.emi));
+  if(c.x.rent)add('Rent, gone once you own a home','−'+inr(c.x.rent));
+  if(f.spend)add('Spending 20% less','−'+inr(n(S.exp)-c.x.emi-c.x.rent-c.live));
+  if(c.x.prem)add('Health insurance premium','+'+inr(c.x.prem));
+  add('Needed each month',inr(c.month),1);
+  add('Savings to pay for that, taking out '+swrOf(f)+'% a year',cr(c.pot));
+  if(f.sell)add('Tax when you sell','+'+cr(c.gross-c.pot));
+  if(c.debt[N]>0)add(life('home').st==='buy'&&N<c.x.bm?'Home still to buy':'Home loan still left at '+n(S.retireAge),'+'+cr(c.debt[N]/I));
+  if(c.after[N]>0)add('Big expenses after '+n(S.retireAge),'+'+cr(c.after[N]));
+  add('Total',cr(c.goal[N]/I),1);
+  $('build').innerHTML='<div class="bd">'+rows.join('')+'</div>';$('oNumS').textContent=!c.cost.slice(1,N+1).some(v=>v>0)?'':'Big expenses before '+n(S.retireAge)+' aren’t in this total. They come out of your savings on the way and show as dips on the graph.';
+}
+function drawProj(c0,f,a,fire,N,need,sip){
+  const svg=$('proj'),box=$('projL'),W=svg.clientWidth||600,Hh=350,pl=62,pr=12,pt=W<500?64:80,pb=54,inf=1+n(S.infl)/100;
+  $('modeNote').textContent=FUT?'Amounts as you’d see them in that year. Your goal rises with '+S.infl+'% inflation.':'Inflation is taken out, so every amount means what it would buy today.';
+  if(!H.size){svg.innerHTML='';box.innerHTML='';return}
+  const end=Math.min(60,Math.max(10,Math.ceil(Math.max(N,fire||0)/12)+3)),E=end*12,val=(v,m)=>FUT?v:v/Math.pow(inf,m/12),T=m=>val(target(m,f),m);
+  const ne=Math.min(fire===null?E:fire,E),showN=N>0&&need!==null&&need>0,na=showN?run(c0,need,N,f):[];
+  let max=Math.max(...Array.from({length:end+1},(_,i)=>T(i*12)),val(a[ne],ne),c0)||1;const u=Math.pow(10,Math.floor(Math.log10(max/4))),tick=[1,2,2.5,5,10].map(k=>k*u).find(k=>k*4>=max)||max/4;
+  const x=m=>pl+(W-pl-pr)*m/E,y=v=>pt+(Hh-pt-pb)*(1-v/max),L=[];
+  const lab=(txt,css,cls)=>L.push(`<div class="${cls||''}" style="${css}">${esc(txt)}</div>`);
+  const path=(fn,b)=>{let d='';for(let m=0;m<b;m++)d+=(d?'L':'M')+x(m).toFixed(1)+','+y(fn(m)).toFixed(1);return d+(d?'L':'M')+x(b).toFixed(1)+','+y(fn(b)).toFixed(1)};
   let g='';
-  for(let i=0;i<=4;i++){const v=max*i/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${yv(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(cr(v))}</text>`}
-  const step=end>20?10:5;
-  for(let y=0;y<=end;y+=step)g+=`<text x="${x(y)}" y="${Hh-8}" text-anchor="middle" font-size="12" fill="var(--mute)">age ${esc(Math.round(n(S.age)+y))}</text>`;
-  const line=k=>pts.map((p,i)=>(i?'L':'M')+x(p.y).toFixed(1)+','+yv(p[k]).toFixed(1)).join('');
-  g+=`<path d="${line('b')}L${x(pts[pts.length-1].y)},${yv(0)}L${x(0)},${yv(0)}Z" fill="var(--gold)" opacity=".14"/>`;
-  g+=`<path d="${line('t')}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="6 5"/>`;
-  g+=`<path d="${line('b')}" fill="none" stroke="var(--gold)" stroke-width="3"/>`;
-  if(fire&&fire/12<=end){const fx=x(fire/12),fy=yv(target(fire));g+=`<circle cx="${fx}" cy="${fy}" r="6" fill="var(--gold)"/><text x="${Math.min(fx,W-80)}" y="${Math.max(fy-12,14)}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">FIRE · age ${esc((n(S.age)+fire/12).toFixed(1))}</text>`}
-  svg.innerHTML=g;
+  for(let v=0;v<=max*1.001;v+=tick){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;lab(v?'₹'+(tick>=5e6?+(v/1e7).toFixed(1)+' Cr':+(v/1e5).toFixed(0)+' L'):'₹0',`right:${W-pl+8}px;top:${y(v)-8}px`,'ax')}
+  for(let i=0;i<=end;i+=end>20?10:5)lab((i?'':'Age ')+Math.round(n(S.age)+i),`left:${x(i*12)}px;top:${Hh-20}px;transform:translateX(${i?'-50%':'-12px'})`,'ax');
+  const ev=[];if(f.job)ev.push([60,'job']);if(f.med&&outOfPocket()>0)ev.push([144,'med']);if(f.crash)ev.push([216,'crash']);if(life('home').st==='buy'&&f.home)ev.push([ctx(f).x.bm,'home']);for(const[id,m]of goalsIn(f))ev.push([Math.max(1,monthsTo(m.year)),id.replace(/^life_/,'')]);
+  ev.sort((p,q)=>p[0]-q[0]);let px=-99;for(const[m,k]of ev){if(m>E)continue;const X=Math.max(x(m),px+19);if(X>W-8)break;px=X;g+=`<line x1="${x(m)}" x2="${x(m)}" y1="${y(val(a[Math.min(m,ne)],Math.min(m,ne)))}" y2="${Hh-pb}" stroke="var(--mute)" stroke-dasharray="2 3" opacity=".6"/><g transform="translate(${X-8} ${Hh-pb+7}) scale(.67)" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]||IC.flag}"/></g>`}
+  CHART={a,f,E,W,pl,pr,ne,val,T,x};
+  const line=(d,c,w,ds)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"${ds?` stroke-dasharray="${ds}"`:''}/>`;
+  g+=line(path(T,E),'var(--mute)',2,'6 5');
+  const short=N?target(N,f)-a[N]:0,gap=N>0&&short>target(N,f)*.02&&(fire===null||fire>N);
+  if(gap){const yc=y(val(a[N],N));g+=line(`M${x(N)},${yc}V${y(T(N))}`,'var(--down)',2,'3 4');
+    if(yc+50<Hh-pb)lab(cr(val(short,N))+' short\nat '+n(S.retireAge),(x(N)+100>W?'right:0':'left:'+(x(N)-6)+'px')+`;top:${yc+14}px;background:var(--panel);padding:0 4px;color:var(--down)`)}
+  if(showN)g+=line(path(m=>val(na[m],m),N),'var(--blue)',3);
+  g+=line(path(m=>val(a[m],m),ne),'var(--gold)',3);
+  const tag=(txt,m,c,lift)=>{const X=x(m),r=W-pr-X<46;g+=`<circle cx="${X}" cy="${y(T(m))}" r="7" fill="${c}"/>`;lab(txt,`left:${r?W-pr:X}px;top:${y(T(m))-14-lift}px;transform:translate(${r?'-100%':FUT?'-85%':'-50%'},-100%);text-align:${r||FUT?'right':'center'};color:${c}`)};
+  if(showN)tag(W<500?'At '+n(S.retireAge):'Age '+n(S.retireAge)+'\n'+inr(need)+'/mo',N,'var(--blue)',0);
+  if(fire>0&&fire<=E)tag(W<500?'At '+Math.round(n(S.age)+fire/12):'Age '+(n(S.age)+fire/12).toFixed(1).replace('.0','')+'\n'+inr(sip)+'/mo',fire,'var(--gold)',showN&&Math.abs(x(fire)-x(N))<(W<500?52:104)?(W<500?20:38):0);
+  if(W>=500)lab('Goal at '+n(S.retireAge)+': '+cr(T0(f)),`left:${pl+6}px;top:${y(T(0))-(FUT?48:24)}px;background:var(--panel)`);
+  if(!FUT)lab('Today '+cr(c0),`left:${pl+6}px;top:${y(c0)+12}px`);
+  svg.innerHTML=g;box.innerHTML=L.join('');if(!$('read').dataset.on)$('read').textContent='Touch or point at the graph to see any age.';
+  $('lgNow').textContent='Your plan, '+inr(sip)+'/mo';$('lgNeed').textContent='Retire at '+n(S.retireAge)+(showN?', '+inr(need)+'/mo':'');$('lgGoal').textContent='Your goal, '+cr(T0(f))+(FUT?' in today’s money':'');
 }
 function renderAlloc(){
   const by={};let tot=0;
   for(const[,h]of visible()){const c=h.category||'Other';by[c]=(by[c]||0)+n(h.current);tot+=n(h.current)}
   const list=Object.entries(by).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
-  $('alloc').innerHTML=list.length?list.map(([c,v])=>`<div class="a"><div>${esc(c)}</div><div class="bar"><i style="width:${(v/list[0][1]*100).toFixed(1)}%"></i></div><div class="p num">${esc(cr(v))} · ${(v/tot*100).toFixed(1)}%</div></div>`).join(''):'<div class="empty">No holdings yet.</div>';
+  const gv=list.filter(([c])=>GROW.includes(c)).reduce((a,[,v])=>a+v,0),gp=tot?gv/tot*100:0;
+  $('alloc').innerHTML=list.length?`<div style="margin-bottom:10px"><div class="stk"><i style="flex:${100-gp};background:var(--c2)"></i><i style="flex:${gp};background:var(--c1)"></i></div><div class="sk"><div><i style="background:var(--c2)"></i><span>Steady: FDs, bonds, EPF, cash and other</span><b>${Math.round(100-gp)}%</b></div><div><i style="background:var(--c1)"></i><span>Growth: shares, funds and NPS</span><b>${Math.round(gp)}%</b></div></div></div>`+list.map(([c,v])=>`<div class="a"><div>${esc(c)}</div><div class="bar"><i style="width:${(v/list[0][1]*100).toFixed(1)}%"></i></div><div class="p num">${esc(cr(v))} · ${(v/tot*100).toFixed(1)}%</div></div>`).join(''):'<div class="empty">No holdings yet.</div>';
 }
 function renderTotals(){
   const t=totals(visible());
@@ -571,8 +961,8 @@ function applyHoldings(snap){
 }
 
 /* ---------- settings ---------- */
-const FIELDS={f_age:'age',f_retire:'retireAge',f_exp:'exp',f_sip:'sip',f_step:'step',f_ret:'ret',f_infl:'infl',f_swr:'swr',f_recv:'recv'};
-function fillSettings(){for(const[id,k]of Object.entries(FIELDS)){const el=$(id);if(el===document.activeElement)continue;if(el.type==='checkbox')el.checked=!!S[k];else if(String(el.value)!==String(S[k]))el.value=S[k]}$('sampleNote').style.display=S.touched?'none':'block';$('assumeSum').textContent='Age '+S.age+' · '+inr(n(S.exp))+'/mo spend · '+inr(n(S.sip))+'/mo invest · '+S.ret+'%';if(!S.touched)$('assume').open=true}
+const FIELDS={f_age:'age',f_retire:'retireAge',f_exp:'exp',f_sip:'sip',f_step:'step',f_ret:'ret',f_eq:'eq',f_fd:'fd',f_infl:'infl',f_swr:'swr',f_recv:'recv'};
+function fillSettings(){for(const[id,k]of Object.entries(FIELDS)){const el=$(id);if(el===document.activeElement)continue;if(el.type==='checkbox')el.checked=!!S[k];else if(String(el.value)!==String(S[k]))el.value=S[k]}$('sampleNote').style.display=S.touched?'none':'block';$('assumeSum').textContent='Age '+S.age+' · '+inr(n(S.exp))+'/mo spend · '+inr(n(S.sip))+'/mo invest';if(settingsReady&&!S.touched)$('assume').open=true}
 let sTimer=null,sChain=Promise.resolve();
 function queueSettings(){
   clearTimeout(sTimer);
@@ -665,24 +1055,25 @@ function fillCard(id,yr){
     setO(c,'bar',p.toFixed(1)+'%');setO(c,'big',cr(A)+' by '+n(m.year));
     if(nw>=A){setO(c,'st','Reached','up');setO(c,'say','');return}
     const ok=py!==null&&py<=n(m.year);
-    setO(c,'st',py?(ok?'On track: around '+py:'Late: around '+py):'Not within 50 years',ok?'up':'down');
+    setO(c,'st',py?(ok?'On track: around '+py:'Late: around '+py):'Not within 60 years',ok?'up':'down');
     const need=sipFor(nw,monthsTo(m.year),A);
-    setO(c,'say',ok?'At your current plan, with your full net worth compounding at '+S.ret+'%.':need===null?'Not reachable by then at '+S.ret+'%.':'Needs '+inr(need)+' a month from now, stepping up '+S.step+'% a year.');
+    setO(c,'say',ok?'At your current plan, with tax and setbacks included.':need===null?'Not reachable by then.':'Needs '+inr(need)+' a month from now, stepping up '+S.step+'% a year.');
     return}
   const N=Math.max(0,Math.round((n(S.retireAge)-age)*12)),c0=corpus();
   if(m.kind==='coast'){
-    const R=n(S.ret)/100,coastAt=y=>target(N)/Math.pow(1+R,Math.max(0,N/12-y));
-    const hit=yr.find(q=>q.b>=coastAt(q.y)),now=coastAt(0);
+    const now=coastFor(N);let hit=null;for(let y=0;y*12<=N;y++)if(run(c0,n(S.sip),N,base(),{stop:y*12})[N]>=target(N)){hit={y};break}
+    if(now===null){setO(c,'name','Coast FIRE');setO(c,'big','Out of reach');setO(c,'st','Set a later retirement age','down');setO(c,'say','');return}
     setO(c,'name','Coast FIRE');setO(c,'bar',Math.min(100,c0/now*100).toFixed(1)+'%');setO(c,'big',cr(now)+' needed today');
-    setO(c,'st',c0>=now?'Reached: you could stop investing':hit?'Around age '+Math.round(age+hit.y)+' ('+(yNow()+hit.y)+')':'Not within 50 years',c0>=now?'up':'');
+    setO(c,'st',c0>=now?'Reached: you could stop investing':hit?'Around age '+Math.round(age+hit.y)+' ('+(yNow()+hit.y)+')':'Not before '+S.retireAge+' on this plan',c0>=now?'up':'');
     setO(c,'say','Past this point your corpus reaches your FIRE number by '+S.retireAge+' with no new money. Investing after that is optional.');
     return}
   const {fire}=simulate(c0);
   setO(c,'name','Financial independence');setO(c,'bar',Math.min(100,c0/T0()*100).toFixed(1)+'%');setO(c,'big',cr(T0())+' in today’s money');
-  setO(c,'st',fire===null?'Not within 50 years':fire===0?'Reached':'At age '+(age+fire/12).toFixed(1)+' ('+(yNow()+Math.floor((new Date().getMonth()+fire)/12))+')',fire!==null&&fire<=N?'up':fire===null?'down':'');
-  setO(c,'say','Target age '+S.retireAge+'. Expenses of '+inr(n(S.exp))+' a month at a '+S.swr+'% withdrawal rate.');
+  setO(c,'st',fire===null?'Not within 60 years':fire===0?'Reached':'At age '+(age+fire/12).toFixed(1)+' ('+(yNow()+Math.floor((new Date().getMonth()+fire)/12))+')',fire!==null&&fire<=N?'up':fire===null?'down':'');
+  setO(c,'say','Target age '+S.retireAge+'. Expenses of '+inr(n(S.exp))+' a month, taking out '+swrOf(base())+'% a year, with your life answers included.');
 }
 function renderCards(){
+  CTX.clear();
   const {yr}=simulate(corpus());
   const ids=[...MSD.keys()].sort((a,b)=>msOrder(MSD.get(a),MSD.get(b)));
   const box=$('cards');
@@ -704,9 +1095,10 @@ function renderGap(){
   let goals=0,em=0;
   for(const m of list){if(m.kind==='goal'){const g=goalCalc(m);if(g.sip)goals+=g.sip}
     if(m.kind==='emergency'){let have=0;for(const[,h]of H)if(LIQ.includes(h.category))have+=n(h.current);em+=Math.max(0,n(m.amount)-have)/12}}
-  const fs=list.some(m=>m.kind==='fire'||m.kind==='coast')?(sipFor(c0,N,target(N))||0):0;
+  const fs=list.some(m=>m.kind==='fire'||m.kind==='coast')?(sipFor(c0,N,target(N,{...base(),nog:true}),{...base(),nog:true})||0):0;
   const parts=[['Financial independence',fs,'var(--gold)'],['Goals',goals,'var(--up)'],['Emergency fund, for a year',em,'var(--mute)']].filter(p=>p[1]>0);
   const tot=parts.reduce((a,p)=>a+p[1],0);
+  if(!parts.length){$('gap').hidden=true;return}
   $('gap').hidden=false;$('gapTot').textContent=inr(tot)+' a month';
   const have=n(S.sip);
   $('gapVs').textContent='You invest '+inr(have)+' a month today. '+(tot<=have?'That covers it.':'That leaves '+inr(tot-have)+' a month to find, or push some dates later.');
@@ -720,7 +1112,7 @@ function msSave(id,patch){
 $('cards').addEventListener('change',e=>{
   const el=e.target,f=el.dataset.f,c=el.closest('.card');if(!f||!c)return;
   const id=c.dataset.id,v=el.type==='checkbox'?el.checked:f==='name'?el.value:n(el.value);
-  MSD.set(id,{...MSD.get(id),[f]:v});renderCards();msSave(id,{[f]:v});
+  MSD.set(id,{...MSD.get(id),[f]:v});renderAll();msSave(id,{[f]:v});
 });
 $('cards').addEventListener('click',e=>{
   const b=e.target.closest('.x');if(!b||readOnly||!db)return;
@@ -735,7 +1127,7 @@ const MS=[[1e7,'₹1 Cr'],[2e7,'₹2 Cr'],[5e7,'₹5 Cr'],[1e8,'₹10 Cr']];
 function renderMilestones(yr){
   const nw=totals(visible()).cur,y0=yNow();
   $('ms').innerHTML=MS.map(([v,l])=>{const p=Math.min(100,nw/v*100);const hit=yr.find(q=>q.b>=v);
-    const w=nw>=v?'Reached':hit?'Around '+(y0+hit.y)+' · age '+Math.round(n(S.age)+hit.y):'Beyond 50 years';
+    const w=nw>=v?'Reached':hit?'Around '+(y0+hit.y)+' · age '+Math.round(n(S.age)+hit.y):'Beyond 60 years';
     return `<div class="m"><div class="n">${l}</div><div class="bar"><i style="width:${p.toFixed(1)}%"></i></div><div class="w"><span class="num">${p.toFixed(1)}%</span> · ${esc(w)}</div></div>`}).join('');
 }
 
@@ -750,6 +1142,7 @@ const GOALS=[
 ];
 const RISK={low:{ret:8,t:'Steady',d:'Mostly FDs, bonds and debt funds. Assumes 8% a year.'},mid:{ret:10,t:'Balanced',d:'A mix of equity and debt. Assumes 10% a year.'},high:{ret:12,t:'Growth',d:'Mostly equity; you can sit through big drops. Assumes 12% a year.'}};
 let W=null,step=0;
+const lid=k=>'life_'+k; // planner goals share ids with the answers on the FIRE plan, so nothing is counted twice
 const STEPS=[
  {t:'Let’s start with time',why:'Your age and the age you want work to become optional set how long your money has to grow.',
   html:()=>`<div class="two"><label><span>Your age</span><input id="w_age" type="number" inputmode="decimal" value="${W.age}"></label><label><span>Work optional by age</span><input id="w_ret" type="number" inputmode="decimal" value="${W.retireAge}"></label></div>`,
@@ -768,7 +1161,7 @@ const STEPS=[
      $('w_deps').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',W.deps.includes(x.textContent)))};
    $('w_steady').onclick=e=>{const b=e.target.closest('button');if(!b)return;W.steady=b.dataset.v==='1';$('w_steady').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}},
   read:()=>W.deps.length?'':'Pick at least one, or "No one".'},
- {t:'How do you handle market swings?',why:'This only sets the return the projections assume. It is not a recommendation of what to buy.',
+ {t:'How do you handle market swings?',why:'This sets the return your goals assume. Your FIRE plan uses what you actually hold. It is not a recommendation of what to buy.',
   html:()=>`<div class="opt" id="w_risk">${Object.entries(RISK).map(([k,r])=>`<button type="button" data-k="${k}" aria-pressed="${W.risk===k}"><b>${r.t}</b><span>${r.d}</span></button>`).join('')}</div>`,
   wire:()=>{$('w_risk').onclick=e=>{const b=e.target.closest('button');if(!b)return;W.risk=b.dataset.k;$('w_risk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}},
   read:()=>W.risk?'':'Pick one.'},
@@ -792,7 +1185,7 @@ function plan(){
   if(deps.length&&!W.ins.includes('Term life insurance'))out.push({kind:'protect',name:'Term life insurance',note:'A common rule of thumb is cover of 10–15 times yearly income'+(W.income?', about '+cr(W.income*12*10)+'–'+cr(W.income*12*15)+' for you':'')+'.'});
   const months=6+(deps.length?3:0)+(W.steady?0:3);
   out.push({kind:'emergency',name:'Emergency fund · '+months+' months',amount:months*W.exp,months});
-  for(const g of GOALS)if(W.goals[g.k])out.push({kind:'goal',name:g.name,amount:W.goals[g.k].amount,year:W.goals[g.k].year,infl:g.infl,saved:0});
+  for(const g of GOALS)if(W.goals[g.k])out.push({kind:'goal',k:g.k,name:g.name,amount:W.goals[g.k].amount,year:W.goals[g.k].year,infl:g.infl,saved:0});
   out.push({kind:'coast',name:'Coast FIRE'},{kind:'fire',name:'Financial independence'});
   return out;
 }
@@ -806,7 +1199,7 @@ function drawStep(){
   const f=$('wizBody').querySelector('input,button');f&&f.focus();
 }
 function openWiz(){
-  W={age:n(S.age),retireAge:n(S.retireAge),exp:n(S.exp),income:n(S.income),sip:n(S.sip),step:n(S.step),deps:Array.isArray(S.deps)?[...S.deps]:[],steady:S.steady!==false,risk:S.risk||'',goals:{...(S.goals||{})},ins:Array.isArray(S.ins)?[...S.ins]:[]};
+  W={age:n(S.age),retireAge:n(S.retireAge),exp:n(S.exp),income:n(S.income),sip:n(S.sip),step:n(S.step),deps:Array.isArray(S.deps)?[...S.deps]:[],steady:S.steady!==false,risk:S.risk||'',goals:Object.fromEntries(GOALS.filter(g=>MSD.has(lid(g.k))).map(g=>[g.k,{amount:n(MSD.get(lid(g.k)).amount),year:n(MSD.get(lid(g.k)).year)}])),ins:Array.isArray(S.ins)?[...S.ins]:[]};
   step=0;$('wiz').classList.add('on');drawStep();
 }
 const closeWiz=()=>{$('wiz').classList.remove('on');$('wizBtn').focus()};
@@ -823,8 +1216,8 @@ $('wizNext').addEventListener('click',async()=>{
     S={...S,age:W.age,retireAge:W.retireAge,exp:W.exp,income:W.income,sip:W.sip,step:W.step,deps:W.deps,steady:W.steady,risk:W.risk,ret:RISK[W.risk].ret,goals:W.goals,ins:W.ins,touched:true};
     fillSettings();renderAll();
     await db.doc('settings/fire').set({...S});
-    for(const[id,m]of [...MSD.entries()])if(m.src==='planner')await db.doc('milestones/'+id).delete();
-    let o=Date.now();for(const m of plan())await db.collection('milestones').doc().set({...m,src:'planner',order:o++});
+    for(const[id,m]of [...MSD.entries()])if(m.src==='planner'||GOALS.some(g=>lid(g.k)===id&&!W.goals[g.k]))await db.doc('milestones/'+id).delete();
+    let o=Date.now();for(const{k,...m}of plan())await(k?db.doc('milestones/'+lid(k)):db.collection('milestones').doc()).set({...(k&&MSD.get(lid(k))||{}),...m,src:k?'life':'planner',order:o++});
     status('Plan saved');closeWiz();show('goals');
   }catch(e){onWriteErr(e);$('wErr').textContent='Part of the plan could not be saved. Try again.'}
   b.disabled=false;b.textContent='Save my plan';
@@ -839,7 +1232,6 @@ function show(v){if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;
   window.scrollTo(0,0);requestAnimationFrame(()=>{renderFire();renderHist()})}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('a[data-v]');if(!t)return;e.preventDefault();show(t.dataset.v);try{history.replaceState(null,'','#'+t.dataset.v)}catch(_){}});
-if(innerWidth>820)$('assume').open=true;
 show(location.hash.slice(1));
 
 /* ---------- connect (Supabase) ---------- */
@@ -905,7 +1297,7 @@ function startData(uid){
   let got=false;const timer=setTimeout(()=>{if(!got)status("Can't reach your database yet. Check your connection.")},10000);
   db.collection('holdings').onSnapshot(snap=>{applyHoldings(snap);if(!got){got=true;clearTimeout(timer);status('All changes saved')}},e=>{clearTimeout(timer);status('Your holdings could not be loaded: '+e.message)});
   db.doc('settings/fire').onSnapshot(snap=>{if(snap.exists)S={...DEF,...snap.data()};settingsReady=true;fillSettings();renderAll()},()=>{});
-  db.collection('milestones').onSnapshot(snap=>{const seen=new Set();for(const d of snap.docs){seen.add(d.id);const m={...d.data()};const c=cards.get(d.id),ae=document.activeElement;if(c&&c.contains(ae)&&ae.dataset.f&&MSD.has(d.id))m[ae.dataset.f]=MSD.get(d.id)[ae.dataset.f];MSD.set(d.id,m)}for(const id of [...MSD.keys()])if(!seen.has(id))MSD.delete(id);$('cardsEmpty').textContent='No milestones yet. Start with "Plan my milestones".';renderCards()},()=>{});
+  db.collection('milestones').onSnapshot(snap=>{const seen=new Set();for(const d of snap.docs){seen.add(d.id);const m={...d.data()};const c=cards.get(d.id),ae=document.activeElement;if(c&&c.contains(ae)&&ae.dataset.f&&MSD.has(d.id))m[ae.dataset.f]=MSD.get(d.id)[ae.dataset.f];MSD.set(d.id,m)}for(const id of [...MSD.keys()])if(!seen.has(id))MSD.delete(id);$('cardsEmpty').textContent='No milestones yet. Start with "Plan my milestones".';renderAll()},()=>{});
   db.collection('snapshots').onSnapshot(snap=>{SNAPS=snap.docs.map(d=>d.data()).filter(p=>p&&typeof p.date==='string');renderHist()},()=>{});
 }
 $('loginForm').addEventListener('submit',async e=>{
