@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wealth Ledger</title>
+<meta name="theme-color" content="#0F1419">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F1E8,#0F1419);--panel:light-dark(#FFFDF8,#161B22);--line:light-dark(#DDD5C3,#2A323D);--ink:light-dark(#1A1F26,#ECE7DA);--mute:light-dark(#5F6672,#8B94A3);--gold:light-dark(#9A7414,#C9A227);--gold2:light-dark(#B8892A,#E3C158);--up:light-dark(#21784F,#4FAE7E);--down:light-dark(#B4432C,#D9634A);--field:light-dark(#FFFFFF,#0F1419);--blue:light-dark(#2A689C,#8DBDEB);--c1:light-dark(#9A7414,#B8921F);--c2:light-dark(#2A689C,#4A8FD0);--c3:light-dark(#B4432C,#D9634A);--c4:light-dark(#21784F,#2F9E75)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,.big{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.num{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.lede{color:var(--mute);margin:0 0 20px;max-width:68ch}
+.up{color:var(--up)}.down{color:var(--down)}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input,select{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);padding:8px 16px;cursor:pointer}
+button.pri{background:var(--gold);border-color:var(--gold);color:#14110A;font-weight:600}
+label span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="home">
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:22px 0 18px}
+.top h1{font-size:clamp(32px,5vw,44px)}
+.top h1 em{font-style:normal;color:var(--gold)}
+#status{font-size:13px;color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:18px 0 40px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.nw .k{font-size:14px;color:var(--mute)}
+.nw .big{font-size:clamp(46px,9vw,76px);color:var(--ink);margin:6px 0 4px}
+.nw .full{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi .k{font-size:13px;color:var(--mute)}
+.kpi .v{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(19px,3vw,24px);margin-top:2px}
+.kpi .s{font-size:13px}
+.ringbox{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:420px){.ringbox{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.ringbox svg{width:100%;max-width:170px;height:auto;display:block}
+.ringbox .t{font-size:14px;color:var(--mute)}
+.ringbox .f{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0}
+.stale{display:none;margin-top:14px;padding:10px 14px;border-radius:10px;border:1px solid var(--gold);color:var(--ink);font-size:14px}
+</style>
+<header class="wrap">
+  <div class="top">
+    <h1>Wealth <em>Ledger</em></h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="lockBtn" hidden>Fingerprint lock: off</button><button type="button" id="signOut" hidden>Sign out</button></div>
+  </div>
+  <div id="status">Connecting to your saved data…</div>
+  <div class="hero" data-tab="home">
+    <div class="nw">
+      <div class="k" id="nwLabel">Net worth</div>
+      <div class="big num" id="nw">—</div>
+      <div class="full num" id="nwFull"></div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">Invested</div><div class="v num" id="kInv">—</div><div class="s num" id="kInvS"></div></div>
+        <div class="kpi"><div class="k">Gain</div><div class="v num" id="kGain">—</div><div class="s num" id="kGainS"></div></div>
+        <div class="kpi"><div class="k">Owed to you</div><div class="v num" id="kRecv">—</div><div class="s" id="kRecvS">receivables</div></div>
+      </div>
+      <div class="stale" id="stale"></div>
+    </div>
+    <div class="ringbox">
+      <svg viewBox="0 0 170 170" aria-hidden="true">
+        <circle cx="85" cy="85" r="72" fill="none" stroke="var(--line)" stroke-width="14"/>
+        <circle id="ringArc" cx="85" cy="85" r="72" fill="none" stroke="var(--gold)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 453" transform="rotate(-90 85 85)"/>
+        <text id="ringPct" x="85" y="92" text-anchor="middle" font-family="Fraunces,serif" font-weight="600" font-size="34" fill="var(--ink)">—</text>
+        <text x="85" y="114" text-anchor="middle" font-size="12" fill="var(--mute)">of FIRE number</text>
+      </svg>
+      <div>
+        <div class="t">With tax and setbacks, you reach FIRE</div>
+        <div class="f" id="fireWhen">—</div>
+        <div class="t" id="fireSub"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+body:not([data-view=home]) [data-tab=home],body:not([data-view=plan]) [data-tab=plan],body:not([data-view=goals]) [data-tab=goals],body:not([data-view=holdings]) [data-tab=holdings],body:not([data-view=history]) [data-tab=history]{display:none!important}
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs div{max-width:1180px;margin:0 auto;padding:0 18px;display:flex;gap:4px}
+.tabs a{display:flex;align-items:center;gap:8px;padding:12px 14px;min-height:48px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:2px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--gold)}
+.tabs svg{width:20px;height:20px;flex:none}
+main section:first-of-type,main section[data-tab]{border-top:0}
+@media(max-width:820px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
+ .tabs div{padding:0 4px;gap:0;justify-content:space-around}
+ .tabs a{flex:1;flex-direction:column;justify-content:center;gap:3px;font-size:11px;padding:8px 2px;border:0;min-height:62px}
+ .tabs a[aria-current=page]{color:var(--gold)}
+ .top{padding:14px 0 6px}.top h1{font-size:28px}
+ .hero{padding:12px 0 24px;gap:16px}
+ section{padding:22px 0}
+ .lede{font-size:15px;margin-bottom:14px}
+ h2{font-size:26px}
+}
+</style>
+<nav class="tabs" aria-label="Sections"><div>
+ <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Overview</span></a>
+ <a href="#plan" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>FIRE plan</span></a>
+ <a href="#goals" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg><span>Goals</span></a>
+ <a href="#holdings" data-v="holdings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Holdings</span></a>
+ <a href="#history" data-v="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg><span>History</span></a>
+</div></nav>
+
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.fgrid label.ck{display:flex;gap:10px;align-items:center;align-self:end;min-height:44px}
+.fgrid label.ck input{width:22px;min-height:22px;height:22px}
+.fgrid label.ck span{display:inline;margin:0;font-size:15px;color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.out .k{font-size:13px;color:var(--mute)}
+.out .v{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(22px,3.4vw,28px);margin:2px 0}
+.out .s{font-size:13px;color:var(--mute)}
+.out.key{border-color:var(--gold)}
+.out.key .v{color:var(--gold)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.tiers div{font-size:13px;color:var(--mute)}.tiers b{display:block;color:var(--ink);font-weight:500}
+.vd{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(25px,3.4vw,32px);line-height:1.2;margin:8px 0 10px;text-wrap:balance}.vd em{font-style:normal;color:var(--gold)}
+.vs{margin:0 0 6px;max-width:70ch;font-size:16px;color:var(--mute)}.vs b{color:var(--blue);font-weight:600}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.hero2{display:grid;gap:18px;margin-bottom:12px}
+.h2top{display:none;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}.h2top .big{font-size:76px;color:var(--gold);line-height:.95}.h2top b{display:block;font-size:18px;font-weight:600;line-height:1.25}.h2top span{font-size:14px;color:var(--mute)}
+.tl{position:relative;height:74px;margin:0 6px}.tl .rail{position:absolute;left:0;right:0;top:33px;height:8px;border-radius:4px;background:var(--line)}
+.tl .band{position:absolute;top:27px;height:20px;border-radius:10px;background:var(--gold);opacity:.28}.tl .fill{position:absolute;left:0;top:33px;height:8px;border-radius:4px;background:var(--gold)}
+.tl .pt{position:absolute;top:28px;width:18px;height:18px;margin-left:-9px;border-radius:9px;border:2px solid var(--panel)}
+.tl .lb{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600}
+.meter{display:grid;gap:6px}.meter div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:14px}.meter div:first-child span{color:var(--mute)}
+.meter .bar{height:14px;border-radius:7px}.meter .bar i{border-radius:7px 0 0 7px}
+.nearB{width:100%}
+.nudge{width:100%;border-color:var(--gold);font-weight:600;font-size:15px}
+.ptabs,#tilesBox,.shf{display:none}
+.more{font-size:14px;min-height:44px;padding:6px 12px;color:var(--gold);background:transparent;display:none}
+.read{min-height:22px;font-size:14px;color:var(--mute);margin-bottom:4px}.read b{color:var(--ink);font-weight:600}
+#projBox{touch-action:pan-y}#cross{position:absolute;top:60px;bottom:50px;width:1px;background:var(--ink);opacity:.5;pointer-events:none}
+.sw .eb{display:block;height:8px;border-radius:0 4px 4px 0;margin-top:6px;min-width:3px;background:var(--line)}.sw[aria-pressed=true] .eb.b{background:var(--down)}.sw[aria-pressed=true] .eb.g,.sw .eb.g2{background:var(--up)}.sw[aria-pressed=false] .eb{opacity:.45}.sw[aria-pressed=false] .eb.b{background:var(--down)}
+.sw svg,.tile svg,#stackC svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sw svg{color:var(--mute)}
+.two2{display:grid;gap:10px;margin:12px 0}.two2 .r{display:grid;gap:4px;font-size:14px}.two2 .r div:first-child{display:flex;justify-content:space-between}.two2 .r span{color:var(--mute)}
+.stk{display:flex;gap:2px;height:26px}.stk i{display:block;height:100%;min-width:3px}.stk i:last-child{border-radius:0 5px 5px 0}
+.sk{display:grid;gap:6px;font-size:14px;margin:10px 0}.sk div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center}.sk i{width:12px;height:12px;border-radius:3px}
+.how summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+@media(max-width:820px){
+ #vd,#vRange,#vNeed,#modeNote,.lnote,#basis,.out.dk,#fire>h2{display:none}
+ .h2top{display:grid}
+ .ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px;position:sticky;top:6px;z-index:15}
+ .ptabs button{border:0;background:transparent;padding:6px 2px;font-size:14px;font-weight:600;color:var(--mute);border-radius:9px}.ptabs button[aria-pressed=true]{background:var(--gold);color:light-dark(#fff,#14110A)}
+ #fire:not([data-pv=path]) .p-path,#fire:not([data-pv=life]) .p-life,#fire:not([data-pv=if]) .p-if,#fire:not([data-pv=sum]) .p-sum{display:none!important}
+ #fire .pgrid{margin-top:0}.pcol:not(:has(.p-if)){gap:0}#fire[data-pv=path] .pgrid,#fire[data-pv=life] .pgrid{display:none}#fire[data-pv=sum] .pgrid,#fire[data-pv=sum] .pcol{gap:0}
+ .more{display:block}#fire:not(.exp) .sw small{display:none}
+ .sw{min-height:60px}
+ #tilesBox{display:block}.tprog{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px;font-size:14px}.tprog b{font-weight:600}
+ .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+ .tile{display:grid;gap:4px;justify-items:start;text-align:start;padding:14px;min-height:104px;border-radius:14px;border:1px dashed var(--mute);background:transparent}
+ .tile b{font-size:15px;font-weight:600;line-height:1.25}.tile span{font-size:13px;color:var(--mute);line-height:1.3}.tile svg{width:26px;height:26px;color:var(--mute)}
+ .tile.on{border:1px solid var(--line);background:var(--panel)}.tile.on svg{color:var(--gold)}.tile.on span{color:var(--ink)}
+ #lifeBox{margin:0}#lifeBox>summary{display:none}
+ #sheet{display:none;position:fixed;inset:0;z-index:45;background:rgba(5,8,12,.6);align-items:flex-end}#sheet.on{display:flex}
+ .shb{width:100%;max-height:85dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--bg);border-radius:18px 18px 0 0;border-top:1px solid var(--line)}
+ #life{overflow:auto;padding:10px 18px 14px}#life .lf{display:none;border:0}#life .lf.cur{display:block}#life .lf .q b{font-family:'Fraunces',Georgia,serif;font-size:22px;line-height:1.2}
+ .shf{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+ #fire .legend{gap:4px 18px}
+ #fire:not([data-pv=path]) .hero2>:not(.h2top){display:none}#fire[data-pv=if] .hero2>.nearB{display:block}#fire[data-pv=if] .hero2{gap:10px}#fire:not([data-pv=path]) .hero2{padding:10px 16px}#fire:not([data-pv=path]) .h2top .big{font-size:46px}#fire:not([data-pv=path]) .h2top b{font-size:16px}
+ #fire[data-pv=if] .hero2{position:sticky;top:6px;z-index:15;box-shadow:0 6px 18px rgba(0,0,0,.35)}#fire[data-pv=if] .ptabs{position:static}
+}
+.assume{margin-bottom:12px}
+.lf{border-top:1px solid var(--line);padding:12px 0}.lf:first-child{border-top:0}
+.lf .q{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,230px);gap:6px 14px;align-items:center}.lf .q b{font-weight:600;font-size:15px}
+.lf .fgrid{margin-top:10px}.lf .say{margin:8px 0 0;font-size:14px;color:var(--mute)}.lf .say b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.lf .q{grid-template-columns:minmax(0,1fr)}}
+.bd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px;margin:8px 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.bd span{color:var(--mute)}.bd b{font-weight:500;text-align:end}.bd .t{color:var(--ink);font-weight:600}
+.pcard h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:21px;line-height:1.2;margin:0}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{border:0;border-radius:0;background:transparent;font-size:14px;font-weight:600;padding:8px 14px}.seg button[aria-pressed=true]{background:var(--gold);color:light-dark(#fff,#14110A)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px;margin-top:12px;align-items:start}
+.pcol{display:grid;gap:12px}.outs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.sw{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;text-align:start}
+.sw i{flex:none;width:40px;height:24px;border-radius:12px;padding:3px;background:light-dark(#A9AEB6,#3A4350)}.sw i::before{content:"";display:block;width:18px;height:18px;border-radius:9px;background:#fff}
+.sw[aria-pressed=true] i{background:var(--gold)}.sw[aria-pressed=true] i::before{margin-left:16px}
+.sw span{flex:1}.sw b{display:block;font-size:15px;font-weight:600;line-height:1.3}.sw small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+.sw em{flex:none;font-style:normal;font-size:14px;font-weight:600;white-space:nowrap;color:var(--mute)}.sw em.up{color:var(--up)}.sw em.down{color:var(--down)}
+#projBox{position:relative;height:350px}#proj{position:absolute;inset:0;width:100%;height:350px;display:block;overflow:visible}
+#projL div{position:absolute;white-space:pre;line-height:1.25;font-size:14px;font-weight:600}#projL .ax{font-size:12px;font-weight:400;color:var(--mute)}
+.legend b{font-weight:400}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px;background:var(--gold)}
+.legend i.t{background:var(--mute)}
+</style>
+<main class="wrap">
+<section id="fire" data-tab="plan">
+  <h2>FIRE plan</h2>
+  <p class="vd" id="vd"></p>
+  <p class="vs" id="vRange"></p>
+  <p class="vs" id="vNeed" style="margin-bottom:18px"></p>
+  <div class="pcard hero2" id="hero2"></div>
+  <div class="ptabs" role="group" aria-label="Parts of your plan"><button type="button" data-pv="path" aria-pressed="true">Path</button><button type="button" data-pv="life" aria-pressed="false">My life</button><button type="button" data-pv="if" aria-pressed="false">What if</button><button type="button" data-pv="sum" aria-pressed="false">Total</button></div>
+  <style>
+  .assume summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .assume summary::-webkit-details-marker{display:none}
+  .assume summary b{font-weight:600}.assume summary span{font-size:14px;color:var(--mute);text-align:end}
+  .assume summary::after{content:"Edit";color:var(--gold);font-weight:600;font-size:14px;flex:none}
+  .assume[open] summary::after{content:"Done"}
+  .assume[open] summary{margin-bottom:14px}
+  </style>
+  <div class="p-life" id="tilesBox"><div class="tprog"><b id="tileN"></b><div class="bar"><i id="tileBar"></i></div></div><div class="tiles" id="tiles"></div></div>
+  <details class="assume p-life" id="assume"><summary><b>Your numbers</b><span id="assumeSum"></span></summary>
+  <div class="fgrid">
+    <label><span>Your age</span><input id="f_age" type="number" inputmode="decimal" min="16" max="80" step="1"></label>
+    <label><span>Retire by age</span><input id="f_retire" type="number" inputmode="decimal" min="20" max="80" step="1"></label>
+    <label><span>Monthly expenses (₹, today)</span><input id="f_exp" type="number" inputmode="decimal" min="0" step="1000"></label>
+    <label><span>Monthly investment (₹)</span><input id="f_sip" type="number" inputmode="decimal" min="0" step="1000"></label>
+    <label><span>Yearly step-up (%)</span><input id="f_step" type="number" inputmode="decimal" min="0" max="50" step="1"></label>
+    <label><span>Shares and funds grow (%/yr)</span><input id="f_eq" type="number" inputmode="decimal" min="0" max="30" step="0.5"></label>
+    <label><span>FDs and bonds earn (%/yr)</span><input id="f_fd" type="number" inputmode="decimal" min="0" max="20" step="0.25"></label>
+    <label><span>Return on goal savings (%/yr)</span><input id="f_ret" type="number" inputmode="decimal" min="0" max="30" step="0.5"></label>
+    <label><span>Inflation (%/yr)</span><input id="f_infl" type="number" inputmode="decimal" min="0" max="20" step="0.5"></label>
+    <label><span>Safe withdrawal rate (%)</span><input id="f_swr" type="number" inputmode="decimal" min="1" max="10" step="0.25"></label>
+    <label class="ck"><input id="f_recv" type="checkbox"><span>Count money owed to me</span></label>
+  </div>
+  <p class="note" id="sampleNote">Age and monthly expenses are placeholders until you change them.</p>
+  </details>
+
+  <details class="assume life p-life" id="lifeBox" open><summary><b>Your life</b><span id="lifeSum"></span></summary>
+    <p class="note lnote" style="margin:0 0 10px">Your FIRE number and path use these answers. Until you answer, tax on interest, a home and big expenses aren't counted, and hospital bills count in full.</p>
+    <div id="sheet"><div class="shb"><div id="life"></div><div class="shf"><button type="button" id="shX">Close</button><button type="button" class="pri" id="shN">Next</button></div></div></div>
+  </details>
+  <div class="pcard p-path">
+    <div class="phead"><h3>Two paths to your goal</h3><div class="seg" role="group" aria-label="Show amounts in"><button type="button" id="mToday" aria-pressed="true">Today's money</button><button type="button" id="mFuture" aria-pressed="false">Future rupees</button></div></div>
+    <p class="note" id="modeNote" style="margin:6px 0 10px"></p>
+    <div class="read" id="read" aria-live="polite"></div>
+    <div id="projBox"><svg id="proj" role="img" aria-label="Projected savings against your FIRE goal by age"></svg><div id="projL" aria-hidden="true"></div><div id="cross" hidden></div></div>
+    <div class="legend"><span><i></i><b id="lgNow"></b></span><span><i style="background:var(--blue)"></i><b id="lgNeed"></b></span><span><i class="t"></i><b id="lgGoal"></b></span></div>
+  </div>
+  <div class="pgrid">
+    <div class="pcard p-if"><div class="phead"><h3>What pushes it later</h3><button type="button" class="more" id="moreBtn" aria-pressed="false">Explain these</button></div><p class="note" id="basis" style="margin:4px 0 8px"></p><div id="risks"></div></div>
+    <div class="pcol">
+      <div class="pcard p-if"><h3>What brings it closer</h3><p class="note lnote" style="margin:4px 0 8px">Switch these on to compare. They are what-ifs, not advice, and they aren't saved.</p><div id="levers"></div></div>
+      <div class="outs2 p-sum">
+        <div class="out" style="grid-column:1/-1"><div class="k" id="oNumK">Your FIRE number</div><div class="v num" id="oNum">—</div><div id="stackC"></div><details class="how"><summary>See how it adds up</summary><div id="build"></div><div class="s" id="oNumS"></div></details>
+          <div class="tiers" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div>Lean (70%)<b class="num" id="oLean">—</b></div><div>Fat (150%)<b class="num" id="oFat">—</b></div></div></div>
+        <div class="out dk"><div class="k">If you keep going as you are</div><div class="v num" id="oNow" style="color:var(--gold)">—</div><div class="s" id="oNowS"></div></div>
+        <div class="out dk"><div class="k" id="oSipK">To retire by your target age</div><div class="v num" id="oSip" style="color:var(--blue)">—</div><div class="s" id="oSipS"></div></div>
+        <div class="out"><div class="k">To stop investing today (Coast FIRE)</div><div class="v num" id="oCoast">—</div><div class="s" id="oCoastS"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mhead{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;align-content:start}
+.card.done{opacity:.7}
+.card .tag{font-size:13px;color:var(--gold);font-weight:500}
+.card .ttl{display:flex;gap:8px;align-items:center}
+.card .ttl input[type=text]{font-family:'Fraunces',serif;font-weight:600;font-size:19px;border-color:transparent;background:transparent;padding:6px 4px}
+.card .ttl input[type=text]:hover,.card .ttl input[type=text]:focus{border-color:var(--line);background:var(--field)}
+.card .ttl .x{flex:none;width:44px;padding:0;color:var(--mute);background:transparent;border-color:transparent}
+.card .ttl .x.arm{background:var(--down);border-color:var(--down);color:#fff;width:auto;padding:0 10px}
+.card .ttl h3{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:0;flex:1}
+.card .f3{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.card .f3 input{min-height:40px;padding:7px 8px}
+.card .big2{font-family:'Fraunces',serif;font-weight:600;font-size:24px;line-height:1.1}
+.card .say{font-size:14px;color:var(--mute)}
+.card .st{font-size:14px;font-weight:500}
+.card .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.card .chk input{width:22px;height:22px;min-height:22px}
+.gapbox[hidden]{display:none}.gapbox{margin-top:22px;border:1px solid var(--gold);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:center}
+@media(max-width:700px){.gapbox{grid-template-columns:minmax(0,1fr)}}
+.gapbox .big2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,4vw,34px)}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--line);margin:6px 0 10px}
+.stack i{display:block;height:100%}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.keys b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:34px 0 14px}
+.ms{display:grid;gap:14px}
+.m{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,12em);gap:12px;align-items:center}
+@media(max-width:560px){.m{grid-template-columns:4.5em minmax(0,1fr)}.m .w{grid-column:2}}
+.m .n{font-family:'Fraunces',serif;font-weight:600;font-size:20px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.m .w{font-size:14px;color:var(--mute)}
+</style>
+<section id="milestones" data-tab="goals">
+  <h2>Milestones</h2>
+  <p class="lede">Answer a few questions and the planner builds your milestones in the order a planner would tackle them: protection first, then an emergency fund, then your goals, then financial independence.</p>
+  <div class="mhead">
+    <button type="button" class="pri" id="wizBtn">Plan my milestones</button>
+    <button type="button" id="addMs">+ Add a goal</button>
+  </div>
+  <div class="cards" id="cards"><div class="empty" id="cardsEmpty">No milestones yet. Start with "Plan my milestones".</div></div>
+  <div class="gapbox" id="gap" hidden>
+    <div><div class="say">To stay on schedule for everything, invest about</div><div class="big2 num" id="gapTot">—</div><div class="say" id="gapVs"></div></div>
+    <div><div class="stack" id="gapBar"></div><div class="keys" id="gapKeys"></div></div>
+  </div>
+  <h3 class="sub">Wealth markers</h3>
+  <div class="ms" id="ms"></div>
+</section>
+
+<style>
+.alloc{display:grid;gap:10px}
+.a{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,9em);gap:12px;align-items:center;font-size:15px}
+@media(max-width:560px){.a{grid-template-columns:minmax(0,1fr) auto}.a .bar{grid-column:1/-1;grid-row:2}}
+.a .p{text-align:end;color:var(--mute);font-size:14px}
+</style>
+<section id="allocation" data-tab="home">
+  <h2>Where it sits</h2>
+  <p class="lede" id="allocLede">Current value by category.</p>
+  <div class="alloc" id="alloc"></div>
+</section>
+
+<style>
+.lhead,.row{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,5.5em) minmax(0,9em) 44px;gap:8px;align-items:center}
+.lhead{font-size:13px;color:var(--mute);padding:0 0 6px;border-bottom:1px solid var(--line)}
+.row{padding:8px 0;border-bottom:1px solid var(--line)}
+.row label span{display:none}
+.row .ret{font-size:14px;text-align:end}
+.row .old input[type=date]{border-color:var(--gold)}
+.row .del{padding:0;width:44px;color:var(--mute)}
+.row .sum{display:none}
+.row .del.arm{background:var(--down);border-color:var(--down);color:#fff;width:auto;padding:0 10px}
+@media(max-width:860px){
+ .lhead{display:none}
+ .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+ .row label span{display:block}
+ .row .nm{grid-column:1/-1}
+ .row .ret{text-align:start;align-self:end;padding-bottom:10px}
+ .row{padding:4px 12px;margin-bottom:8px}
+ .row .sum{display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:start;background:none;border:0;padding:10px 0;min-height:56px;border-radius:0}
+ .row .sn{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .row .sv{font-family:'Fraunces',serif;font-weight:600;font-size:17px;text-align:end}
+ .row .sc{font-size:13px;color:var(--mute)}.row .sr{font-size:13px;text-align:end}
+ .row:not(.open)>label,.row:not(.open)>.ret,.row:not(.open)>.del{display:none}
+ .row.open{padding-bottom:12px}
+ .row.open .sum{border-bottom:1px solid var(--line);margin-bottom:6px}
+}
+.ltot{display:flex;flex-wrap:wrap;gap:8px 24px;padding:14px 0;font-size:15px}
+.ltot b{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin-left:6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#csvBox{display:none;width:100%;min-height:140px;margin-top:12px;font:13px/1.4 'IBM Plex Mono',monospace;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}
+.empty{color:var(--mute);padding:18px 0}
+</style>
+<section id="holdings" data-tab="holdings">
+  <h2>Holdings</h2>
+  <p class="lede">Edit any figure and it saves straight away. Changing a current value stamps today's date; dates older than 90 days are outlined in gold.</p>
+  <div class="lhead"><div>Holding</div><div>Category</div><div>Invested (₹)</div><div>Current (₹)</div><div style="text-align:end">Return</div><div>Updated</div><div></div></div>
+  <div id="ledger"><div class="empty" id="ledgerEmpty">Loading holdings…</div></div>
+  <div class="ltot" id="ltot"></div>
+  <div class="acts">
+    <button type="button" class="pri" id="addBtn">+ Add holding</button>
+    <button type="button" id="csvBtn">Copy as CSV</button>
+  </div>
+  <textarea id="csvBox" readonly aria-label="Holdings as CSV"></textarea>
+</section>
+
+<style>
+#hist{width:100%;height:200px;display:block;margin:6px 0 14px}
+.snaps{display:grid;gap:4px;font-size:15px}
+.snaps div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.snaps div:first-child{font-size:13px;color:var(--mute)}
+.snaps span:not(:first-child){text-align:end}
+</style>
+<section id="history" data-tab="history">
+  <h2>History</h2>
+  <p class="lede">Log a snapshot each month to see how your net worth moves over time. A snapshot records your total net worth.</p>
+  <div class="acts"><button type="button" class="pri" id="snapBtn">Log today's snapshot</button></div>
+  <svg id="hist" role="img" aria-label="Net worth over time"></svg>
+  <div class="snaps" id="snaps"></div>
+</section>
+
+<section data-tab="home" style="font-size:13px;color:var(--mute)">
+  <p>Projections use average returns, today's tax rates and example setbacks. Real life will differ. Use them to plan, not as financial advice. Your data lives in your own Supabase project, behind your login.</p>
+</section>
+</main>
+<style>
+#wiz{position:fixed;inset:0;z-index:50;background:rgba(5,8,12,.6);display:none;align-items:center;justify-content:center;padding:14px}
+#wiz.on{display:flex}
+.wbox{background:var(--bg);border:1px solid var(--line);border-radius:18px;width:min(640px,100%);max-height:calc(100dvh - 28px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.whead{padding:18px 20px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:4px;border-radius:2px;background:var(--line)}.dots i.on{background:var(--gold)}
+.wbody{padding:6px 20px 18px;overflow:auto}
+.wbody h3{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(24px,4vw,30px);line-height:1.1;margin:6px 0 6px}
+.wbody .why{color:var(--mute);font-size:15px;margin:0 0 18px}
+.wbody .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chips button{border-radius:22px;padding:8px 16px}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#14110A;font-weight:600}
+.opt{display:grid;gap:10px}
+.opt button{text-align:start;padding:12px 14px;border-radius:12px}
+.opt button b{display:block}.opt button span{font-size:14px;color:var(--mute)}
+.opt button[aria-pressed=true]{border-color:var(--gold);outline:1px solid var(--gold)}
+.gl{display:grid;gap:10px}
+.gi{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.gi .top{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}
+.gi .top input{width:22px;height:22px;min-height:22px;flex:none}
+.gi .top b{flex:1;font-weight:500}
+.gi .two{margin-top:8px}
+.gi:not(.on) .two{display:none}
+.rv{display:grid;gap:8px}
+.rv div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rv span{color:var(--mute)}
+.wfoot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+</style>
+<style>
+#near{position:fixed;inset:0;z-index:48;background:rgba(5,8,12,.6);display:none;align-items:center;justify-content:center;padding:14px}#near.on{display:flex}
+.nb{background:var(--bg);border:1px solid var(--line);border-radius:18px;width:min(620px,100%);max-height:calc(100dvh - 28px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.nh{padding:16px 20px 12px;border-bottom:1px solid var(--line);display:grid;gap:12px}.nh .r1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.nh .big{font-size:58px;color:var(--gold);line-height:.95;min-width:1.15em}.nh h3{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:20px;line-height:1.2;margin:0}.nh .r1 span{font-size:14px;color:var(--mute)}
+.nc{overflow:auto;padding:14px 20px 18px;display:grid;gap:18px}.nc h4{font-size:15px;font-weight:600;margin:0 0 8px}
+.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pre button{display:grid;gap:2px;padding:10px 6px;text-align:center;justify-items:center}.pre b{font-family:'Fraunces',Georgia,serif;font-size:24px;line-height:1.1}.pre span{font-size:13px;color:var(--mute);line-height:1.25}.pre button[aria-pressed=true]{border-color:var(--gold);outline:1px solid var(--gold)}
+.sl{display:grid;gap:2px;margin-bottom:12px}.sl div{display:flex;justify-content:space-between;gap:10px;font-size:15px;align-items:baseline}.sl b{font-weight:600;text-align:end}.sl small{font-size:13px;color:var(--mute)}
+.sl input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:transparent;accent-color:var(--gold);margin:0}
+.only{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.only button{display:grid;gap:4px;justify-items:start;text-align:start;padding:12px}.only svg{width:20px;height:20px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.only b{font-size:15px;font-weight:600;line-height:1.25}.only span{font-size:13px;color:var(--mute);line-height:1.3}
+.nf{padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:10px}
+@media(max-width:820px){#near{align-items:flex-end;padding:0}.nb{border-radius:18px 18px 0 0;max-height:92dvh}}
+</style>
+<div id="near" role="dialog" aria-modal="true" aria-labelledby="nT"><div class="nb">
+  <div class="nh"><div class="r1"><div class="big" id="nAge" aria-live="polite">—</div><div><h3 id="nT"></h3><span id="nSub"></span></div><button type="button" id="nX" aria-label="Close">✕</button></div><div class="tl" id="nTl" aria-hidden="true"></div></div>
+  <div class="nc">
+    <div><h4>Suggested plans</h4><div class="pre" id="nPre"></div><p class="note" id="nWhy"></p></div>
+    <div><h4>Or set your own</h4><div id="nSl"></div></div>
+    <div><h4 id="nOnlyT"></h4><div class="only" id="nOnly"></div></div>
+    <p class="note" style="margin:0">These are calculations from your answers, not financial advice.</p>
+  </div>
+  <div class="nf"><button type="button" id="nReset">Reset</button><button type="button" class="pri" id="nSave">Save as my target</button></div>
+</div></div>
+<div id="wiz" role="dialog" aria-modal="true" aria-labelledby="wizT">
+  <div class="wbox">
+    <div class="whead"><div class="dots" id="dots"></div><button type="button" id="wizX" aria-label="Close planner">✕</button></div>
+    <div class="wbody" id="wizBody"></div>
+    <div class="wfoot"><button type="button" id="wizBack">Back</button><button type="button" class="pri" id="wizNext">Next</button></div>
+  </div>
+</div>
+
+<style>
+#login{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px}
+#login.on{display:flex}
+#login form{width:min(380px,100%);display:grid;gap:14px}
+#login h2{font-size:38px}#login h2 em{font-style:normal;color:var(--gold)}
+#loginMsg{font-size:14px;color:var(--mute);min-height:1.5em;margin:0}
+</style>
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <form id="loginForm">
+    <h2 id="lgT">Wealth <em>Ledger</em></h2>
+    <label><span>Email</span><input id="lg_email" type="email" autocomplete="username" required></label>
+    <label><span>Password</span><input id="lg_pw" type="password" autocomplete="current-password" required></label>
+    <button type="submit" class="pri" id="lg_btn">Sign in</button>
+    <p id="loginMsg"></p>
+  </form>
+</div>
+<style>
+#lock{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;text-align:center}
+#lock.on{display:flex}
+#lock .in{width:min(360px,100%);display:grid;gap:16px;justify-items:center}
+#lock h2{font-size:38px}#lock h2 em{font-style:normal;color:var(--gold)}
+#lock svg{width:72px;height:72px;color:var(--gold)}
+#lock .pri{width:100%}
+#lockMsg{font-size:14px;color:var(--mute);min-height:1.5em;margin:0}
+#lockPw{background:none;border:0;color:var(--mute);text-decoration:underline}
+</style>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockT"><div class="in">
+  <h2 id="lockT">Wealth <em>Ledger</em></h2>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3a8 8 0 0 1-1.5 4.7M8.5 9.5A4 4 0 0 1 16 11v2c0 2-.4 4-1.2 5.7M5 15.5c.6-1.4 1-2.9 1-4.5a6 6 0 0 1 9.6-4.8M18 9.5c.3.5.5 1 .5 1.5v2c0 1.6-.2 3.1-.6 4.5M9 13v-2a3 3 0 0 1 .2-1"/></svg>
+  <p style="margin:0">Locked. Use your fingerprint or face to open.</p>
+  <button type="button" class="pri" id="lockGo">Unlock</button>
+  <p id="lockMsg"></p>
+  <button type="button" id="lockPw">Use password instead</button>
+</div></div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const CATS=['Fixed Deposit','Debt / Bonds','Bonds + Gold','Gold','Mutual Funds','Equity / Stocks','EPF / PF','NPS','Cash / Savings','Salary / Business Balance','P2P / Other','Receivable','Real Estate','Other'];
+const DEF={age:30,retireAge:45,exp:50000,sip:15000,step:10,ret:11,infl:6,swr:3.5,recv:false,eq:11,fd:6.5,goalAmt:50000000,goalYear:2040,touched:false};
+let S={...DEF};
+const H=new Map();
+let SNAPS=[];
+let db=null,settingsReady=false,readOnly=false;
+const rows=new Map();
+const chains={};
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const n=v=>{const x=Number(v);return isFinite(x)?x:0};
+const inr=v=>(v<0?'−':'')+'₹'+Math.round(Math.abs(v)).toLocaleString('en-IN');
+const cr=v=>{const a=Math.abs(v),s=v<0?'−':'';if(a>=1e7)return s+'₹'+(a/1e7).toFixed(a>=1e9?0:2)+' Cr';if(a>=1e5)return s+'₹'+(a/1e5).toFixed(2)+' L';return s+'₹'+Math.round(a).toLocaleString('en-IN')};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ageDays=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return 9999;const[y,m,d]=s.split('-').map(Number);return Math.floor((Date.now()-new Date(y,m-1,d).getTime())/864e5)};
+const fmtDate=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return '—';const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})};
+const status=t=>{$('status').textContent=t};
+
+function visible(){return [...H.entries()]}
+function totals(list){
+  let inv=0,cur=0,recv=0;
+  for(const[,h]of list){inv+=n(h.invested);cur+=n(h.current);if(h.category==='Receivable')recv+=n(h.current)}
+  return{inv,cur,recv,gain:cur-inv,pct:inv?(cur-inv)/inv*100:0};
+}
+
+/* ---------- FIRE maths ----------
+   Money sits in two pots. Growth (shares, funds, NPS) follows markets; everything else earns the FD rate.
+   Setbacks are saved in S.risks. What-ifs (LV) are for the plan screen only and are never saved. */
+const CAP=720,GROW=['Mutual Funds','Equity / Stocks','NPS'],LTCG=.13,GAINS=.7; // 12.5% + 4% cess; 70% of each sale taken as profit
+const RISK0={slab:true,sell:true,last:true,job:true,med:true,home:true,newfd:false,crash:false};
+const LV={step:false,more:false,shift:false,spend:false};
+let FUT=false;
+const base=()=>({...RISK0,...(S.risks||{})});
+const mrate=p=>Math.pow(1+p/100,1/12)-1;
+const spendK=f=>f.x?f.x.spend:f.spend?.8:1;
+const stepOf=f=>f.x?f.x.step:f.step?Math.max(10,n(S.step)):n(S.step),swrOf=f=>f.last?Math.min(n(S.swr),3):n(S.swr),expOf=f=>n(S.exp)*spendK(f),sipOf=f=>f.x?f.x.sip:n(S.sip)+(f.more?20000:0);
+/* ---------- answers about your life (S.life; planned expenses are goal milestones) ---------- */
+const life=k=>(S.life&&S.life[k])||{};
+const ITEMS=[{k:'car',n:'Car',a:1000000,y:3,i:5},{k:'wed',n:'Wedding',a:2000000,y:5,i:7},{k:'edu',n:'Children’s education',a:2500000,y:18,i:10},{k:'parents',n:'Parents’ care',a:1000000,y:10,i:8},{k:'other',n:'Any other big expense',a:1000000,y:5,i:6}];
+/* Income tax for tax year 2026-27, resident under 60. Returns tax with rebate, marginal relief, surcharge and cess. */
+const SLABS={new:[[4e5,0],[8e5,5],[12e5,10],[16e5,15],[20e5,20],[24e5,25],[Infinity,30]],old:[[25e4,0],[5e5,5],[10e5,20],[Infinity,30]]};
+function slabAt(ti,reg){return SLABS[reg].find(s=>ti<=s[0])[1]}
+function taxOn(ti,reg){
+  const raw=x=>{let lo=0,s=0;for(const[hi,r]of SLABS[reg]){if(x>lo)s+=(Math.min(x,hi)-lo)*r/100;lo=hi}
+    return reg==='new'?(x<=12e5?0:Math.min(s,x-12e5)):(x<=5e5?0:s)};
+  const sur=x=>{const T=[[2e7,.25],[1e7,.15],[5e6,.1]];for(const[th,r]of T)if(x>th)return Math.min(raw(x)*(1+r),sur(th)+x-th);return raw(x)};
+  return sur(ti)*1.04;
+}
+function taxInfo(){
+  const L=life('tax'),inc=n(L.inc);if(!(inc>0))return null;
+  let base=0,all=0;for(const[,h]of H){if(GROW.includes(h.category))continue;const v=n(h.current);all+=v;if(h.category!=='EPF / PF'&&h.category!=='Receivable')base+=v}
+  const int=base*n(S.fd)/100,sal=L.kind!=='biz';
+  const one=reg=>{const ti=Math.max(0,inc-(sal?(reg==='new'?75000:50000):0)-(reg==='old'?n(L.ded):0)),a=taxOn(ti,reg),b=taxOn(ti+int,reg);return{reg,ti,total:b,onInt:b-a,slab:slabAt(ti+int,reg)}};
+  const A=one('new'),B=one('old'),pick=L.reg==='new'?A:L.reg==='old'?B:A.total<=B.total?A:B;
+  return{...pick,int,other:pick===A?B:A,eff:int?pick.onInt/int:0,share:all?base/all:0};
+}
+const mN=()=>Math.max(0,Math.round((n(S.retireAge)-n(S.age))*12));
+const emiOf=(P,r,m)=>{const i=r/1200;return m<1?0:i?P*i/(1-Math.pow(1+i,-m)):P/m};
+const goalsIn=f=>[...MSD].filter(([id,m])=>m.kind==='goal'&&f['g_'+id]!==false&&!(life('home').st==='buy'&&/^life_house$|^house down payment$/i.test(id==='life_house'?id:m.name||'')));
+const billOf=()=>life('ins').bill===undefined?1e6:n(life('ins').bill);
+function outOfPocket(){const L=life('ins'),b=billOf();return L.st==='own'||(L.st==='emp'&&144<mN())?Math.max(0,b-n(L.cov)):b}
+const CTX=new Map();
+/* Month by month: what each answer costs, and how much you need to be free at that point. */
+function ctx(f){
+  const key=JSON.stringify(f.x?{...f,x:f.x.spend}:f);if(CTX.has(key))return CTX.get(key);if(CTX.size>300)CTX.clear();
+  const q=Math.pow(1+n(S.infl)/100,1/12),I=new Float64Array(CAP+1),cost=new Float64Array(CAP+1),less=new Float64Array(CAP+1),after=new Float64Array(CAP+1),debt=new Float64Array(CAP+1);
+  I[0]=1;for(let m=1;m<=CAP;m++)I[m]=I[m-1]*q;
+  const h=f.plain?{}:life('home'),own=h.st==='loan',buy=h.st==='buy'&&f.home,x={emi:own?n(h.emi):0,rent:buy?n(h.rent):0,prem:f.plain?0:n(life('ins').prem)/12,emiB:0,bm:0,down:0};
+  if(own){const e=Math.round(n(h.yrs)*12);for(let m=0;m<=CAP;m++)debt[m]=x.emi*Math.max(0,e-m)}
+  if(buy){const bm=Math.min(CAP,Math.max(1,monthsTo(h.year||yNow()+5))),P=n(h.price)*I[bm],dp=(h.dp===undefined?20:n(h.dp))/100,ten=Math.round((h.ten===undefined?20:n(h.ten))*12),emi=emiOf(P*(1-dp),h.rate===undefined?8.5:n(h.rate),ten);
+    x.bm=bm;x.emiB=emi;x.down=P*(dp+.07);cost[bm]+=x.down;
+    for(let m=0;m<=CAP;m++){if(m<bm)debt[m]=n(h.price)*1.07*I[m];else{debt[m]=emi*Math.max(0,bm+ten-m);if(m>bm&&m<=bm+ten)less[m]=Math.max(0,emi-x.rent*I[m])}}}
+  if(!f.plain&&!f.nog)for(const[,g]of goalsIn(f)){const m=Math.max(1,monthsTo(g.year));if(m>CAP)continue;const c=n(g.amount)*Math.pow(1+n(g.infl)/100,m/12);cost[m]+=c;for(let j=0;j<m;j++)after[j]+=c/I[m]}
+  if(f.med)cost[144]+=outOfPocket()*I[144];
+  const live=Math.max(0,n(S.exp)-x.emi-x.rent)*spendK(f),month=live+x.prem,pot=month*12/Math.max(.001,swrOf(f)/100),gross=pot/(f.sell?1-LTCG*GAINS:1),goal=new Float64Array(CAP+1);
+  for(let m=0;m<=CAP;m++)goal[m]=(gross+after[m])*I[m]+debt[m];
+  const r={I,cost,less,after,debt,goal,x,live,month,pot,gross};CTX.set(key,r);return r;
+}
+function T0(f=base()){const c=ctx(f),N=Math.min(CAP,mN());return c.goal[N]/c.I[N]}
+function target(m,f=base()){return ctx(f).goal[Math.min(CAP,m)]}
+function growShare(){let g=0;for(const[,h]of H)if(GROW.includes(h.category))g+=n(h.current);const c=corpus();return c>0?Math.min(1,g/c):0}
+/* o.stop: month investing stops. o.shocks: yearly market surprises. */
+function run(c0,sip,months,f=base(),o={}){
+  const share=f.plain?1:f.x?f.x.share:f.shift?Math.max(.6,growShare()):growShare(),rg=1+mrate(f.plain?9:n(S.eq)),ti=f.slab?taxInfo():null,rb=1+mrate(n(S.fd)*(ti?1-ti.eff*ti.share:1)),C=ctx(f),up=1+stepOf(f)/100,ex=n(S.exp);
+  let g=c0*share,b=c0-g,add=sip,k=rg;const out=[c0];
+  for(let m=1;m<=months;m++){
+    if(m>1&&(m-1)%12===0)add*=up;
+    if(o.shocks&&(m-1)%12===0)k=rg*Math.exp(o.shocks[(m-1)/12]/12);
+    let a=o.stop!==undefined&&m>o.stop?0:add,cost=C.cost[m];
+    if(f.job&&m>60&&m<=66){a=0;cost+=ex*C.I[m]}
+    a-=C.less[m];if(a<0){cost-=a;a=0}
+    g=g*k+(f.newfd?0:a);b=b*rb+(f.newfd?a:0);
+    if(f.crash&&m===216)g*=.6;
+    const d=Math.min(b,cost);b-=d;g=Math.max(0,g-(cost-d));out.push(g+b);
+  }
+  return out;
+}
+function hitAt(a,f){const t=ctx(f).goal;for(let m=0;m<a.length;m++)if(a[m]>=t[m])return m;return null}
+function simulate(c0,f=base()){const a=run(c0,sipOf(f),CAP,f),yr=[];for(let m=0;m<=CAP;m+=12)yr.push({y:m/12,b:a[m],t:target(m,f)});return{yr,fire:hitAt(a,f),a}}
+function solve(fn,goal,hi){if(fn(0)>=goal)return 0;if(fn(hi)<goal)return null;let lo=0;for(let i=0;i<45;i++){const mid=(lo+hi)/2;if(fn(mid)>=goal)hi=mid;else lo=mid}return hi}
+function sipFor(c0,months,goal,f=base()){if(months<1)return c0>=goal?0:null;return solve(x=>run(c0,x,months,f)[months],goal,1e8)}
+function coastFor(N,f=base()){return N?solve(x=>run(x,0,N,f)[N],target(N,f),1e10):T0(f)}
+let seed=1;const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+const SHOCKS=Array.from({length:300},()=>Array.from({length:60},()=>.2*Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())));
+function corpus(){const t=totals(visible());return S.recv?t.cur:t.cur-t.recv}
+
+/* ---------- render ---------- */
+function renderTop(){
+  const t=totals(visible());
+  $('nw').textContent=H.size?cr(t.cur):'—';
+  $('nwFull').textContent=H.size?inr(t.cur):'';
+  $('kInv').textContent=cr(t.inv);$('kInvS').textContent=inr(t.inv);
+  $('kGain').textContent=cr(t.gain);$('kGain').className='v num '+(t.gain>=0?'up':'down');
+  $('kGainS').textContent=(t.gain>=0?'+':'')+t.pct.toFixed(1)+'% overall';$('kGainS').className='s num '+(t.gain>=0?'up':'down');
+  $('kRecv').textContent=cr(t.recv);
+  const old=visible().filter(([,h])=>ageDays(h.asOf)>90).length;
+  const st=$('stale');
+  if(old){st.style.display='block';st.textContent=old+' of '+visible().length+' holdings were last updated over 90 days ago, so these totals may be out of date.'}else st.style.display='none';
+}
+function renderFire(){
+  CTX.clear();
+  const c0=corpus(),{yr,fire}=simulate(c0),now=new Date(),y0=now.getFullYear();
+  const N=Math.max(0,Math.round((n(S.retireAge)-n(S.age))*12));
+  const pct=T0()?Math.min(100,c0/T0()*100):0;
+  $('ringArc').setAttribute('stroke-dasharray',(4.524*pct).toFixed(1)+' 453');$('ringArc').style.opacity=pct>0.5?1:0;
+  $('ringPct').textContent=H.size?Math.round(pct)+'%':'—';
+  if(!H.size){$('fireWhen').textContent='—';$('fireSub').textContent='Add holdings to see your date.'}
+  else if(fire===null){$('fireWhen').textContent='Not by '+Math.round(n(S.age)+CAP/12);$('fireSub').textContent='Raise your monthly investment or return, or lower expenses.'}
+  else if(fire===0){$('fireWhen').textContent='Already there';$('fireSub').textContent='Your corpus covers your expenses at a '+swrOf(base())+'% withdrawal rate.'}
+  else{const age=n(S.age)+fire/12;$('fireWhen').textContent='at age '+age.toFixed(1);
+    const gap=fire-N;$('fireSub').textContent='Around '+(y0+Math.floor((now.getMonth()+fire)/12))+'. '+(N?(gap<=0?Math.abs(gap/12).toFixed(1)+' years ahead of your target age of '+S.retireAge+'.':(gap/12).toFixed(1)+' years after your target age of '+S.retireAge+'.'):'')}
+  renderPlan(c0,N);renderMilestones(yr);
+}
+const IC={tax:'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6',sell:'M4 17l5-5 3 3 8-8M15 7h5v5',last:'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',ins:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM12 9v6M9 12h6',home:'M3 11l9-7 9 7v9H3zM10 20v-6h4v6',car:'M4 16v-4l2-5h12l2 5v4zM4 16v3M20 16v3M4 12h16M7.5 14h.01M16.5 14h.01',wed:'M12 20s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z',edu:'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5',parents:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-4 2.5-6 6-6s6 2 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6',other:'M12 4l2.4 5 5.6.7-4 3.8 1 5.5-5-2.7L7 19l1-5.5-4-3.8L9.6 9z',med:'M9 4h6v5h5v6h-5v5H9v-5H4V9h5z',job:'M4 8h16v11H4zM9 8V5h6v3M4 13h16',newfd:'M4 9l8-5 8 5zM6 10v7M10 10v7M14 10v7M18 10v7M4 20h16',crash:'M4 7l5 5 3-3 8 8M15 17h5v-5',step:'M4 20v-5h5v-5h5V5h6',more:'M12 5v14M5 12h14',shift:'M12 3v9h9A9 9 0 1 1 12 3z',spend:'M4 7h16v12H4zM4 11h16M15 15h2',flag:'M5 21V4h11l-2 4 2 4H5'};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]||IC.flag}"/></svg>`;
+const gico=id=>ico(id.replace(/^(g_)?life_/,''));
+let rangeV=null,lastHero=null,CHART=null;
+function renderHero(){
+  if(!lastHero)return;const{fire,need,sip,N,age0}=lastHero,R=n(S.retireAge),at=fire===null?null:age0+fire/12,box=$('hero2');
+  if(!H.size){box.innerHTML='<p class="note" style="margin:0">Add your holdings to see your plan.</p>';return}
+  const top=age0+CAP/12,lo=rangeV&&Math.min(top,age0+rangeV[0]/12),hi=rangeV&&Math.min(top,age0+rangeV[1]/12),end=Math.min(top,Math.max(at||top,hi||0,R)+4),x=a=>Math.max(0,Math.min(100,(a-age0)/(end-age0)*100)),late=at===null?null:Math.round(at)-R;
+  const pin=v=>Math.max(9,Math.min(91,v)),o=lifeOpen();
+  box.innerHTML=`<div class="h2top"><div class="big">${at===null?Math.round(top)+'+':Math.round(at)}</div><div><b>is when you can retire</b><span>${late===null?'Your goal is '+R:late>0?late+(late===1?' year':' years')+' later than you want':late<0?-late+(late===-1?' year':' years')+' earlier than you want':'Right on your goal'}</span></div></div>
+  <div><div class="tl" role="img" aria-label="Now ${Math.round(age0)}. You want to retire at ${R}. ${at===null?'Not reached by '+Math.round(top):'On this plan, '+Math.round(at)}.">
+    <div class="rail"></div>${rangeV?`<div class="band" style="left:${x(lo)}%;width:${x(hi)-x(lo)}%"></div>`:''}<div class="fill" style="width:${x(at===null?end:at)}%"></div>
+    <div class="pt" style="left:0;background:var(--ink)"></div><div class="lb" style="left:0;top:54px;transform:translateX(-8px)">Now ${Math.round(age0)}</div>
+    ${N?`<div class="pt" style="left:${x(R)}%;background:var(--blue)"></div><div class="lb" style="left:${pin(x(R))}%;top:4px">You want ${R}</div>`:''}
+    ${at===null?'':`<div class="pt" style="left:${x(at)}%;background:var(--gold)"></div><div class="lb" style="left:${pin(x(at))}%;top:54px">This plan ${Math.round(at)}</div>`}</div>
+    ${rangeV?`<p class="note" style="margin:2px 0 0">Shaded: half of simulated markets land here, ${Math.round(lo)} to ${rangeV[1]>=1e9?'past '+Math.round(top):Math.round(hi)}</p>`:''}</div>
+  ${!N||need===null?'':`<div class="meter"><div><b>You invest ${esc(inr(sip))}</b><span>${need<=sip?'Enough for '+R:esc(inr(need))+' needed for '+R}</span></div><div class="bar"><i style="width:${need?Math.min(100,sip/need*100).toFixed(1):100}%"></i></div></div>`}
+  ${N&&H.size&&(at===null||fire>N)?`<button type="button" class="pri nearB" id="nearB">Get closer to ${R}</button>`:''}
+  ${S.aim&&N&&(at===null||fire>N)?`<p class="note" style="margin:0">Your saved target plan: ${esc(aimText())}</p>`:''}
+  ${o?`<button type="button" class="nudge" id="nudge">Answer ${o} question${o>1?'s':''} for your real figure</button>`:''}`;
+}
+$('hero2').addEventListener('click',e=>{if(e.target.closest('#nearB')){openNear();return}if(!e.target.closest('#nudge'))return;if(phone()){setPv('life');const k=LKEYS().find(k=>!answered(k));if(k)openSheet(k)}else{$('lifeBox').open=true;$('lifeBox').scrollIntoView({block:'start'})}});
+/* ---------- phone: four small screens, and one question at a time ---------- */
+const phone=()=>matchMedia('(max-width:820px)').matches;
+function setPv(v){$('fire').dataset.pv=v;document.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===v));if(phone())$('lifeBox').open=true;renderFire()}
+document.querySelector('.ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setPv(b.dataset.pv)});
+$('fire').dataset.pv='path';
+$('moreBtn').addEventListener('click',()=>{const on=$('fire').classList.toggle('exp');$('moreBtn').setAttribute('aria-pressed',on);$('moreBtn').textContent=on?'Hide details':'Explain these'});
+let cur='';
+const LKEYS=()=>['tax','ins','home',...ITEMS.map(i=>i.k)];
+const answered=k=>k==='tax'?n(life('tax').inc)>0:MSD.has('life_'+k)||!!life(k).st;
+function markCur(){document.querySelectorAll('#life .lf').forEach(e=>e.classList.toggle('cur',e.dataset.k===cur));const L=LKEYS();$('shN').textContent=cur===L[L.length-1]?'Done':'Next'}
+let backTo=null;
+function openSheet(k){if(!$('sheet').classList.contains('on'))backTo=k;cur=k;$('lifeBox').open=true;$('sheet').classList.add('on');document.body.style.overflow='hidden';markCur();$('life').scrollTop=0;document.querySelector('#life .lf.cur select')?.focus({preventScroll:true})}
+function closeSheet(){$('sheet').classList.remove('on');document.body.style.overflow='';if(document.activeElement)document.activeElement.blur();renderFire();document.querySelector(`.tile[data-k="${cur}"]`)?.focus({preventScroll:true})}
+$('shX').addEventListener('click',closeSheet);
+$('shN').addEventListener('click',()=>{const L=LKEYS(),i=L.indexOf(cur);if(i<L.length-1)openSheet(L[i+1]);else closeSheet()});
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet')&&phone())closeSheet()});
+$('sheet').addEventListener('keydown',e=>{if(e.key==='Escape'&&phone())closeSheet()});
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)openSheet(b.dataset.k)});
+matchMedia('(max-width:820px)').addEventListener('change',()=>{$('sheet').classList.remove('on');document.body.style.overflow='';renderFire()});
+function renderTiles(){
+  const ti=taxInfo(),X=life('ins'),HM=life('home'),L=LKEYS(),nm={tax:'Income and tax',ins:'Health insurance',home:'Home'};
+  const txt=k=>{if(!answered(k))return'Tap to answer';
+    if(k==='tax')return ti.slab+'% slab';if(k==='ins')return X.st==='none'?'No cover':(n(X.cov)?cr(n(X.cov))+' cover':'Covered')+(X.st==='emp'?' at work':'');
+    if(k==='home')return HM.st==='own'?'Owned, no loan':HM.st==='loan'?(n(HM.yrs)?'Loan until '+(yNow()+n(HM.yrs)):'On loan'):HM.st==='buy'?'Buying in '+n(HM.year||yNow()+5):'Not buying';
+    const m=MSD.get('life_'+k);return m?cr(n(m.amount))+' in '+n(m.year):life(k).st==='done'?'Already done':'Not needed'};
+  $('tiles').innerHTML=L.map(k=>`<button type="button" class="tile${answered(k)?' on':''}" data-k="${k}">${ico(k)}<b>${esc(nm[k]||ITEMS.find(i=>i.k===k).n)}</b><span>${esc(txt(k))}</span></button>`).join('');
+  const d=L.filter(answered).length;$('tileN').textContent=d+' of '+L.length+' answered';$('tileBar').style.width=d/L.length*100+'%';
+}
+/* ---------- "Get closer": nearest realistic plan to the age you want ---------- */
+let X0=null,XV=null,NQ=null,preOn=-1;
+const nearNow=()=>({sip:n(S.sip),step:n(S.step),spend:1,share:growShare()});
+const nearHit=x=>hitAt(run(corpus(),x.sip,CAP,{...base(),x}),{...base(),x});
+function aimText(){const a=S.aim,h=nearHit({...nearNow(),...a});return(h===null?'past '+Math.round(n(S.age)+CAP/12):'age '+Math.round(n(S.age)+h/12))+', investing '+inr(a.sip)+' a month'}
+/* What is left each month after income tax and spending. null until income is known. */
+function spare(){const ti=taxInfo();return ti?Math.max(0,(n(life('tax').inc)-(ti.total-ti.onInt))/12-n(S.exp)):null}
+function nearPrep(){
+  const N=mN(),c0=corpus(),B=nearNow(),f=x=>({...base(),x}),sp=spare(),need=sipFor(c0,N,target(N,f(B)),f(B)),up=v=>Math.ceil(v/500)*500;
+  const lim={sip:Math.max(B.sip,sp===null?B.sip*2:Math.floor(sp/500)*500),step:Math.max(B.step,10),spend:.85};if(need!==null)lim.sip=Math.max(B.sip,Math.min(lim.sip,up(need)));
+  const at=k=>({sip:Math.round((B.sip+(lim.sip-B.sip)*k)/500)*500||B.sip,step:Math.round((B.step+(lim.step-B.step)*k)*2)/2,spend:Math.round((1-(1-lim.spend)*k)*100)/100,share:B.share});
+  let k=1;const ok=v=>{const h=nearHit(at(v));return h!==null&&h<=N};
+  if(ok(1)){let lo=0,hi=1;for(let i=0;i<12;i++){const m=(lo+hi)/2;if(ok(m))hi=m;else lo=m}k=hi}
+  const pres=[['Small steps',at(k*.33)],['Halfway',at(k*.66)],['Nearest to '+n(S.retireAge),at(k)]].map(([l,x])=>({l,x,h:nearHit(x)}));
+  const one=(lo,hi,mk)=>{if(!((h=>h!==null&&h<=N)(nearHit(mk(hi)))))return null;for(let i=0;i<14;i++){const m=(lo+hi)/2,h=nearHit(mk(m));if(h!==null&&h<=N)hi=m;else lo=m}return hi};
+  NQ={N,B,sp,need,pres,lim,step:one(B.step,40,v=>({...B,step:v})),cut:one(0,.7,v=>({...B,spend:1-v})),share:one(B.share,.9,v=>({...B,share:v})),now:nearHit(B),max:Math.max(up(need||0),lim.sip,B.sip*3)};
+}
+function openNear(){
+  CTX.clear();nearPrep();const B=NQ.B,A=n(S.age);X0=B;XV=S.aim?{...B,...S.aim}:{...NQ.pres[2].x};preOn=S.aim?-1:2;
+  const age=h=>h===null?'—':Math.round(A+h/12);
+  $('nPre').innerHTML=NQ.pres.map((p,i)=>`<button type="button" data-i="${i}"><b>${age(p.h)}</b><span>${esc(p.l)}</span></button>`).join('');
+  $('nWhy').textContent=(NQ.sp===null?'Kept to at most double what you invest now. Add your income under “Your life” and this will use what you can really afford.':NQ.sp<B.sip?'After tax and spending you have about '+inr(NQ.sp)+' a month left, less than you invest now, so these plans don’t raise it.':'Kept within the '+inr(NQ.sp)+' a month you have left after tax and spending.')+' They don’t change how much you hold in shares.';
+  const s=(k,l,a,b,st)=>`<label class="sl"><div>${l}<b id="v_${k}"></b></div><input type="range" data-x="${k}" min="${a}" max="${b}" step="${st}"><small id="d_${k}"></small></label>`;
+  const sh=Math.round(B.share*100);
+  $('nSl').innerHTML=s('sip','Invest each month',Math.min(B.sip,Math.floor(B.sip/500)*500),NQ.max,500)+s('step','Raise it each year',Math.min(B.step,0),Math.max(20,B.step),.5)+s('spend','Spend in retirement',50,110,1)+s('share','Held in shares and funds',Math.min(sh,0),90,1);
+  const O=[['more',NQ.need===null?null:'Invest '+inr(NQ.need)+' a month','instead of '+inr(B.sip),{sip:NQ.need===null?0:Math.ceil(NQ.need/500)*500}],['step',NQ.step===null?null:'Raise investing '+(Math.ceil(NQ.step*2)/2)+'% a year','instead of '+B.step+'%',{step:NQ.step===null?0:Math.ceil(NQ.step*2)/2}],['spend',NQ.cut===null?null:'Live on '+inr(n(S.exp)*(1-NQ.cut))+' a month','instead of '+inr(n(S.exp)),{spend:NQ.cut===null?1:Math.floor((1-NQ.cut)*100)/100}],['shift',NQ.share===null?null:'Hold '+Math.ceil(NQ.share*100)+'% in shares','instead of '+sh+'%, with bigger falls',{share:NQ.share===null?0:Math.ceil(NQ.share*100)/100}]].filter(o=>o[1]);
+  $('nOnlyT').textContent='If you changed only one thing to reach '+n(S.retireAge);
+  $('nOnly').innerHTML=O.map(o=>`<button type="button" data-o='${JSON.stringify(o[3])}'>${ico(o[0])}<b>${esc(o[1])}</b><span>${esc(o[2])}</span></button>`).join('')+(NQ.now===null?'':`<button type="button" data-o='{}'>${ico('last')}<b>Retire at ${age(NQ.now)} instead</b><span>and change nothing</span></button>`);
+  $('near').classList.add('on');document.body.style.overflow='hidden';drawNear();document.querySelector('.nc').scrollTop=0;$('nX').focus({preventScroll:true});
+}
+function closeNear(){$('near').classList.remove('on');document.body.style.overflow='';renderFire();$('nearB')?.focus({preventScroll:true})}
+function drawNear(){
+  const A=n(S.age),R=n(S.retireAge),h=nearHit(XV),top=Math.round(A+CAP/12),at=h===null?top:A+h/12,now=NQ.now===null?top:A+NQ.now/12,d=Math.round(at)-R;
+  $('nAge').textContent=h===null?top+'+':Math.round(at);$('nT').textContent=h!==null&&h<=NQ.N?(d<0?-d+' year'+(d===-1?'':'s')+' before '+R:'You reach '+R):d<=0?'Almost '+R:d+' year'+(d===1?'':'s')+' short of '+R;
+  const g=Math.round(now)-Math.round(at);$('nSub').textContent=g>0?g+' year'+(g===1?'':'s')+' sooner than today’s '+Math.round(now)+(NQ.now===null?'+':''):g<0?-g+' years later than today’s '+Math.round(now):'Same as today';
+  const end=Math.max(at,now,R)+3,x=a=>Math.max(0,Math.min(100,(a-A)/(end-A)*100)),pin=v=>Math.max(9,Math.min(91,v)),near=Math.abs(x(now)-x(at))<20;
+  $('nTl').innerHTML=`<div class="rail"></div><div class="band" style="left:${x(Math.min(at,now))}%;width:${Math.abs(x(now)-x(at))}%;background:var(--up)"></div><div class="fill" style="width:${x(at)}%"></div><div class="pt" style="left:${x(now)}%;background:var(--mute)"></div>${near?'':`<div class="lb" style="left:${Math.min(84,x(now))}%;top:54px;color:var(--mute)">Today’s plan ${Math.round(now)}</div>`}<div class="pt" style="left:${x(R)}%;background:var(--blue)"></div><div class="lb" style="left:${pin(x(R))}%;top:4px">You want ${R}</div><div class="pt" style="left:${x(at)}%;background:var(--gold)"></div><div class="lb" style="left:${pin(x(at))}%;top:54px">This ${Math.round(at)}</div>`;
+  const B=X0,set=(k,v,txt,dt)=>{const e=document.querySelector(`#nSl [data-x=${k}]`);if(e!==document.activeElement||Number(e.value)!==v)e.value=v;$('v_'+k).textContent=txt;$('d_'+k).textContent=dt;e.setAttribute('aria-valuetext',txt)};
+  const over=NQ.sp!==null&&XV.sip>NQ.sp;
+  set('sip',XV.sip,inr(XV.sip),over?'More than the '+inr(NQ.sp)+' you have left each month':XV.sip===B.sip?'What you do now':(XV.sip>B.sip?inr(XV.sip-B.sip)+' more':inr(B.sip-XV.sip)+' less')+' than now');$('d_sip').className=over?'down':'';
+  set('step',XV.step,XV.step+'%',XV.step===B.step?'What you do now':'Now '+B.step+'%');
+  set('spend',Math.round(XV.spend*100),inr(n(S.exp)*XV.spend)+'/mo',Math.round(XV.spend*100)===100?'Same as today':Math.abs(100-Math.round(XV.spend*100))+'% '+(XV.spend<1?'less':'more')+' than today');
+  set('share',Math.round(XV.share*100),Math.round(XV.share*100)+'%',Math.round(XV.share*100)===Math.round(B.share*100)?'What you have now':'Now '+Math.round(B.share*100)+'%. '+(XV.share>B.share?'More growth, but bigger falls.':'Steadier, but slower.'));
+  document.querySelectorAll('#nPre button').forEach((b,i)=>b.setAttribute('aria-pressed',i===preOn));
+}
+$('nSl').addEventListener('input',e=>{const k=e.target.dataset.x,v=Number(e.target.value);if(!k)return;preOn=-1;XV={...XV,[k]:k==='spend'?v/100:k==='share'?(v===Math.round(X0.share*100)?X0.share:v/100):v};drawNear()});
+$('nPre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;preOn=+b.dataset.i;XV={...NQ.pres[preOn].x};drawNear()});
+$('nOnly').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;preOn=-1;XV={...X0,...JSON.parse(b.dataset.o)};drawNear()});
+$('nReset').addEventListener('click',()=>{preOn=-1;XV={...X0};if(S.aim&&!readOnly){delete S.aim;queueSettings()}drawNear()});
+$('nSave').addEventListener('click',()=>{if(readOnly)return;const same=Math.round(XV.share*100)===Math.round(X0.share*100);S.aim={sip:XV.sip,step:XV.step,spend:XV.spend,...(same?{}:{share:XV.share})};queueSettings();closeNear()});
+$('nX').addEventListener('click',closeNear);
+$('near').addEventListener('click',e=>{if(e.target===$('near'))closeNear()});
+$('near').addEventListener('keydown',e=>{if(e.key==='Escape')closeNear()});
+/* ---------- your FIRE number as a picture ---------- */
+function renderStack(f,N,c0){
+  const c=ctx(f),I=c.I[N],P=[['Living costs for life',c.pot,'--c1'],['Home still to pay',c.debt[N]/I,'--c2'],['Tax when you sell',c.gross-c.pot,'--c3'],['Big expenses later',c.after[N],'--c4']].filter(p=>p[1]>0),tot=P.reduce((a,p)=>a+p[1],0),M=Math.max(tot,c0)||1;
+  $('stackC').innerHTML=`<div class="two2"><div class="r"><div><b>You have</b><span>${esc(cr(c0))} · ${Math.round(c0/(tot||1)*100)}%</span></div><div class="stk"><i style="width:${(c0/M*100).toFixed(1)}%;background:var(--mute)"></i></div></div>
+   <div class="r"><div><b>You need</b><span>${esc(cr(tot))}</span></div><div class="stk" style="width:${(tot/M*100).toFixed(1)}%">${P.map(p=>`<i title="${esc(p[0]+' '+cr(p[1]))}" style="flex:${p[1]};background:var(${p[2]})"></i>`).join('')}</div></div></div>
+   <div class="sk">${P.map(p=>`<div><i style="background:var(${p[2]})"></i><span>${esc(p[0])}</span><b class="num">${esc(cr(p[1]))}</b></div>`).join('')}</div>`;
+}
+let rangeT=null,rangeKey='';
+function renderPlan(c0,N){
+  const f={...base(),...LV},age0=n(S.age),A=y=>Math.round(age0+y),nice=m=>(age0+m/12).toFixed(1).replace('.0',''),t0=T0(f),sip=sipOf(f),{a,fire}=simulate(c0,f);
+  const real=(v,m)=>v/Math.pow(1+n(S.infl)/100,m/12),need=N?sipFor(c0,N,target(N,f),f):null,enough=need!==null&&need<=sip,short=N?real(target(N,f)-a[N],N):0,past='past '+A(CAP/12);
+  const has=H.size>0;lastHero={fire,need,sip,N,age0};
+  $('vd').innerHTML=!has?'Add your holdings to see your plan.':fire===0?'Your savings already <em>cover your expenses.</em>':'Realistically, investing '+esc(inr(sip))+' a month, <em>'+(fire===null?'you don’t reach your goal by '+A(CAP/12)+'.':'you can retire around '+Math.round(age0+fire/12)+'.')+'</em>';
+  $('vNeed').innerHTML=!N?'Set a retirement age above your age now.':enough?'That is enough to <b>retire by '+n(S.retireAge)+'.</b>':'To retire at '+n(S.retireAge)+' instead, <b>'+(need===null?'no monthly amount is enough. Try a later age.':'you’d need to invest '+esc(inr(need))+' a month.')+'</b>';
+  const key=JSON.stringify([S,LV,c0,growShare(),[...MSD]]);renderLife();renderTiles();renderStack(f,N,c0);renderHero();
+  if(key!==rangeKey){rangeKey=key;clearTimeout(rangeT);rangeT=setTimeout(()=>{
+    const ages=SHOCKS.map(z=>hitAt(run(c0,sip,CAP,f,{shocks:z}),f)).map(m=>m===null?1e9:m).sort((x,y)=>x-y),w=m=>m>=1e9?past:String(A(m/12));
+    rangeV=[ages[75],ages[224]];renderHero();
+    const pf={plain:true},pl=hitAt(run(c0,n(S.sip),CAP,pf),pf);
+    $('vRange').textContent=!H.size?'':'Markets decide a lot: half of 300 simulated futures land between '+w(ages[75])+' and '+w(ages[224])+'.'+(pl===null?'':' With no tax, setbacks or big expenses and 9% growth every year, it would be '+nice(pl)+'.')+(lifeOpen()?' '+lifeOpen()+' of your life questions are still unanswered, so this will change.':'')},$('vRange').textContent?300:0)}
+  $('oNum').textContent=cr(t0);renderBuild(f,N);$('oLean').textContent=cr(t0*.7);$('oFat').textContent=cr(t0*1.5);
+  $('oNow').textContent=fire===null?'Past '+A(CAP/12):fire===0?'You’re there':'Age '+nice(fire);
+  $('oNowS').textContent=N?'At '+n(S.retireAge)+' you’d have '+cr(real(a[N],N))+' in today’s money, '+(short>0?cr(short)+' short of your goal.':'enough for your goal.'):'';
+  $('oSipK').textContent='To retire at '+n(S.retireAge);$('oSip').textContent=!N?'—':need===null?'Out of reach':inr(need)+'/mo';
+  $('oSipS').textContent=!N||need===null?'Try a later age or lower expenses.':need===0?'What you have today gets there on its own.':enough?'You already invest enough.':inr(need-sip)+' more a month than this plan, rising '+stepOf(f)+'% each year.';
+  const coast=coastFor(N,f);$('oCoast').textContent=coast===null?'Out of reach':cr(coast);
+  $('oCoastS').textContent=!N||coast===null?'Set a later retirement age.':c0>=coast?'You have enough to stop now and still retire at '+n(S.retireAge)+'.':'Needed today to stop now and still retire at '+n(S.retireAge)+'. You’re '+cr(coast-c0)+' short.';
+  const gs=Math.round(growShare()*100);
+  $('basis').textContent=(100-gs)+'% of your money is in FDs, bonds, EPF, cash and other, counted at '+S.fd+'%. Shares, funds and NPS are counted at '+S.eq+'%. Switch any setback on or off.';
+  const rowsOf=(set,list)=>{const z=list.map(([k,name,note,ic])=>{const on=k.startsWith('g_')?f[k]!==false:!!f[k],o={...f,[k]:!on},h=hitAt(run(c0,sipOf(o),CAP,o),o),w=on?fire:h,wo=on?h:fire;let e='no change',d=0;
+      if(w===null&&wo!==null){e='out of reach';d=99}else if(w!==null&&wo===null){e='back in reach';d=-99}else if(w!==null){d=(w-wo)/12;if(Math.abs(d)<.05)d=0;else e=(d>0?'+':'−')+Math.abs(d).toFixed(1)+' yrs'}return{k,name,note,ic,on,e,d}}),mx=Math.max(1,...z.map(r=>Math.abs(r.d)).filter(v=>v<99));
+    return z.map(r=>`<button type="button" class="sw" data-set="${set}" data-k="${esc(r.k)}" aria-pressed="${r.on}"${readOnly?' disabled':''}><i aria-hidden="true"></i>${r.ic}<span><b>${esc(r.name)}</b><small>${esc(r.note)}</small><span class="eb ${r.d>0?'b':r.d<0?(set==='l'?'g2':'g'):''}" style="width:${Math.min(100,Math.abs(r.d)/mx*100).toFixed(1)}%"></span></span><em>${r.e}</em></button>`).join('')};
+  const put=(id,html)=>{const el=$(id),k=el.contains(document.activeElement)?document.activeElement.dataset.k:null;el.innerHTML=html;if(k)el.querySelector(`[data-k="${k}"]`)?.focus({preventScroll:true})};
+  const ti=taxInfo(),hm=life('home'),oop=outOfPocket();
+  const hb=hm.st==='buy'?ctx({...f,home:true}).x:null;
+  put('risks',rowsOf('r',[['slab','Tax on interest',ti?'You’re in the '+ti.slab+'% slab. Your interest adds about '+inr(ti.onInt)+' of tax a year.':'Not counted yet. Add your income under “Your life”.',ico('tax')],
+   ['sell','Tax when you sell','12.5% plus cess on long-term gains, about 9% of what you take out.',ico('sell')],
+   ['last','Money for 40 years',n(S.swr)>3?'Take out 3% a year, not '+S.swr+'%, as early retirement is long.':'You already plan to take out 3% or less.',ico('last')],
+   ...(hb?[['home','Buying a home, '+n(hm.year||yNow()+5),cr(hb.down)+' from savings, then an EMI of '+inr(hb.emiB)+' a month.',ico('home')]]:[]),
+   ...[...MSD].filter(([,m])=>m.kind==='goal').filter(([id])=>goalsIn({...f,['g_'+id]:true}).some(z=>z[0]===id)).map(([id,m])=>['g_'+id,(m.name||'Goal')+', '+n(m.year),cr(n(m.amount))+' today, about '+cr(n(m.amount)*Math.pow(1+n(m.infl)/100,monthsTo(m.year)/12))+' by then.',gico(id)]),
+   ['med','Hospital bill at '+A(12),cr(billOf())+' bill. '+(oop>=billOf()?(life('ins').st?'You’d pay all of it, as you have no cover then.':'Counted in full until you answer the health insurance question.'):oop>0?'Your cover pays '+cr(billOf()-oop)+'. You pay '+cr(oop)+'.':'Your cover pays all of it.'),ico('med')],
+   ['job','6 months no income at '+A(5),'No investing, and living costs come from savings.',ico('job')],
+   ['newfd','New money into FDs','This plan assumes it all goes into shares and funds.',ico('newfd')],
+   ['crash','40% market fall at '+A(18),'On top of the ordinary bad years in the average.',ico('crash')]]));
+  put('levers',rowsOf('l',[['step','Raise investing 10% a year','Instead of '+S.step+'%.',ico('step')],
+   ['more','Invest ₹20,000 more','Every month, starting now.',ico('more')],
+   ['shift','60% in shares and funds','Instead of '+gs+'% today. More growth, but bigger falls.',ico('shift')],
+   ['spend','Spend 20% less','In retirement: '+inr(n(S.exp)*.8)+' a month instead of '+inr(n(S.exp))+'.',ico('spend')]]));
+  drawProj(c0,f,a,fire,N,need,sip);
+}
+$('fire').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b||readOnly)return;const k=b.dataset.k;
+  if(b.dataset.set==='l'){LV[k]=!LV[k];renderFire()}else{{const B=base();S.risks={...B,[k]:k.startsWith('g_')?B[k]===false:!B[k]}};renderAll();queueSettings()}});
+for(const[id,v]of[['mToday',false],['mFuture',true]])$(id).addEventListener('click',()=>{FUT=v;$('mToday').setAttribute('aria-pressed',!v);$('mFuture').setAttribute('aria-pressed',v);renderFire()});
+$('projBox').addEventListener('pointermove',scrub);$('projBox').addEventListener('pointerdown',scrub);$('projBox').addEventListener('pointerleave',()=>{$('cross').hidden=true});
+function scrub(e){const c=CHART;if(!c||!H.size)return;const X=e.clientX-$('projBox').getBoundingClientRect().left,m=Math.max(0,Math.min(c.E,Math.round((X-c.pl)/(c.W-c.pl-c.pr)*c.E/12)*12)),v=c.a[Math.min(m,CAP)];
+  $('cross').hidden=false;$('cross').style.left=c.x(m)+'px';$('read').dataset.on=1;$('read').innerHTML='At <b>'+Math.round(n(S.age)+m/12)+'</b> you’d have <b>'+esc(cr(c.val(v,m)))+'</b> of <b>'+esc(cr(c.T(m)))+'</b>'}
+const optd=(v,o)=>o.map(([k,l])=>`<option value="${k}"${v===k?' selected':''}>${l}</option>`).join('');
+const lifeOpen=()=>[n(life('tax').inc)>0,life('ins').st,life('home').st,...ITEMS.map(i=>MSD.has('life_'+i.k)||life(i.k).st)].filter(x=>!x).length;
+let lifeSig='',lifeSet=false;
+function renderLife(){
+  const box=$('life'),T=life('tax'),X=life('ins'),HM=life('home'),st=i=>MSD.has('life_'+i.k)?'plan':life(i.k).st||'';
+  const sel=(k,f,v,o,l)=>`<select data-l="${k}" data-p="${f}" aria-label="${l}">${optd(v||'',o)}</select>`;
+  const num=(k,f,l,s,d)=>`<label><span>${l}</span><input type="number" inputmode="decimal" min="0" step="${s||'any'}" data-l="${k}" data-p="${f}"${d!==undefined?` data-d="${d}"`:''}></label>`;
+  const q=(t,s,fields,say)=>`<div class="lf" data-k="${say}"><div class="q"><b>${t}</b>${s}</div>${fields?`<div class="fgrid">${fields}</div>`:''}<p class="say" data-say="${say}"></p></div>`;
+  const sig=JSON.stringify([T.kind,T.reg,X.st,HM.st,ITEMS.map(st)]);
+  if(sig!==lifeSig){lifeSig=sig;const ae=document.activeElement,fk=box.contains(ae)?[ae.dataset.l,ae.dataset.p]:null;
+    box.innerHTML=q('Your income and tax',sel('tax','kind',T.kind||'sal',[['sal','I’m salaried'],['biz','I run a business or freelance']],'Type of income'),
+      num('tax','inc',T.kind==='biz'?'Yearly taxable profit (₹)':'Yearly salary before tax (₹)',10000)+`<label><span>Tax regime</span>${sel('tax','reg',T.reg||'auto',[['auto','Not sure, use the lower tax'],['new','New regime'],['old','Old regime']],'Tax regime')}</label>`+(T.reg==='new'?'':num('tax','ded','Old-regime deductions a year (80C, HRA…)',10000)),'tax')
+     +q('Do you have health insurance?',sel('ins','st',X.st,[['','Not answered'],['own','Yes, my own policy'],['emp','Only from my employer'],['none','No']],'Health insurance'),
+      X.st?(X.st==='none'?'':num('ins','cov','Cover amount (₹)',100000))+num('ins','prem',X.st==='own'?'Yearly premium, if not in your monthly expenses (₹)':'Yearly premium for your own policy later (₹)',1000)+num('ins','bill','Hospital bill to plan for (₹)',100000,1000000):'','ins')
+     +q('Your home',sel('home','st',HM.st,[['','Not answered'],['own','Already bought, no loan'],['loan','Already bought, paying a loan'],['buy','I need to buy one'],['no','Not planning to buy']],'Home'),
+      HM.st==='loan'?num('home','emi','EMI, part of your monthly expenses (₹)',1000)+num('home','yrs','Years of EMI left',1):HM.st==='buy'?num('home','price','Price in today’s money (₹)',100000)+num('home','year','Year you’ll buy',1,yNow()+5)+num('home','rent','Rent you pay now, part of monthly expenses (₹)',1000)+num('home','dp','Down payment (%)',5,20)+num('home','rate','Loan rate (%)',.05,8.5)+num('home','ten','Loan length (years)',1,20):'','home')
+     +ITEMS.map(i=>q(i.n,sel(i.k,'st',st(i),[['','Not answered'],['plan','Yes, I need to plan for it'],['done','Already done'],['no','Not needed']],i.n),st(i)==='plan'?num(i.k,'amount','Cost in today’s money (₹)',10000)+num(i.k,'year','In year',1)+num(i.k,'infl','Its price rise (%/yr)',.5):'',i.k)).join('');
+    if(fk)box.querySelector(`[data-l="${fk[0]}"][data-p="${fk[1]}"]`)?.focus({preventScroll:true});
+    markCur();
+    if(readOnly)box.querySelectorAll('input,select').forEach(e=>e.disabled=true)}
+  box.querySelectorAll('input').forEach(e=>{if(e===document.activeElement)return;const it=MSD.get('life_'+e.dataset.l),v=(it?it:life(e.dataset.l))[e.dataset.p]??e.dataset.d??'';if(e.value!==String(v))e.value=v});
+  const say=(k,h)=>{const e=box.querySelector(`[data-say="${k}"]`);e.innerHTML=h;e.hidden=!h},b=x=>'<b>'+esc(x)+'</b>',ti=taxInfo(),f={...base(),...LV,home:true},c=ctx(f);
+  say('tax',!ti?'Your salary before tax is on your payslip or Form 16. Your slab is worked out from it.':'You’re in the '+b(ti.slab+'% slab')+' ('+ti.reg+' regime, '+inr(ti.ti)+' taxable plus about '+inr(ti.int)+' interest). Total tax is about '+b(inr(ti.total))+' a year, and '+b(inr(ti.onInt))+' of that is on your interest. '+(ti.other.total>ti.total?'The '+ti.other.reg+' regime would cost '+inr(ti.other.total-ti.total)+' more.':ti.other.total<ti.total?'The '+ti.other.reg+' regime would cost '+inr(ti.total-ti.other.total)+' less.':''));
+  const oop=outOfPocket();
+  say('ins',!X.st?'':X.st==='none'?'A '+b(cr(billOf()))+' bill would come entirely from your savings.':(oop?'Of a '+cr(billOf())+' bill, you’d pay '+b(cr(oop))+'.':'Your cover would pay a '+cr(billOf())+' bill in full.')+(X.st==='emp'?' Employer cover usually ends when you leave work, so you’d need your own policy to retire.':''));
+  say('home',HM.st==='own'?'No rent or loan to plan for.':HM.st==='loan'?(n(HM.emi)?'Your EMI ends in '+(yNow()+n(HM.yrs))+', so '+b(inr(n(HM.emi))+' a month')+' drops out of what you need after that.':'Add your EMI and years left.'):HM.st==='buy'?(n(HM.price)?b(cr(c.x.down))+' from savings in '+n(HM.year||yNow()+5)+' (down payment plus about 7% for stamp duty and registration), then an EMI of '+b(inr(c.x.emiB))+'. The part above your rent comes out of your investing.':'Add the price to count it.'):HM.st==='no'?'Rent stays in your monthly expenses for life.':'');
+  for(const i of ITEMS){const m=MSD.get('life_'+i.k);say(i.k,m?'About '+b(cr(n(m.amount)*Math.pow(1+n(m.infl)/100,monthsTo(m.year)/12)))+' by '+n(m.year)+'. The first figures are examples, so change them. It’s on your Goals tab too.':'')}
+  if(settingsReady&&!lifeSet){lifeSet=true;$('lifeBox').open=phone()||lifeOpen()>0}
+  const o=lifeOpen(),tot=3+ITEMS.length;$('lifeSum').textContent=(tot-o)+' of '+tot+' answered';
+}
+$('life').addEventListener('change',e=>{
+  const el=e.target,k=el.dataset.l,p=el.dataset.p;if(!k||readOnly||!db)return;const it=ITEMS.find(i=>i.k===k),v=el.tagName==='SELECT'?el.value:el.value===''?undefined:n(el.value),id='life_'+k;
+  const keep=o=>{S.life={...(S.life||{}),[k]:{...life(k),...o}};queueSettings()};
+  if(it&&p==='st'){
+    if(v==='plan'){status('Saving…');keep({st:'plan'});db.doc('milestones/'+id).set({kind:'goal',name:it.n,amount:it.a,year:yNow()+it.y,infl:it.i,saved:0,src:'life',order:Date.now()}).then(()=>status('All changes saved')).catch(onWriteErr)}
+    else{keep({st:v});if(MSD.has(id))db.doc('milestones/'+id).delete().catch(onWriteErr)}
+  }else if(it){if(MSD.has(id)){MSD.set(id,{...MSD.get(id),[p]:n(v)});msSave(id,{[p]:n(v)})}}
+  else keep({[p]:v});
+  renderAll();
+});
+function renderBuild(f,N){
+  const c=ctx(f),I=c.I[N],rows=[],add=(l,v,t)=>rows.push(`<span${t?' class="t"':''}>${esc(l)}</span><b class="num${t?' t':''}">${esc(v)}</b>`);
+  $('oNumK').textContent='Your FIRE number at '+n(S.retireAge)+', in today’s money';
+  add('Monthly expenses today',inr(n(S.exp)));
+  if(c.x.emi)add('Home loan EMI, gone once repaid','−'+inr(c.x.emi));
+  if(c.x.rent)add('Rent, gone once you own a home','−'+inr(c.x.rent));
+  if(f.spend)add('Spending 20% less','−'+inr(n(S.exp)-c.x.emi-c.x.rent-c.live));
+  if(c.x.prem)add('Health insurance premium','+'+inr(c.x.prem));
+  add('Needed each month',inr(c.month),1);
+  add('Savings to pay for that, taking out '+swrOf(f)+'% a year',cr(c.pot));
+  if(f.sell)add('Tax when you sell','+'+cr(c.gross-c.pot));
+  if(c.debt[N]>0)add(life('home').st==='buy'&&N<c.x.bm?'Home still to buy':'Home loan still left at '+n(S.retireAge),'+'+cr(c.debt[N]/I));
+  if(c.after[N]>0)add('Big expenses after '+n(S.retireAge),'+'+cr(c.after[N]));
+  add('Total',cr(c.goal[N]/I),1);
+  $('build').innerHTML='<div class="bd">'+rows.join('')+'</div>';$('oNumS').textContent=!c.cost.slice(1,N+1).some(v=>v>0)?'':'Big expenses before '+n(S.retireAge)+' aren’t in this total. They come out of your savings on the way and show as dips on the graph.';
+}
+function drawProj(c0,f,a,fire,N,need,sip){
+  const svg=$('proj'),box=$('projL'),W=svg.clientWidth||600,Hh=350,pl=62,pr=12,pt=W<500?64:80,pb=54,inf=1+n(S.infl)/100;
+  $('modeNote').textContent=FUT?'Amounts as you’d see them in that year. Your goal rises with '+S.infl+'% inflation.':'Inflation is taken out, so every amount means what it would buy today.';
+  if(!H.size){svg.innerHTML='';box.innerHTML='';return}
+  const end=Math.min(60,Math.max(10,Math.ceil(Math.max(N,fire||0)/12)+3)),E=end*12,val=(v,m)=>FUT?v:v/Math.pow(inf,m/12),T=m=>val(target(m,f),m);
+  const ne=Math.min(fire===null?E:fire,E),showN=N>0&&need!==null&&need>0,na=showN?run(c0,need,N,f):[];
+  let max=Math.max(...Array.from({length:end+1},(_,i)=>T(i*12)),val(a[ne],ne),c0)||1;const u=Math.pow(10,Math.floor(Math.log10(max/4))),tick=[1,2,2.5,5,10].map(k=>k*u).find(k=>k*4>=max)||max/4;
+  const x=m=>pl+(W-pl-pr)*m/E,y=v=>pt+(Hh-pt-pb)*(1-v/max),L=[];
+  const lab=(txt,css,cls)=>L.push(`<div class="${cls||''}" style="${css}">${esc(txt)}</div>`);
+  const path=(fn,b)=>{let d='';for(let m=0;m<b;m++)d+=(d?'L':'M')+x(m).toFixed(1)+','+y(fn(m)).toFixed(1);return d+(d?'L':'M')+x(b).toFixed(1)+','+y(fn(b)).toFixed(1)};
+  let g='';
+  for(let v=0;v<=max*1.001;v+=tick){g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`;lab(v?'₹'+(tick>=5e6?+(v/1e7).toFixed(1)+' Cr':+(v/1e5).toFixed(0)+' L'):'₹0',`right:${W-pl+8}px;top:${y(v)-8}px`,'ax')}
+  for(let i=0;i<=end;i+=end>20?10:5)lab((i?'':'Age ')+Math.round(n(S.age)+i),`left:${x(i*12)}px;top:${Hh-20}px;transform:translateX(${i?'-50%':'-12px'})`,'ax');
+  const ev=[];if(f.job)ev.push([60,'job']);if(f.med&&outOfPocket()>0)ev.push([144,'med']);if(f.crash)ev.push([216,'crash']);if(life('home').st==='buy'&&f.home)ev.push([ctx(f).x.bm,'home']);for(const[id,m]of goalsIn(f))ev.push([Math.max(1,monthsTo(m.year)),id.replace(/^life_/,'')]);
+  ev.sort((p,q)=>p[0]-q[0]);let px=-99;for(const[m,k]of ev){if(m>E)continue;const X=Math.max(x(m),px+19);if(X>W-8)break;px=X;g+=`<line x1="${x(m)}" x2="${x(m)}" y1="${y(val(a[Math.min(m,ne)],Math.min(m,ne)))}" y2="${Hh-pb}" stroke="var(--mute)" stroke-dasharray="2 3" opacity=".6"/><g transform="translate(${X-8} ${Hh-pb+7}) scale(.67)" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[k]||IC.flag}"/></g>`}
+  CHART={a,f,E,W,pl,pr,ne,val,T,x};
+  const line=(d,c,w,ds)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"${ds?` stroke-dasharray="${ds}"`:''}/>`;
+  g+=line(path(T,E),'var(--mute)',2,'6 5');
+  const short=N?target(N,f)-a[N]:0,gap=N>0&&short>target(N,f)*.02&&(fire===null||fire>N);
+  if(gap){const yc=y(val(a[N],N));g+=line(`M${x(N)},${yc}V${y(T(N))}`,'var(--down)',2,'3 4');
+    if(yc+50<Hh-pb)lab(cr(val(short,N))+' short\nat '+n(S.retireAge),(x(N)+100>W?'right:0':'left:'+(x(N)-6)+'px')+`;top:${yc+14}px;background:var(--panel);padding:0 4px;color:var(--down)`)}
+  if(showN)g+=line(path(m=>val(na[m],m),N),'var(--blue)',3);
+  g+=line(path(m=>val(a[m],m),ne),'var(--gold)',3);
+  const tag=(txt,m,c,lift)=>{const X=x(m),r=W-pr-X<46;g+=`<circle cx="${X}" cy="${y(T(m))}" r="7" fill="${c}"/>`;lab(txt,`left:${r?W-pr:X}px;top:${y(T(m))-14-lift}px;transform:translate(${r?'-100%':FUT?'-85%':'-50%'},-100%);text-align:${r||FUT?'right':'center'};color:${c}`)};
+  if(showN)tag(W<500?'At '+n(S.retireAge):'Age '+n(S.retireAge)+'\n'+inr(need)+'/mo',N,'var(--blue)',0);
+  if(fire>0&&fire<=E)tag(W<500?'At '+Math.round(n(S.age)+fire/12):'Age '+(n(S.age)+fire/12).toFixed(1).replace('.0','')+'\n'+inr(sip)+'/mo',fire,'var(--gold)',showN&&Math.abs(x(fire)-x(N))<(W<500?52:104)?(W<500?20:38):0);
+  if(W>=500)lab('Goal at '+n(S.retireAge)+': '+cr(T0(f)),`left:${pl+6}px;top:${y(T(0))-(FUT?48:24)}px;background:var(--panel)`);
+  if(!FUT)lab('Today '+cr(c0),`left:${pl+6}px;top:${y(c0)+12}px`);
+  svg.innerHTML=g;box.innerHTML=L.join('');if(!$('read').dataset.on)$('read').textContent='Touch or point at the graph to see any age.';
+  $('lgNow').textContent='Your plan, '+inr(sip)+'/mo';$('lgNeed').textContent='Retire at '+n(S.retireAge)+(showN?', '+inr(need)+'/mo':'');$('lgGoal').textContent='Your goal, '+cr(T0(f))+(FUT?' in today’s money':'');
+}
+function renderAlloc(){
+  const by={};let tot=0;
+  for(const[,h]of visible()){const c=h.category||'Other';by[c]=(by[c]||0)+n(h.current);tot+=n(h.current)}
+  const list=Object.entries(by).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  const gv=list.filter(([c])=>GROW.includes(c)).reduce((a,[,v])=>a+v,0),gp=tot?gv/tot*100:0;
+  $('alloc').innerHTML=list.length?`<div style="margin-bottom:10px"><div class="stk"><i style="flex:${100-gp};background:var(--c2)"></i><i style="flex:${gp};background:var(--c1)"></i></div><div class="sk"><div><i style="background:var(--c2)"></i><span>Steady: FDs, bonds, EPF, cash and other</span><b>${Math.round(100-gp)}%</b></div><div><i style="background:var(--c1)"></i><span>Growth: shares, funds and NPS</span><b>${Math.round(gp)}%</b></div></div></div>`+list.map(([c,v])=>`<div class="a"><div>${esc(c)}</div><div class="bar"><i style="width:${(v/list[0][1]*100).toFixed(1)}%"></i></div><div class="p num">${esc(cr(v))} · ${(v/tot*100).toFixed(1)}%</div></div>`).join(''):'<div class="empty">No holdings yet.</div>';
+}
+function renderTotals(){
+  const t=totals(visible());
+  $('ltot').innerHTML=`<span>Invested<b class="num">${esc(inr(t.inv))}</b></span><span>Current<b class="num">${esc(inr(t.cur))}</b></span><span>Gain<b class="num ${t.gain>=0?'up':'down'}">${esc(inr(t.gain))}</b></span>`;
+}
+function renderAll(){renderTop();renderFire();renderAlloc();renderTotals();renderHist();renderCards()}
+
+/* ---------- ledger rows (patched in place) ---------- */
+const opts=(list,v)=>list.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('');
+function makeRow(id){
+  const d=document.createElement('div');d.className='row';d.dataset.id=id;
+  d.innerHTML=`<button type="button" class="sum" aria-expanded="false"><span class="sn"></span><span class="sv num"></span><span class="sc"></span><span class="sr num"></span></button><label class="nm"><span>Holding</span><input data-f="name" type="text" aria-label="Holding name"></label>
+<label><span>Category</span><select data-f="category" aria-label="Category">${opts(CATS)}</select></label>
+<label><span>Invested (₹)</span><input data-f="invested" type="number" inputmode="decimal" step="any" aria-label="Invested"></label>
+<label><span>Current (₹)</span><input data-f="current" type="number" inputmode="decimal" step="any" aria-label="Current value"></label>
+<div class="ret num"></div>
+<label class="dt"><span>Updated</span><input data-f="asOf" type="date" aria-label="Last updated"></label>
+<button type="button" class="del" aria-label="Delete holding">✕</button>`;
+  rows.set(id,d);return d;
+}
+function fillRow(id){
+  const h=H.get(id),d=rows.get(id);if(!h||!d)return;
+  d.querySelectorAll('[data-f]').forEach(el=>{if(el===document.activeElement)return;const f=el.dataset.f;let v=h[f]??'';
+    if(el.tagName==='SELECT'&&v&&![...el.options].some(o=>o.value===v))el.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`);
+    if(String(el.value)!==String(v))el.value=v});
+  const g=n(h.current)-n(h.invested),p=n(h.invested)?g/n(h.invested)*100:0,r=d.querySelector('.ret');
+  r.textContent=n(h.invested)?(p>=0?'+':'')+p.toFixed(1)+'%':'—';r.className='ret num '+(g>=0?'up':'down');
+  d.querySelector('.dt').classList.toggle('old',ageDays(h.asOf)>90);
+  d.querySelector('.sn').textContent=h.name||'Untitled';d.querySelector('.sv').textContent=cr(n(h.current));
+  d.querySelector('.sc').textContent=(h.category||'Other')+' · '+(ageDays(h.asOf)>90?'old: ':'')+fmtDate(h.asOf);
+  const sr=d.querySelector('.sr');sr.textContent=r.textContent;sr.className='sr num '+(g>=0?'up':'down');
+  if(readOnly)d.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
+}
+function save(id,patch){
+  if(readOnly||!db)return;
+  status('Saving…');
+  chains[id]=(chains[id]||Promise.resolve()).then(()=>db.doc('holdings/'+id).update(patch)).then(()=>status('All changes saved')).catch(onWriteErr);
+}
+function onWriteErr(e){
+  if(e&&e.code==='invalid_argument'){readOnly=true;status('View only: you can see this ledger but not change it.');rows.forEach((_,id)=>fillRow(id));$('addBtn').disabled=true;$('snapBtn').disabled=true}
+  else if(e&&e.code==='quota_exceeded')status('Storage is full, so this change was not saved.');
+  else status('A change could not be saved. Check your connection and try again.');
+}
+$('ledger').addEventListener('change',e=>{
+  const el=e.target,f=el.dataset.f,d=el.closest('.row');if(!f||!d)return;
+  const id=d.dataset.id,h={...H.get(id)};let v=el.value;
+  if(f==='invested'||f==='current')v=n(v);
+  const patch={[f]:v};h[f]=v;
+  if(f==='current'){patch.asOf=today();h.asOf=patch.asOf}
+  H.set(id,h);fillRow(id);renderAll();save(id,patch);
+});
+$('ledger').addEventListener('click',e=>{
+  const sm=e.target.closest('.sum');if(sm){const row=sm.closest('.row'),o=row.classList.toggle('open');sm.setAttribute('aria-expanded',o);return}
+  const b=e.target.closest('.del');if(!b||readOnly)return;
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Delete?';setTimeout(()=>{b.classList.remove('arm');b.textContent='✕'},3000);return}
+  const id=b.closest('.row').dataset.id;status('Deleting…');
+  db.doc('holdings/'+id).delete().then(()=>status('All changes saved')).catch(onWriteErr);
+});
+$('addBtn').addEventListener('click',()=>{
+  if(!db||readOnly)return;
+  const ref=db.collection('holdings').doc();
+  const h={name:'New holding',category:'Other',invested:0,current:0,asOf:today(),order:Date.now()};
+  status('Saving…');
+  ref.set(h).then(()=>{status('All changes saved');const r=rows.get(ref.id);if(r){r.classList.add('open');const i=r.querySelector('[data-f=name]');i.focus();i.select()}}).catch(onWriteErr);
+});
+$('csvBtn').addEventListener('click',()=>{
+  const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+  const lines=[['Holding','Category','Invested','Current','Gain','Updated'].join(',')].concat(visible().map(([,h])=>[q(h.name),q(h.category),n(h.invested),n(h.current),n(h.current)-n(h.invested),q(h.asOf)].join(',')));
+  const txt=lines.join('\n'),box=$('csvBox');box.value=txt;box.style.display='block';
+  const b=$('csvBtn');
+  Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy as CSV',2000)},()=>{box.select();b.textContent='Select and copy below'});
+});
+function applyHoldings(snap){
+  const seen=new Set();
+  const docs=[...snap.docs].sort((a,b)=>n(a.data().order)-n(b.data().order));
+  for(const d of docs){seen.add(d.id);const h=d.data();
+    const cur=H.get(d.id),ae=document.activeElement,f=rows.get(d.id)?.contains(ae)?ae.dataset.f:null;
+    const next={...h};if(f&&cur)next[f]=cur[f];H.set(d.id,next);
+    if(!rows.has(d.id))$('ledger').appendChild(makeRow(d.id));
+    fillRow(d.id)}
+  for(const id of [...H.keys()])if(!seen.has(id)){H.delete(id);rows.get(id)?.remove();rows.delete(id)}
+  $('ledgerEmpty').style.display=H.size?'none':'block';
+  $('ledgerEmpty').textContent=snap.metadata.fromCache?'Loading holdings…':'No holdings yet. Add your first one below.';
+  if(!$('ledger').contains($('ledgerEmpty')))$('ledger').prepend($('ledgerEmpty'));
+  renderAll();
+}
+
+/* ---------- settings ---------- */
+const FIELDS={f_age:'age',f_retire:'retireAge',f_exp:'exp',f_sip:'sip',f_step:'step',f_ret:'ret',f_eq:'eq',f_fd:'fd',f_infl:'infl',f_swr:'swr',f_recv:'recv'};
+function fillSettings(){for(const[id,k]of Object.entries(FIELDS)){const el=$(id);if(el===document.activeElement)continue;if(el.type==='checkbox')el.checked=!!S[k];else if(String(el.value)!==String(S[k]))el.value=S[k]}$('sampleNote').style.display=S.touched?'none':'block';$('assumeSum').textContent='Age '+S.age+' · '+inr(n(S.exp))+'/mo spend · '+inr(n(S.sip))+'/mo invest';if(settingsReady&&!S.touched)$('assume').open=true}
+let sTimer=null,sChain=Promise.resolve();
+function queueSettings(){
+  clearTimeout(sTimer);
+  sTimer=setTimeout(()=>{if(!db||!settingsReady||readOnly)return;const body={...S};status('Saving…');sChain=sChain.then(()=>db.doc('settings/fire').set(body)).then(()=>status('All changes saved')).catch(onWriteErr)},600);
+}
+for(const[id,k]of Object.entries(FIELDS)){
+  $(id).addEventListener('input',e=>{const el=e.target;S[k]=el.type==='checkbox'?el.checked:n(el.value);if(k==='age'||k==='exp')S.touched=true;$('sampleNote').style.display=S.touched?'none':'block';renderAll();queueSettings()});
+}
+
+/* ---------- history ---------- */
+function renderHist(){
+  const s=[...SNAPS].sort((a,b)=>a.date.localeCompare(b.date));
+  $('snaps').innerHTML=s.length?'<div><span>Date</span><span>Net worth</span><span>Change</span></div>'+s.slice().reverse().map((p,i,arr)=>{const prev=arr[i+1];const ch=prev?n(p.netWorth)-n(prev.netWorth):null;
+    return `<div><span>${esc(fmtDate(p.date))}</span><span class="num">${esc(cr(n(p.netWorth)))}</span><span class="num ${ch===null?'':ch>=0?'up':'down'}">${ch===null?'—':esc((ch>=0?'+':'')+cr(ch))}</span></div>`}).join(''):'<div class="empty" style="display:block;border:0">No snapshots yet.</div>';
+  const svg=$('hist');
+  if(s.length<2){svg.style.display='none';return}
+  svg.style.display='block';
+  const W=svg.clientWidth||600,Hh=200,pl=64,pr=14,pt=12,pb=26;
+  const ts=s.map(p=>{const[y,m,d]=p.date.split('-').map(Number);return new Date(y,m-1,d).getTime()});
+  const t0=ts[0],t1=ts[ts.length-1]||t0+1,vals=s.map(p=>n(p.netWorth)),lo=Math.min(...vals)*.95,hi=Math.max(...vals)*1.03;
+  const x=t=>pl+(W-pl-pr)*(t-t0)/Math.max(1,t1-t0),y=v=>pt+(Hh-pt-pb)*(1-(v-lo)/Math.max(1,hi-lo));
+  let g='';for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(cr(v))}</text>`}
+  g+=`<path d="${s.map((p,i)=>(i?'L':'M')+x(ts[i]).toFixed(1)+','+y(vals[i]).toFixed(1)).join('')}" fill="none" stroke="var(--gold)" stroke-width="3"/>`;
+  s.forEach((p,i)=>{g+=`<circle cx="${x(ts[i])}" cy="${y(vals[i])}" r="4" fill="var(--gold)"/>`});
+  g+=`<text x="${pl}" y="${Hh-6}" font-size="12" fill="var(--mute)">${esc(fmtDate(s[0].date))}</text><text x="${W-pr}" y="${Hh-6}" text-anchor="end" font-size="12" fill="var(--mute)">${esc(fmtDate(s[s.length-1].date))}</text>`;
+  svg.innerHTML=g;
+}
+$('snapBtn').addEventListener('click',()=>{
+  if(!db||readOnly)return;
+  let inv=0,cur=0;for(const[,h]of H){inv+=n(h.invested);cur+=n(h.current)}
+  const d=today(),b=$('snapBtn');status('Saving…');
+  db.doc('snapshots/'+d).set({date:d,netWorth:cur,invested:inv}).then(()=>{status('Snapshot saved for '+fmtDate(d));b.textContent='Logged';setTimeout(()=>b.textContent="Log today's snapshot",2000)}).catch(onWriteErr);
+});
+
+new ResizeObserver(()=>{renderFire();renderHist()}).observe($('proj'));
+
+/* ---------- milestones ---------- */
+const MSD=new Map(),cards=new Map(),mchains={};
+const KIND={protect:'Protection',emergency:'Safety net',goal:'Goal',wealth:'Wealth target',coast:'Coast FIRE',fire:'Financial independence'};
+const RANK={protect:0,emergency:1,goal:2,wealth:3,coast:4,fire:5};
+const LIQ=['Cash / Savings','Fixed Deposit'];
+const yNow=()=>new Date().getFullYear();
+const monthsTo=y=>Math.max(0,(n(y)-yNow())*12+(11-new Date().getMonth()));
+function levelSip(saved,months,F,annual){
+  if(months<1)return saved>=F?0:null;
+  const r=Math.pow(1+annual/100,1/12)-1,g=Math.pow(1+r,months),need=F-saved*g;
+  return need<=0?0:need*r/(g-1);
+}
+function goalCalc(m){
+  const months=monthsTo(m.year),yrs=months/12,F=n(m.amount)*Math.pow(1+n(m.infl)/100,yrs);
+  const rate=yrs<=3?7:n(S.ret),sip=levelSip(n(m.saved),months,F,rate);
+  return{F,rate,sip,months,p:F?Math.min(100,n(m.saved)/F*100):0};
+}
+function msOrder(a,b){return (RANK[a.kind]??9)-(RANK[b.kind]??9)||n(a.year)-n(b.year)||n(a.order)-n(b.order)}
+function cardHtml(m){
+  const del='<button type="button" class="x" aria-label="Remove milestone">✕</button>';
+  const fld=(f,l,step)=>`<label><span>${l}</span><input data-f="${f}" type="number" inputmode="decimal" step="${step||'any'}"></label>`;
+  let body='';
+  if(m.kind==='protect')body=`<label class="chk"><input data-f="done" type="checkbox"><span>Done</span></label><div class="say" data-o="say"></div>`;
+  else if(m.kind==='emergency')body=`<div class="f3">${fld('amount','Target (₹)',1000)}</div><div class="bar"><i data-o="bar"></i></div><div class="big2 num" data-o="big"></div><div class="st" data-o="st"></div><div class="say" data-o="say"></div>`;
+  else if(m.kind==='goal')body=`<div class="f3">${fld('amount','Cost today (₹)',10000)}${fld('year','Year',1)}${fld('infl','Inflation %',0.5)}${fld('saved','Set aside (₹)',1000)}</div><div class="bar"><i data-o="bar"></i></div><div class="big2 num" data-o="big"></div><div class="st" data-o="st"></div><div class="say" data-o="say"></div>`;
+  else if(m.kind==='wealth')body=`<div class="f3">${fld('amount','Amount (₹)',100000)}${fld('year','By year',1)}</div><div class="bar"><i data-o="bar"></i></div><div class="big2 num" data-o="big"></div><div class="st" data-o="st"></div><div class="say" data-o="say"></div>`;
+  else body=`<div class="bar"><i data-o="bar"></i></div><div class="big2 num" data-o="big"></div><div class="st" data-o="st"></div><div class="say" data-o="say"></div>`;
+  const ttl=(m.kind==='coast'||m.kind==='fire'||m.kind==='emergency')?`<h3 data-o="name"></h3>`:`<input data-f="name" type="text" aria-label="Milestone name">`;
+  return `<div class="tag" data-o="tag"></div><div class="ttl">${ttl}${del}</div>${body}`;
+}
+function setO(c,k,txt,cls){const e=c.querySelector(`[data-o="${k}"]`);if(!e)return;if(k==='bar')e.style.width=txt;else e.textContent=txt;if(cls!==undefined)e.className=k==='st'?'st '+cls:e.className}
+function fillCard(id,yr){
+  const m=MSD.get(id),c=cards.get(id);if(!m||!c)return;
+  c.querySelectorAll('[data-f]').forEach(el=>{if(el===document.activeElement)return;const v=m[el.dataset.f];if(el.type==='checkbox')el.checked=!!v;else if(String(el.value)!==String(v??''))el.value=v??''});
+  setO(c,'tag',KIND[m.kind]||'Milestone');setO(c,'name',m.name||'');
+  c.classList.toggle('done',m.kind==='protect'&&!!m.done);
+  const nw=totals(visible()).cur,age=n(S.age);
+  if(m.kind==='protect'){setO(c,'say',m.note||'');return}
+  if(m.kind==='emergency'){
+    let have=0;for(const[,h]of H)if(LIQ.includes(h.category))have+=n(h.current);
+    const need=n(m.amount),p=need?Math.min(100,have/need*100):0;
+    setO(c,'bar',p.toFixed(1)+'%');setO(c,'big',cr(need));
+    setO(c,'st',have>=need?'Covered: you hold '+cr(have)+' in cash and FDs.':cr(need-have)+' short',have>=need?'up':'down');
+    setO(c,'say',have>=need?'Keep this money liquid; it is not part of your investing for goals.':'About '+inr((need-have)/12)+' a month would close the gap in a year. Counts your Cash / Savings and Fixed Deposit holdings.');
+    return}
+  if(m.kind==='goal'){
+    const g=goalCalc(m);setO(c,'bar',g.p.toFixed(1)+'%');setO(c,'big',cr(g.F)+' in '+n(m.year));
+    if(g.months<1){setO(c,'st','This year: set aside the rest now','down');setO(c,'say','');return}
+    setO(c,'st',g.sip===0?'Fully funded by what you set aside':'Invest '+inr(g.sip)+' a month',g.sip===0?'up':'');
+    setO(c,'say',cr(n(m.amount))+' today grows to '+cr(g.F)+' at '+n(m.infl)+'% inflation. Assumes '+g.rate+'% a year'+(g.rate===7?', a lower return because money needed within 3 years should sit in safer options.':' on your invested money.'));
+    return}
+  if(m.kind==='wealth'){
+    const A=n(m.amount),p=A?Math.min(100,nw/A*100):0,hit=yr.find(q=>q.b>=A),py=hit?yNow()+hit.y:null;
+    setO(c,'bar',p.toFixed(1)+'%');setO(c,'big',cr(A)+' by '+n(m.year));
+    if(nw>=A){setO(c,'st','Reached','up');setO(c,'say','');return}
+    const ok=py!==null&&py<=n(m.year);
+    setO(c,'st',py?(ok?'On track: around '+py:'Late: around '+py):'Not within 60 years',ok?'up':'down');
+    const need=sipFor(nw,monthsTo(m.year),A);
+    setO(c,'say',ok?'At your current plan, with tax and setbacks included.':need===null?'Not reachable by then.':'Needs '+inr(need)+' a month from now, stepping up '+S.step+'% a year.');
+    return}
+  const N=Math.max(0,Math.round((n(S.retireAge)-age)*12)),c0=corpus();
+  if(m.kind==='coast'){
+    const now=coastFor(N);let hit=null;for(let y=0;y*12<=N;y++)if(run(c0,n(S.sip),N,base(),{stop:y*12})[N]>=target(N)){hit={y};break}
+    if(now===null){setO(c,'name','Coast FIRE');setO(c,'big','Out of reach');setO(c,'st','Set a later retirement age','down');setO(c,'say','');return}
+    setO(c,'name','Coast FIRE');setO(c,'bar',Math.min(100,c0/now*100).toFixed(1)+'%');setO(c,'big',cr(now)+' needed today');
+    setO(c,'st',c0>=now?'Reached: you could stop investing':hit?'Around age '+Math.round(age+hit.y)+' ('+(yNow()+hit.y)+')':'Not before '+S.retireAge+' on this plan',c0>=now?'up':'');
+    setO(c,'say','Past this point your corpus reaches your FIRE number by '+S.retireAge+' with no new money. Investing after that is optional.');
+    return}
+  const {fire}=simulate(c0);
+  setO(c,'name','Financial independence');setO(c,'bar',Math.min(100,c0/T0()*100).toFixed(1)+'%');setO(c,'big',cr(T0())+' in today’s money');
+  setO(c,'st',fire===null?'Not within 60 years':fire===0?'Reached':'At age '+(age+fire/12).toFixed(1)+' ('+(yNow()+Math.floor((new Date().getMonth()+fire)/12))+')',fire!==null&&fire<=N?'up':fire===null?'down':'');
+  setO(c,'say','Target age '+S.retireAge+'. Expenses of '+inr(n(S.exp))+' a month, taking out '+swrOf(base())+'% a year, with your life answers included.');
+}
+function renderCards(){
+  CTX.clear();
+  const {yr}=simulate(corpus());
+  const ids=[...MSD.keys()].sort((a,b)=>msOrder(MSD.get(a),MSD.get(b)));
+  const box=$('cards');
+  const same=ids.length===cards.size&&ids.every(i=>cards.has(i));
+  if(!same){
+    for(const[id,el]of cards)if(!MSD.has(id)){el.remove();cards.delete(id)}
+    for(const id of ids)if(!cards.has(id)){const c=document.createElement('div');c.className='card';c.dataset.id=id;c.innerHTML=cardHtml(MSD.get(id));cards.set(id,c)}
+    if(!box.contains(document.activeElement))ids.forEach(id=>box.appendChild(cards.get(id)));
+    else ids.forEach(id=>{if(!cards.get(id).isConnected)box.appendChild(cards.get(id))});
+  }
+  ids.forEach(id=>fillCard(id,yr));
+  $('cardsEmpty').style.display=ids.length?'none':'block';
+  if(readOnly)box.querySelectorAll('input,button').forEach(e=>e.disabled=true);
+  renderGap();
+}
+function renderGap(){
+  const list=[...MSD.values()],N=Math.max(0,Math.round((n(S.retireAge)-n(S.age))*12)),c0=corpus();
+  if(!list.length){$('gap').hidden=true;return}
+  let goals=0,em=0;
+  for(const m of list){if(m.kind==='goal'){const g=goalCalc(m);if(g.sip)goals+=g.sip}
+    if(m.kind==='emergency'){let have=0;for(const[,h]of H)if(LIQ.includes(h.category))have+=n(h.current);em+=Math.max(0,n(m.amount)-have)/12}}
+  const fs=list.some(m=>m.kind==='fire'||m.kind==='coast')?(sipFor(c0,N,target(N,{...base(),nog:true}),{...base(),nog:true})||0):0;
+  const parts=[['Financial independence',fs,'var(--gold)'],['Goals',goals,'var(--up)'],['Emergency fund, for a year',em,'var(--mute)']].filter(p=>p[1]>0);
+  const tot=parts.reduce((a,p)=>a+p[1],0);
+  if(!parts.length){$('gap').hidden=true;return}
+  $('gap').hidden=false;$('gapTot').textContent=inr(tot)+' a month';
+  const have=n(S.sip);
+  $('gapVs').textContent='You invest '+inr(have)+' a month today. '+(tot<=have?'That covers it.':'That leaves '+inr(tot-have)+' a month to find, or push some dates later.');
+  $('gapBar').innerHTML=parts.map(p=>`<i style="width:${(p[1]/Math.max(tot,have)*100).toFixed(1)}%;background:${p[2]}"></i>`).join('');
+  $('gapKeys').innerHTML=parts.map(p=>`<span><b style="background:${p[2]}"></b>${esc(p[0])} ${esc(inr(p[1]))}</span>`).join('');
+}
+function msSave(id,patch){
+  if(readOnly||!db)return;status('Saving…');
+  mchains[id]=(mchains[id]||Promise.resolve()).then(()=>db.doc('milestones/'+id).update(patch)).then(()=>status('All changes saved')).catch(onWriteErr);
+}
+$('cards').addEventListener('change',e=>{
+  const el=e.target,f=el.dataset.f,c=el.closest('.card');if(!f||!c)return;
+  const id=c.dataset.id,v=el.type==='checkbox'?el.checked:f==='name'?el.value:n(el.value);
+  MSD.set(id,{...MSD.get(id),[f]:v});renderAll();msSave(id,{[f]:v});
+});
+$('cards').addEventListener('click',e=>{
+  const b=e.target.closest('.x');if(!b||readOnly||!db)return;
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Remove?';setTimeout(()=>{b.classList.remove('arm');b.textContent='✕'},3000);return}
+  status('Saving…');db.doc('milestones/'+b.closest('.card').dataset.id).delete().then(()=>status('All changes saved')).catch(onWriteErr);
+});
+$('addMs').addEventListener('click',()=>{
+  if(!db||readOnly)return;status('Saving…');
+  db.collection('milestones').doc().set({kind:'goal',name:'New goal',amount:500000,year:yNow()+5,infl:6,saved:0,src:'manual',order:Date.now()}).then(()=>status('All changes saved')).catch(onWriteErr);
+});
+const MS=[[1e7,'₹1 Cr'],[2e7,'₹2 Cr'],[5e7,'₹5 Cr'],[1e8,'₹10 Cr']];
+function renderMilestones(yr){
+  const nw=totals(visible()).cur,y0=yNow();
+  $('ms').innerHTML=MS.map(([v,l])=>{const p=Math.min(100,nw/v*100);const hit=yr.find(q=>q.b>=v);
+    const w=nw>=v?'Reached':hit?'Around '+(y0+hit.y)+' · age '+Math.round(n(S.age)+hit.y):'Beyond 60 years';
+    return `<div class="m"><div class="n">${l}</div><div class="bar"><i style="width:${p.toFixed(1)}%"></i></div><div class="w"><span class="num">${p.toFixed(1)}%</span> · ${esc(w)}</div></div>`}).join('');
+}
+
+/* ---------- planner (questions → milestones) ---------- */
+const GOALS=[
+ {k:'house',name:'House down payment',amount:3000000,yrs:5,infl:7},
+ {k:'edu',name:"Child's higher education",amount:2500000,yrs:15,infl:10},
+ {k:'wed',name:"Child's wedding",amount:2000000,yrs:20,infl:7},
+ {k:'car',name:'Car',amount:1000000,yrs:3,infl:5},
+ {k:'break',name:'Sabbatical or big trip',amount:500000,yrs:2,infl:6},
+ {k:'parents',name:"Parents' care fund",amount:1000000,yrs:10,infl:8},
+];
+const RISK={low:{ret:8,t:'Steady',d:'Mostly FDs, bonds and debt funds. Assumes 8% a year.'},mid:{ret:10,t:'Balanced',d:'A mix of equity and debt. Assumes 10% a year.'},high:{ret:12,t:'Growth',d:'Mostly equity; you can sit through big drops. Assumes 12% a year.'}};
+let W=null,step=0;
+const lid=k=>'life_'+k; // planner goals share ids with the answers on the FIRE plan, so nothing is counted twice
+const STEPS=[
+ {t:'Let’s start with time',why:'Your age and the age you want work to become optional set how long your money has to grow.',
+  html:()=>`<div class="two"><label><span>Your age</span><input id="w_age" type="number" inputmode="decimal" value="${W.age}"></label><label><span>Work optional by age</span><input id="w_ret" type="number" inputmode="decimal" value="${W.retireAge}"></label></div>`,
+  read:()=>{W.age=n($('w_age').value);W.retireAge=n($('w_ret').value);return W.age>15&&W.retireAge>W.age?'':'Your target age should be above your current age.'}},
+ {t:'What does a month cost you?',why:'Expenses drive your emergency fund and your FIRE number. Income sizes your life cover.',
+  html:()=>`<div class="two"><label><span>Monthly expenses (₹)</span><input id="w_exp" type="number" inputmode="decimal" step="1000" value="${W.exp}"></label><label><span>Monthly take-home income (₹)</span><input id="w_inc" type="number" inputmode="decimal" step="1000" value="${W.income||''}"></label></div>`,
+  read:()=>{W.exp=n($('w_exp').value);W.income=n($('w_inc').value);return W.exp>0?'':'Enter your monthly expenses.'}},
+ {t:'How much can you invest?',why:'Raising your investment as your income grows is one of the biggest levers on your FIRE date.',
+  html:()=>`<div class="two"><label><span>Monthly investment (₹)</span><input id="w_sip" type="number" inputmode="decimal" step="1000" value="${W.sip}"></label><label><span>Raise it each year by (%)</span><input id="w_step" type="number" inputmode="decimal" step="1" value="${W.step}"></label></div>`,
+  read:()=>{W.sip=n($('w_sip').value);W.step=n($('w_step').value);return ''}},
+ {t:'Who depends on you?',why:'People who rely on your income mean a bigger safety net and life cover. Variable income needs a bigger buffer too.',
+  html:()=>`<div class="chips" id="w_deps">${['Partner','Children','Parents','No one'].map(d=>`<button type="button" aria-pressed="${W.deps.includes(d)}">${d}</button>`).join('')}</div>
+   <span class="why" style="display:block;margin:6px 0">Your income is</span><div class="chips" id="w_steady">${[['1','Steady (salary)'],['0','Variable (freelance or business)']].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(W.steady?1:0)===v}">${l}</button>`).join('')}</div>`,
+  wire:()=>{$('w_deps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.textContent;
+     if(d==='No one')W.deps=W.deps.includes(d)?[]:['No one'];else{W.deps=W.deps.filter(x=>x!=='No one');W.deps=W.deps.includes(d)?W.deps.filter(x=>x!==d):[...W.deps,d]}
+     $('w_deps').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',W.deps.includes(x.textContent)))};
+   $('w_steady').onclick=e=>{const b=e.target.closest('button');if(!b)return;W.steady=b.dataset.v==='1';$('w_steady').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}},
+  read:()=>W.deps.length?'':'Pick at least one, or "No one".'},
+ {t:'How do you handle market swings?',why:'This sets the return your goals assume. Your FIRE plan uses what you actually hold. It is not a recommendation of what to buy.',
+  html:()=>`<div class="opt" id="w_risk">${Object.entries(RISK).map(([k,r])=>`<button type="button" data-k="${k}" aria-pressed="${W.risk===k}"><b>${r.t}</b><span>${r.d}</span></button>`).join('')}</div>`,
+  wire:()=>{$('w_risk').onclick=e=>{const b=e.target.closest('button');if(!b)return;W.risk=b.dataset.k;$('w_risk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}},
+  read:()=>W.risk?'':'Pick one.'},
+ {t:'What else are you saving for?',why:'Enter what each would cost in today’s money. The planner adds inflation; education costs usually rise fastest.',
+  html:()=>`<div class="gl">${GOALS.map(g=>{const s=W.goals[g.k];return `<div class="gi${s?' on':''}" data-k="${g.k}"><label class="top"><input type="checkbox"${s?' checked':''}><b>${esc(g.name)}</b></label>
+   <div class="two"><label><span>Cost today (₹)</span><input data-g="amount" type="number" inputmode="decimal" step="10000" value="${s?s.amount:g.amount}"></label><label><span>In year</span><input data-g="year" type="number" inputmode="decimal" value="${s?s.year:yNow()+g.yrs}"></label></div></div>`}).join('')}</div>`,
+  wire:()=>{document.querySelectorAll('.gi input[type=checkbox]').forEach(cb=>cb.onchange=()=>cb.closest('.gi').classList.toggle('on',cb.checked))},
+  read:()=>{W.goals={};document.querySelectorAll('.gi').forEach(gi=>{if(gi.querySelector('input[type=checkbox]').checked){const g=GOALS.find(x=>x.k===gi.dataset.k);W.goals[g.k]={amount:n(gi.querySelector('[data-g=amount]').value),year:n(gi.querySelector('[data-g=year]').value)}}});
+    return Object.values(W.goals).every(g=>g.amount>0&&g.year>=yNow())?'':'Each goal needs a cost and a year from this year on.'}},
+ {t:'Which cover do you already have?',why:'Insurance protects your plan: one hospital bill or loss of income can undo years of investing.',
+  html:()=>`<div class="chips" id="w_ins">${['Health insurance','Term life insurance'].map(d=>`<button type="button" aria-pressed="${W.ins.includes(d)}">${d}</button>`).join('')}</div><p class="why">Leave both off if you have neither.</p>`,
+  wire:()=>{$('w_ins').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.textContent;W.ins=W.ins.includes(d)?W.ins.filter(x=>x!==d):[...W.ins,d];b.setAttribute('aria-pressed',W.ins.includes(d))}},
+  read:()=>''},
+ {t:'Your milestones',why:'Saving replaces milestones from your last plan. Goals you added yourself stay.',
+  html:()=>`<div class="rv">${plan().map(m=>`<div><b>${esc(m.name)}</b><span>${esc(m.kind==='protect'?'To do':m.kind==='goal'?cr(m.amount)+' today · '+m.year:m.kind==='emergency'?cr(m.amount):m.kind==='coast'?'Stop-investing point':'FIRE at '+W.retireAge)}</span></div>`).join('')}</div>`,
+  read:()=>''},
+];
+function plan(){
+  const out=[],deps=W.deps.filter(d=>d!=='No one');
+  if(!W.ins.includes('Health insurance'))out.push({kind:'protect',name:'Health insurance',note:'A family floater for your household, with cover sized for a major hospital stay in a private hospital in your city.'});
+  if(deps.length&&!W.ins.includes('Term life insurance'))out.push({kind:'protect',name:'Term life insurance',note:'A common rule of thumb is cover of 10–15 times yearly income'+(W.income?', about '+cr(W.income*12*10)+'–'+cr(W.income*12*15)+' for you':'')+'.'});
+  const months=6+(deps.length?3:0)+(W.steady?0:3);
+  out.push({kind:'emergency',name:'Emergency fund · '+months+' months',amount:months*W.exp,months});
+  for(const g of GOALS)if(W.goals[g.k])out.push({kind:'goal',k:g.k,name:g.name,amount:W.goals[g.k].amount,year:W.goals[g.k].year,infl:g.infl,saved:0});
+  out.push({kind:'coast',name:'Coast FIRE'},{kind:'fire',name:'Financial independence'});
+  return out;
+}
+function drawStep(){
+  const s=STEPS[step];
+  $('dots').innerHTML=STEPS.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+  $('wizBody').innerHTML=`<h3 id="wizT">${esc(s.t)}</h3><p class="why">${esc(s.why)}</p>${s.html()}<p class="note down" id="wErr"></p>`;
+  s.wire&&s.wire();
+  $('wizBack').style.visibility=step?'visible':'hidden';
+  $('wizNext').textContent=step===STEPS.length-1?'Save my plan':'Next';
+  const f=$('wizBody').querySelector('input,button');f&&f.focus();
+}
+function openWiz(){
+  W={age:n(S.age),retireAge:n(S.retireAge),exp:n(S.exp),income:n(S.income),sip:n(S.sip),step:n(S.step),deps:Array.isArray(S.deps)?[...S.deps]:[],steady:S.steady!==false,risk:S.risk||'',goals:Object.fromEntries(GOALS.filter(g=>MSD.has(lid(g.k))).map(g=>[g.k,{amount:n(MSD.get(lid(g.k)).amount),year:n(MSD.get(lid(g.k)).year)}])),ins:Array.isArray(S.ins)?[...S.ins]:[]};
+  step=0;$('wiz').classList.add('on');drawStep();
+}
+const closeWiz=()=>{$('wiz').classList.remove('on');$('wizBtn').focus()};
+$('wizBtn').addEventListener('click',()=>{if(readOnly)return;openWiz()});
+$('wizX').addEventListener('click',closeWiz);
+$('wiz').addEventListener('keydown',e=>{if(e.key==='Escape')closeWiz()});
+$('wizBack').addEventListener('click',()=>{STEPS[step].read();if(step>0){step--;drawStep()}});
+$('wizNext').addEventListener('click',async()=>{
+  const err=STEPS[step].read();if(err){$('wErr').textContent=err;return}
+  if(step<STEPS.length-1){step++;drawStep();return}
+  if(!db||!settingsReady){$('wErr').textContent='Your saved data has not loaded yet, so the plan cannot be saved. Try again in a moment.';return}
+  const b=$('wizNext');b.disabled=true;b.textContent='Saving…';
+  try{
+    S={...S,age:W.age,retireAge:W.retireAge,exp:W.exp,income:W.income,sip:W.sip,step:W.step,deps:W.deps,steady:W.steady,risk:W.risk,ret:RISK[W.risk].ret,goals:W.goals,ins:W.ins,touched:true};
+    fillSettings();renderAll();
+    await db.doc('settings/fire').set({...S});
+    for(const[id,m]of [...MSD.entries()])if(m.src==='planner'||GOALS.some(g=>lid(g.k)===id&&!W.goals[g.k]))await db.doc('milestones/'+id).delete();
+    let o=Date.now();for(const{k,...m}of plan())await(k?db.doc('milestones/'+lid(k)):db.collection('milestones').doc()).set({...(k&&MSD.get(lid(k))||{}),...m,src:k?'life':'planner',order:o++});
+    status('Plan saved');closeWiz();show('goals');
+  }catch(e){onWriteErr(e);$('wErr').textContent='Part of the plan could not be saved. Try again.'}
+  b.disabled=false;b.textContent='Save my plan';
+});
+
+fillSettings();renderAll();
+
+/* ---------- tabs ---------- */
+const VIEWS=['home','plan','goals','holdings','history'];
+function show(v){if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+  window.scrollTo(0,0);requestAnimationFrame(()=>{renderFire();renderHist()})}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('a[data-v]');if(!t)return;e.preventDefault();show(t.dataset.v);try{history.replaceState(null,'','#'+t.dataset.v)}catch(_){}});
+show(location.hash.slice(1));
+
+/* ---------- connect (Supabase) ---------- */
+const CFG=window.WEALTH_CONFIG||{};
+let sb=null;
+function makeDb(uid){
+  const store={},subs={},loaded={},loading={};
+  const M=c=>store[c]||(store[c]=new Map());
+  const note=c=>(subs[c]||[]).forEach(f=>f());
+  const snap=(id,d)=>({id,exists:d!==undefined,data:()=>d,metadata:{fromCache:false,hasPendingWrites:false}});
+  const fail=e=>({code:'unavailable',message:(e&&e.message)||String(e)});
+  async function load(c){const{data,error}=await sb.from('docs').select('id,data').eq('coll',c);if(error)throw error;const m=M(c);m.clear();data.forEach(r=>m.set(r.id,r.data));loaded[c]=true;note(c)}
+  async function put(c,id,d){M(c).set(id,d);note(c);const{error}=await sb.from('docs').upsert({user_id:uid,coll:c,id,data:d,updated_at:new Date().toISOString()});if(error)throw fail(error)}
+  async function del(c,id){M(c).delete(id);note(c);const{error}=await sb.from('docs').delete().eq('user_id',uid).eq('coll',c).eq('id',id);if(error)throw fail(error)}
+  function sub(c,fn,onErr){(subs[c]||(subs[c]=new Set())).add(fn);if(loaded[c])setTimeout(fn,0);else if(!loading[c])loading[c]=load(c).catch(e=>{loading[c]=null;onErr&&onErr(fail(e))});return()=>subs[c].delete(fn)}
+  sb.channel('docs-'+uid).on('postgres_changes',{event:'*',schema:'public',table:'docs'},p=>{
+    const r=(p.new&&p.new.coll)?p.new:p.old;if(!r||!r.coll||(r.user_id&&r.user_id!==uid))return;
+    if(p.eventType==='DELETE')M(r.coll).delete(r.id);else M(r.coll).set(r.id,r.data);note(r.coll)}).subscribe();
+  const newId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+  const ref=(c,id)=>({id,path:c+'/'+id,set:d=>put(c,id,{...d}),update:p=>put(c,id,{...(M(c).get(id)||{}),...p}),delete:()=>del(c,id),get:async()=>snap(id,M(c).get(id)),onSnapshot:(cb,e)=>sub(c,()=>cb(snap(id,M(c).get(id))),e)});
+  return{doc:p=>{const[c,id]=p.split('/');return ref(c,id)},
+    collection:c=>({doc:id=>ref(c,id||newId()),onSnapshot:(cb,e)=>sub(c,()=>cb({docs:[...M(c)].map(([id,d])=>snap(id,d)),metadata:{fromCache:false}}),e)})};
+}
+/* ---------- fingerprint / face lock (WebAuthn, this device only) ---------- */
+const LK='wl_lock_cred';
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
+const lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
+let me={id:'',email:''},hiddenAt=0,unlocking=false;
+async function bioOk(){try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(_){return false}}
+function lockLabel(){$('lockBtn').textContent='Fingerprint lock: '+(lsGet(LK)?'on':'off')}
+async function unlock(){
+  if(unlocking)return;unlocking=true;$('lockMsg').textContent='';
+  try{const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(lsGet(LK)),transports:['internal']}],userVerification:'required',timeout:60000}});
+    if(a){$('lock').classList.remove('on');hiddenAt=0}}
+  catch(e){$('lockMsg').textContent=e&&e.name==='NotAllowedError'?'Not unlocked. Tap Unlock to try again.':'Could not unlock: '+(e&&e.message||e)}
+  unlocking=false;
+}
+function lockNow(){if(!lsGet(LK))return;$('lock').classList.add('on');setTimeout(unlock,300)}
+$('lockGo').addEventListener('click',unlock);
+$('lockPw').addEventListener('click',async()=>{try{await sb.auth.signOut()}catch(_){}location.reload()});
+let lockArm=0;
+$('lockBtn').addEventListener('click',async()=>{
+  const b=$('lockBtn');
+  if(lsGet(LK)){if(Date.now()-lockArm>3000){lockArm=Date.now();b.textContent='Tap again to turn off';setTimeout(lockLabel,3000);return}
+    lsSet(LK,null);lockLabel();status('Fingerprint lock turned off on this device');return}
+  try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Wealth Ledger'},
+      user:{id:new TextEncoder().encode(me.id||'me').slice(0,64),name:me.email||'Wealth Ledger',displayName:me.email||'Wealth Ledger'},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
+    lsSet(LK,b64(c.rawId));lockLabel();status('Fingerprint lock is on. The app will ask for it when you open it.')}
+  catch(e){status(e&&e.name==='NotAllowedError'?'Fingerprint lock was not turned on.':'Fingerprint lock is not available here: '+(e&&e.message||e))}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!$('lock').classList.contains('on'))hiddenAt=Date.now()}else if(lsGet(LK)&&hiddenAt&&Date.now()-hiddenAt>60000)lockNow()});
+async function afterSignIn(user,fromSaved){me={id:user.id,email:user.email||''};
+  if(await bioOk()){$('lockBtn').hidden=false;lockLabel()}
+  if(fromSaved)lockNow()}
+
+function showLogin(msg){$('login').classList.add('on');$('loginMsg').textContent=msg||'';setTimeout(()=>$('lg_email').focus(),50)}
+function startData(uid){
+  db=makeDb(uid);$('login').classList.remove('on');$('signOut').hidden=false;
+  let got=false;const timer=setTimeout(()=>{if(!got)status("Can't reach your database yet. Check your connection.")},10000);
+  db.collection('holdings').onSnapshot(snap=>{applyHoldings(snap);if(!got){got=true;clearTimeout(timer);status('All changes saved')}},e=>{clearTimeout(timer);status('Your holdings could not be loaded: '+e.message)});
+  db.doc('settings/fire').onSnapshot(snap=>{if(snap.exists)S={...DEF,...snap.data()};settingsReady=true;fillSettings();renderAll()},()=>{});
+  db.collection('milestones').onSnapshot(snap=>{const seen=new Set();for(const d of snap.docs){seen.add(d.id);const m={...d.data()};const c=cards.get(d.id),ae=document.activeElement;if(c&&c.contains(ae)&&ae.dataset.f&&MSD.has(d.id))m[ae.dataset.f]=MSD.get(d.id)[ae.dataset.f];MSD.set(d.id,m)}for(const id of [...MSD.keys()])if(!seen.has(id))MSD.delete(id);$('cardsEmpty').textContent='No milestones yet. Start with "Plan my milestones".';renderAll()},()=>{});
+  db.collection('snapshots').onSnapshot(snap=>{SNAPS=snap.docs.map(d=>d.data()).filter(p=>p&&typeof p.date==='string');renderHist()},()=>{});
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();const b=$('lg_btn');b.disabled=true;$('loginMsg').textContent='Signing in…';
+  const{data,error}=await sb.auth.signInWithPassword({email:$('lg_email').value.trim(),password:$('lg_pw').value});
+  b.disabled=false;if(error){$('loginMsg').textContent='Sign-in failed: '+error.message;return}
+  $('lg_pw').value='';startData(data.user.id);afterSignIn(data.user,false);
+});
+$('signOut').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
+(async()=>{
+  if(!window.supabase||!CFG.url||/YOUR_/.test(CFG.url+CFG.anonKey)){status('Setup needed: add your Supabase URL and key to config.js.');showLogin('Setup needed: add your Supabase project URL and anon key to config.js, then reload.');$('lg_btn').disabled=true;return}
+  sb=window.supabase.createClient(CFG.url,CFG.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});
+  const{data:{session}}=await sb.auth.getSession();
+  if(session){startData(session.user.id);afterSignIn(session.user,true)}else{status('Sign in to see your ledger.');showLogin()}
+})();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
