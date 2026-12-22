@@ -91,7 +91,7 @@ label span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 </header>
 
 <style>
-body:not([data-view=home]) [data-tab=home],body:not([data-view=plan]) [data-tab=plan],body:not([data-view=goals]) [data-tab=goals],body:not([data-view=holdings]) [data-tab=holdings],body:not([data-view=history]) [data-tab=history]{display:none!important}
+body:not([data-view=home]) [data-tab=home],body:not([data-view=plan]) [data-tab=plan],body:not([data-view=goals]) [data-tab=goals],body:not([data-view=holdings]) [data-tab=holdings],body:not([data-view=history]) [data-tab=history],body:not([data-view=invest]) [data-tab=invest]{display:none!important}
 .tabs{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs div{max-width:1180px;margin:0 auto;padding:0 18px;display:flex;gap:4px}
 .tabs a{display:flex;align-items:center;gap:8px;padding:12px 14px;min-height:48px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:2px solid transparent}
@@ -102,7 +102,7 @@ main section:first-of-type,main section[data-tab]{border-top:0}
  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
  .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);background:var(--panel);padding-bottom:env(safe-area-inset-bottom)}
  .tabs div{padding:0 4px;gap:0;justify-content:space-around}
- .tabs a{flex:1;flex-direction:column;justify-content:center;gap:3px;font-size:11px;padding:8px 2px;border:0;min-height:62px}
+ .tabs a{flex:1;flex-direction:column;justify-content:center;gap:3px;font-size:11px;padding:8px 0;border:0;min-height:62px}
  .tabs a[aria-current=page]{color:var(--gold)}
  .top{padding:14px 0 6px}.top h1{font-size:28px}
  .hero{padding:12px 0 24px;gap:16px}
@@ -114,6 +114,7 @@ main section:first-of-type,main section[data-tab]{border-top:0}
 <nav class="tabs" aria-label="Sections"><div>
  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Overview</span></a>
  <a href="#plan" data-v="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>FIRE plan</span></a>
+ <a href="#invest" data-v="invest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9A9 9 0 1 1 12 3zM16 3.5A9 9 0 0 1 20.5 8H16z"/></svg><span>Invest</span></a>
  <a href="#goals" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg><span>Goals</span></a>
  <a href="#holdings" data-v="holdings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Holdings</span></a>
  <a href="#history" data-v="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 16l4-5 3 3 5-7"/></svg><span>History</span></a>
@@ -145,6 +146,10 @@ main section:first-of-type,main section[data-tab]{border-top:0}
 .tl .lb{position:absolute;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600}
 .meter{display:grid;gap:6px}.meter div:first-child{display:flex;justify-content:space-between;gap:10px;font-size:14px}.meter div:first-child span{color:var(--mute)}
 .meter .bar{height:14px;border-radius:7px}.meter .bar i{border-radius:7px 0 0 7px}
+.quick{margin-bottom:12px}.qg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:12px 0 6px}
+.qi label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}.qi>div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--field)}
+.qi button{border:0;border-radius:0;padding:0;font-size:20px;background:transparent;color:var(--gold)}.qi input{border:0;border-radius:0;text-align:center;padding:6px 0;font-weight:600;background:transparent;appearance:textfield;-moz-appearance:textfield}.qi input::-webkit-inner-spin-button{display:none}
+.qb{border:0;background:transparent;color:var(--gold);font-weight:600;font-size:14px;padding:6px 0;text-align:start}
 .nearB{width:100%}
 .nudge{width:100%;border-color:var(--gold);font-weight:600;font-size:15px}
 .ptabs,#tilesBox,.shf{display:none}
@@ -162,7 +167,7 @@ main section:first-of-type,main section[data-tab]{border-top:0}
  .h2top{display:grid}
  .ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px;position:sticky;top:6px;z-index:15}
  .ptabs button{border:0;background:transparent;padding:6px 2px;font-size:14px;font-weight:600;color:var(--mute);border-radius:9px}.ptabs button[aria-pressed=true]{background:var(--gold);color:light-dark(#fff,#14110A)}
- #fire:not([data-pv=path]) .p-path,#fire:not([data-pv=life]) .p-life,#fire:not([data-pv=if]) .p-if,#fire:not([data-pv=sum]) .p-sum{display:none!important}
+ #fire:not([data-pv=path]) .p-path,#fire:not([data-pv=path]) .quick,#fire:not([data-pv=life]) .p-life,#fire:not([data-pv=if]) .p-if,#fire:not([data-pv=sum]) .p-sum{display:none!important}
  #fire .pgrid{margin-top:0}.pcol:not(:has(.p-if)){gap:0}#fire[data-pv=path] .pgrid,#fire[data-pv=life] .pgrid{display:none}#fire[data-pv=sum] .pgrid,#fire[data-pv=sum] .pcol{gap:0}
  .more{display:block}#fire:not(.exp) .sw small{display:none}
  .sw{min-height:60px}
@@ -210,6 +215,14 @@ main section:first-of-type,main section[data-tab]{border-top:0}
   <p class="vs" id="vRange"></p>
   <p class="vs" id="vNeed" style="margin-bottom:18px"></p>
   <div class="pcard hero2" id="hero2"></div>
+  <div class="pcard quick" id="quick"><div class="phead"><h3>Your inputs</h3><button type="button" class="qb" id="qUndo" hidden>Undo changes</button></div>
+    <div class="qg">
+      <div class="qi"><label for="q_retireAge">Retire at</label><div><button type="button" data-q="retireAge" data-by="-1" aria-label="Retire a year earlier">−</button><input id="q_retireAge" data-k="retireAge" type="number" inputmode="numeric" min="20" max="80"><button type="button" data-q="retireAge" data-by="1" aria-label="Retire a year later">+</button></div></div>
+      <div class="qi"><label for="q_sip">Invest a month (₹)</label><div><button type="button" data-q="sip" data-by="-5000" aria-label="Invest ₹5,000 less">−</button><input id="q_sip" data-k="sip" type="number" inputmode="numeric" min="0"><button type="button" data-q="sip" data-by="5000" aria-label="Invest ₹5,000 more">+</button></div></div>
+      <div class="qi"><label for="q_exp">Spend a month (₹)</label><div><button type="button" data-q="exp" data-by="-5000" aria-label="Spend ₹5,000 less">−</button><input id="q_exp" data-k="exp" type="number" inputmode="numeric" min="0"><button type="button" data-q="exp" data-by="5000" aria-label="Spend ₹5,000 more">+</button></div></div>
+      <div class="qi"><label for="q_step">Raise it yearly (%)</label><div><button type="button" data-q="step" data-by="-1" aria-label="Raise 1% less each year">−</button><input id="q_step" data-k="step" type="number" inputmode="decimal" min="0" max="50"><button type="button" data-q="step" data-by="1" aria-label="Raise 1% more each year">+</button></div></div>
+    </div>
+    <button type="button" class="qb" id="qAll">Age, returns, inflation and all other inputs</button></div>
   <div class="ptabs" role="group" aria-label="Parts of your plan"><button type="button" data-pv="path" aria-pressed="true">Path</button><button type="button" data-pv="life" aria-pressed="false">My life</button><button type="button" data-pv="if" aria-pressed="false">What if</button><button type="button" data-pv="sum" aria-pressed="false">Total</button></div>
   <style>
   .assume summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -219,8 +232,7 @@ main section:first-of-type,main section[data-tab]{border-top:0}
   .assume[open] summary::after{content:"Done"}
   .assume[open] summary{margin-bottom:14px}
   </style>
-  <div class="p-life" id="tilesBox"><div class="tprog"><b id="tileN"></b><div class="bar"><i id="tileBar"></i></div></div><div class="tiles" id="tiles"></div></div>
-  <details class="assume p-life" id="assume"><summary><b>Your numbers</b><span id="assumeSum"></span></summary>
+  <details class="assume p-life" id="assume"><summary><b>All your inputs</b><span id="assumeSum"></span></summary>
   <div class="fgrid">
     <label><span>Your age</span><input id="f_age" type="number" inputmode="decimal" min="16" max="80" step="1"></label>
     <label><span>Retire by age</span><input id="f_retire" type="number" inputmode="decimal" min="20" max="80" step="1"></label>
@@ -237,6 +249,7 @@ main section:first-of-type,main section[data-tab]{border-top:0}
   <p class="note" id="sampleNote">Age and monthly expenses are placeholders until you change them.</p>
   </details>
 
+  <div class="p-life" id="tilesBox"><div class="tprog"><b id="tileN"></b><div class="bar"><i id="tileBar"></i></div></div><div class="tiles" id="tiles"></div></div>
   <details class="assume life p-life" id="lifeBox" open><summary><b>Your life</b><span id="lifeSum"></span></summary>
     <p class="note lnote" style="margin:0 0 10px">Your FIRE number and path use these answers. Until you answer, tax on interest, a home and big expenses aren't counted, and hospital bills count in full.</p>
     <div id="sheet"><div class="shb"><div id="life"></div><div class="shf"><button type="button" id="shX">Close</button><button type="button" class="pri" id="shN">Next</button></div></div></div>
@@ -298,6 +311,36 @@ h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:34px 0
 .bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
 .m .w{font-size:14px;color:var(--mute)}
 </style>
+<style>
+.ig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px;align-items:start}.icol{display:grid;gap:12px}
+.dot2{display:inline-block;width:12px;height:12px;border-radius:3px}
+.hr{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}.hr .l1{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;font-size:15px}.hr .l1 b{font-weight:600}
+.hr .l2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hr .l2>:only-child{grid-column:1/-1}.hr p{margin:0;font-size:13px;color:var(--mute)}.hr p.bad{color:var(--down)}.hr p.good{color:var(--up)}
+.vs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.vs2 div{border:1px solid var(--line);border-radius:12px;padding:12px}.vs2 span{display:block;font-size:13px;color:var(--mute)}.vs2 b{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:26px;line-height:1.25}.vs2 .me{border-color:var(--gold)}.vs2 .me b{color:var(--gold)}
+.yb{display:flex;align-items:flex-end;gap:4px;height:120px;margin-top:22px}.yb div{flex:1;display:grid;gap:4px;justify-items:center;font-size:12px;color:var(--mute)}.yb i{display:flex;flex-direction:column;justify-content:flex-end;width:100%;max-width:44px;height:84px;background:var(--c2);border-radius:4px 4px 0 0;overflow:hidden}.yb i u{display:block;background:var(--c1);border-top:2px solid var(--panel)}
+.yb b{font-weight:600;color:var(--ink)}
+</style>
+<section id="invest" data-tab="invest">
+  <h2>Investment plan</h2>
+  <p class="lede">See how safe your money is, choose the mix you want, and see where each month's money would go. You choose the mix. This page doesn't recommend one.</p>
+  <div class="ig">
+    <div class="icol">
+      <div class="pcard"><h3>Your target mix</h3><p class="note" style="margin:4px 0 12px">Growth is shares, funds and NPS. Steady is everything else.</p>
+        <label class="sl"><div>Growth share<b id="ivMixV"></b></div><input type="range" id="ivMix" min="0" max="100" step="1"></label>
+        <label class="sl"><div>Get there over<b id="ivYrsV"></b></div><input type="range" id="ivYrs" min="1" max="15" step="1"></label>
+        <button type="button" class="sw" id="ivMove" aria-pressed="false"><i aria-hidden="true"></i><span><b>Also move money you already hold</b><small>For example, as FDs mature. Off means only new money changes the mix.</small></span></button>
+        <div class="vs2" id="ivVs"></div><p class="note" id="ivSay" style="margin:0"></p></div>
+      <div class="pcard"><h3>Where each month’s money goes</h3><div id="ivSplit"></div></div>
+      <div class="pcard"><h3>Checkpoints</h3><p class="note" style="margin:4px 0 8px">What you should have if markets behave as assumed. Planned expenses are already taken out. Compare with your History tab once a year.</p><div class="sk" id="ivChk"></div></div>
+    </div>
+    <div class="icol">
+      <div class="pcard"><h3>Safety check</h3><p class="note" style="margin:4px 0 10px">Bank deposits are insured up to ₹5 lakh per person in each bank, interest included. Bonds and society deposits aren’t.</p><div id="ivSafe"></div><div id="ivRows"></div></div>
+      <div class="pcard"><h3>Cash within reach</h3><div id="ivCash"></div></div>
+    </div>
+  </div>
+  <p class="note">These are calculations from your numbers, not financial advice. For what to buy or sell, speak to a SEBI-registered investment adviser.</p>
+</section>
+
 <section id="milestones" data-tab="goals">
   <h2>Milestones</h2>
   <p class="lede">Answer a few questions and the planner builds your milestones in the order a planner would tackle them: protection first, then an emergency fund, then your goals, then financial independence.</p>
@@ -331,6 +374,7 @@ h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:34px 0
 .lhead{font-size:13px;color:var(--mute);padding:0 0 6px;border-bottom:1px solid var(--line)}
 .row{padding:8px 0;border-bottom:1px solid var(--line)}
 .row label span{display:none}
+.au{grid-column:1/-1}.au[hidden]{display:none}.au>button{border:0;background:transparent;color:var(--gold);font-size:14px;font-weight:600;padding:4px 0;min-height:40px;text-align:start}.au .fgrid{margin:4px 0 8px}.au .fgrid label span{display:block}.au p{margin:0 0 8px;font-size:13px;color:var(--mute)}.au .res{display:grid;gap:6px;margin-bottom:8px}.au .res button{font-size:14px;text-align:start;padding:8px 12px}
 .row .ret{font-size:14px;text-align:end}
 .row .old input[type=date]{border-color:var(--gold)}
 .row .del{padding:0;width:44px;color:var(--mute)}
@@ -347,7 +391,7 @@ h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:34px 0
  .row .sn{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .row .sv{font-family:'Fraunces',serif;font-weight:600;font-size:17px;text-align:end}
  .row .sc{font-size:13px;color:var(--mute)}.row .sr{font-size:13px;text-align:end}
- .row:not(.open)>label,.row:not(.open)>.ret,.row:not(.open)>.del{display:none}
+ .row:not(.open)>label,.row:not(.open)>.ret,.row:not(.open)>.del,.row:not(.open)>.au{display:none}
  .row.open{padding-bottom:12px}
  .row.open .sum{border-bottom:1px solid var(--line);margin-bottom:6px}
 }
@@ -359,7 +403,7 @@ h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:34px 0
 </style>
 <section id="holdings" data-tab="holdings">
   <h2>Holdings</h2>
-  <p class="lede">Edit any figure and it saves straight away. Changing a current value stamps today's date; dates older than 90 days are outlined in gold.</p>
+  <p class="lede">Edit any figure and it saves straight away. Mutual funds and FDs can update themselves. Dates older than 90 days are outlined in gold.</p>
   <div class="lhead"><div>Holding</div><div>Category</div><div>Invested (₹)</div><div>Current (₹)</div><div style="text-align:end">Return</div><div>Updated</div><div></div></div>
   <div id="ledger"><div class="empty" id="ledgerEmpty">Loading holdings…</div></div>
   <div class="ltot" id="ltot"></div>
@@ -579,9 +623,10 @@ function run(c0,sip,months,f=base(),o={}){
     let a=o.stop!==undefined&&m>o.stop?0:add,cost=C.cost[m];
     if(f.job&&m>60&&m<=66){a=0;cost+=ex*C.I[m]}
     a-=C.less[m];if(a<0){cost-=a;a=0}
-    g=g*k+(f.newfd?0:a);b=b*rb+(f.newfd?a:0);
+    if(o.steer){const s=o.steer,w=m>=s.yrs*12?s.t:share+(s.t-share)*m/(s.yrs*12);g*=k;b*=rb;const ga=Math.max(0,Math.min(a,w*(g+b+a)-g));g+=ga;b+=a-ga;let mv=0;if(s.move){mv=Math.max(-g,Math.min(b,w*(g+b)-g));g+=mv;b-=mv}if(o.log)o.log.push([ga,a-ga,mv])}
+    else{g=g*k+(f.newfd?0:a);b=b*rb+(f.newfd?a:0)}
     if(f.crash&&m===216)g*=.6;
-    const d=Math.min(b,cost);b-=d;g=Math.max(0,g-(cost-d));out.push(g+b);
+    const d=Math.min(b,o.steer&&g+b>0?cost*b/(g+b):cost);b-=d;g=Math.max(0,g-(cost-d));out.push(g+b);if(o.mix)o.mix.push(g+b>0?g/(g+b):0);
   }
   return out;
 }
@@ -731,8 +776,17 @@ function renderStack(f,N,c0){
    <div class="r"><div><b>You need</b><span>${esc(cr(tot))}</span></div><div class="stk" style="width:${(tot/M*100).toFixed(1)}%">${P.map(p=>`<i title="${esc(p[0]+' '+cr(p[1]))}" style="flex:${p[1]};background:var(${p[2]})"></i>`).join('')}</div></div></div>
    <div class="sk">${P.map(p=>`<div><i style="background:var(${p[2]})"></i><span>${esc(p[0])}</span><b class="num">${esc(cr(p[1]))}</b></div>`).join('')}</div>`;
 }
+/* ---------- the four inputs people change most ---------- */
+let Q0=null;const QK=['retireAge','sip','exp','step'];
+function syncQuick(){for(const k of QK){const e=$('q_'+k);if(e!==document.activeElement&&e.value!==String(S[k]))e.value=S[k]}$('qUndo').hidden=!Q0||Object.keys(Q0).every(k=>Q0[k]===S[k])}
+function setInput(k,v){if(readOnly||!settingsReady)return;const mn=k==='retireAge'?20:0,mx=k==='retireAge'?80:k==='step'?50:1e9;S[k]=Math.max(mn,Math.min(mx,n(v)));if(k==='exp')S.touched=true;fillSettings();renderAll();queueSettings()}
+$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){setInput(b.dataset.q,n(S[b.dataset.q])+Number(b.dataset.by));return}
+  if(e.target.closest('#qUndo')){Object.assign(S,Q0);fillSettings();renderAll();queueSettings();return}
+  if(e.target.closest('#qAll')){if(phone())setPv('life');$('assume').open=true;$('assume').scrollIntoView({block:'start'})}});
+$('quick').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){if(e.target.value===''){e.target.value=S[k];return}setInput(k,e.target.value);e.target.value=S[k]}});
 let rangeT=null,rangeKey='';
 function renderPlan(c0,N){
+  syncQuick();
   const f={...base(),...LV},age0=n(S.age),A=y=>Math.round(age0+y),nice=m=>(age0+m/12).toFixed(1).replace('.0',''),t0=T0(f),sip=sipOf(f),{a,fire}=simulate(c0,f);
   const real=(v,m)=>v/Math.pow(1+n(S.infl)/100,m/12),need=N?sipFor(c0,N,target(N,f),f):null,enough=need!==null&&need<=sip,short=N?real(target(N,f)-a[N],N):0,past='past '+A(CAP/12);
   const has=H.size>0;lastHero={fire,need,sip,N,age0};
@@ -878,7 +932,7 @@ function renderTotals(){
   const t=totals(visible());
   $('ltot').innerHTML=`<span>Invested<b class="num">${esc(inr(t.inv))}</b></span><span>Current<b class="num">${esc(inr(t.cur))}</b></span><span>Gain<b class="num ${t.gain>=0?'up':'down'}">${esc(inr(t.gain))}</b></span>`;
 }
-function renderAll(){renderTop();renderFire();renderAlloc();renderTotals();renderHist();renderCards()}
+function renderAll(){renderTop();renderFire();renderAlloc();renderTotals();renderHist();renderCards();renderInvest()}
 
 /* ---------- ledger rows (patched in place) ---------- */
 const opts=(list,v)=>list.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('');
@@ -890,7 +944,7 @@ function makeRow(id){
 <label><span>Current (₹)</span><input data-f="current" type="number" inputmode="decimal" step="any" aria-label="Current value"></label>
 <div class="ret num"></div>
 <label class="dt"><span>Updated</span><input data-f="asOf" type="date" aria-label="Last updated"></label>
-<button type="button" class="del" aria-label="Delete holding">✕</button>`;
+<button type="button" class="del" aria-label="Delete holding">✕</button><div class="au" hidden></div>`;
   rows.set(id,d);return d;
 }
 function fillRow(id){
@@ -904,6 +958,7 @@ function fillRow(id){
   d.querySelector('.sn').textContent=h.name||'Untitled';d.querySelector('.sv').textContent=cr(n(h.current));
   d.querySelector('.sc').textContent=(h.category||'Other')+' · '+(ageDays(h.asOf)>90?'old: ':'')+fmtDate(h.asOf);
   const sr=d.querySelector('.sr');sr.textContent=r.textContent;sr.className='sr num '+(g>=0?'up':'down');
+  fillAuto(id);
   if(readOnly)d.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
 }
 function save(id,patch){
@@ -911,6 +966,43 @@ function save(id,patch){
   status('Saving…');
   chains[id]=(chains[id]||Promise.resolve()).then(()=>db.doc('holdings/'+id).update(patch)).then(()=>status('All changes saved')).catch(onWriteErr);
 }
+/* ---------- automatic values ----------
+   Funds: units x the latest published price (NAV) from mfapi.in. FDs: invested amount grown at the rate, compounded quarterly. */
+function autoValue(h){
+  if(h.category==='Mutual Funds')return h.mfCode&&n(h.units)>0&&n(h.nav)>0?Math.round(n(h.units)*n(h.nav)):null;
+  if(h.category==='Fixed Deposit'&&n(h.rate)>0&&h.start&&n(h.invested)>0){const to=h.end&&h.end<today()?h.end:today(),y=(new Date(to)-new Date(h.start))/31557600000;return y<0?null:Math.round(n(h.invested)*Math.pow(1+n(h.rate)/400,4*y))}
+  return null;
+}
+const auOpen=new Set();
+function fillAuto(id){
+  const h=H.get(id),box=rows.get(id)?.querySelector('.au');if(!h||!box)return;const mf=h.category==='Mutual Funds',fd=h.category==='Fixed Deposit';box.hidden=!(mf||fd);if(box.hidden){box.dataset.sig='';box.innerHTML='';return}
+  const on=autoValue(h)!==null,op=auOpen.has(id),sig=[h.category,op,h.mfCode||''].join();
+  if(box.dataset.sig!==sig){box.dataset.sig=sig;box.innerHTML='<button type="button" class="auT" aria-expanded="'+op+'"></button>'+(!op?'':mf?`<div class="fgrid"><label><span>Fund name</span><input type="text" class="auQ" placeholder="Type part of the name"></label><label><span>Units you hold</span><input data-f="units" type="number" inputmode="decimal" step="any" min="0"></label></div><button type="button" class="auS">Search funds</button><div class="res"></div><p class="auN"></p>`:`<div class="fgrid"><label><span>Interest rate (%)</span><input data-f="rate" type="number" inputmode="decimal" step="any" min="0"></label><label><span>Start date</span><input data-f="start" type="date"></label><label><span>Maturity date (optional)</span><input data-f="end" type="date"></label></div><p class="auN"></p>`);
+    box.querySelectorAll('[data-f]').forEach(e=>{e.value=h[e.dataset.f]||''});const q=box.querySelector('.auQ');if(q)q.value=h.mfName||''}
+  box.querySelector('.auT').textContent='Update automatically: '+(on?'on':'off')+(op?' ▴':' ▾');
+  const p=box.querySelector('.auN');if(p)p.textContent=mf?(on?n(h.units)+' units at ₹'+n(h.nav)+', price of '+fmtDate(h.navDate)+'. If you hold several funds, add each as its own holding.':h.mfCode?'Fund chosen. Now enter your units, shown in your fund app or statement.':'Search and pick your exact fund, then enter your units.'):(on?'Worked out from your invested amount, with interest added every quarter. It stops at maturity.':'Enter the rate and start date. This suits FDs that add interest to the deposit, not ones that pay it out.');
+}
+const mfGet=u=>fetch('https://api.mfapi.in/mf/'+u,{referrerPolicy:'no-referrer'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+async function mfPrice(code){const j=await mfGet(encodeURIComponent(code)+'/latest'),d=j.data&&j.data[0];if(!d||!(n(d.nav)>0)||!/^\d{2}-\d{2}-\d{4}$/.test(d.date))throw 0;return{nav:n(d.nav),navDate:d.date.split('-').reverse().join('-')}}
+function applyAuto(id,extra){const h={...H.get(id),...extra},v=autoValue(h),patch={...extra};if(v!==null){patch.current=v;patch.asOf=h.category==='Mutual Funds'?h.navDate:today()}H.set(id,{...h,...patch});fillRow(id);renderAll();save(id,patch)}
+$('ledger').addEventListener('click',async e=>{
+  const row=e.target.closest('.row'),id=row&&row.dataset.id;if(!id||readOnly)return;
+  if(e.target.closest('.auT')){auOpen.has(id)?auOpen.delete(id):auOpen.add(id);fillAuto(id);rows.get(id).querySelector('.auT').focus();return}
+  const res=row.querySelector('.res');
+  if(e.target.closest('.auS')){const q=row.querySelector('.auQ').value.trim();if(q.length<3){res.textContent='Type at least 3 letters.';return}res.textContent='Searching…';
+    try{const L=(await mfGet('search?q='+encodeURIComponent(q))).slice(0,12);res.innerHTML=L.length?L.map(x=>`<button type="button" class="auP" data-code="${esc(x.schemeCode)}">${esc(x.schemeName)}</button>`).join(''):'No fund found. Try fewer words.'}catch(_){res.textContent='Fund prices can’t be reached right now. Try again later.'}return}
+  const b=e.target.closest('.auP');if(b){const nm=b.textContent;res.textContent='Getting the latest price…';try{const p=await mfPrice(b.dataset.code);applyAuto(id,{mfCode:b.dataset.code,mfName:nm,...p})}catch(_){res.textContent='The price for that fund can’t be reached right now. Try again later.'}}
+});
+/* Once per visit, and again if the app is reopened on another day. */
+let autoDay='';
+async function autoUpdate(){
+  if(!db||readOnly||!settingsReady||!H.size||autoDay===today())return;autoDay=today();
+  for(const[id,h]of [...H]){
+    if(h.category==='Fixed Deposit'){const v=autoValue(h);if(v!==null&&v!==n(h.current))applyAuto(id,{})}
+    else if(h.category==='Mutual Funds'&&h.mfCode&&n(h.units)>0)try{const p=await mfPrice(h.mfCode);const now=H.get(id);if(now&&(p.navDate!==now.navDate||p.nav!==n(now.nav)))applyAuto(id,p)}catch(_){}
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoUpdate()});
 function onWriteErr(e){
   if(e&&e.code==='invalid_argument'){readOnly=true;status('View only: you can see this ledger but not change it.');rows.forEach((_,id)=>fillRow(id));$('addBtn').disabled=true;$('snapBtn').disabled=true}
   else if(e&&e.code==='quota_exceeded')status('Storage is full, so this change was not saved.');
@@ -919,9 +1011,10 @@ function onWriteErr(e){
 $('ledger').addEventListener('change',e=>{
   const el=e.target,f=el.dataset.f,d=el.closest('.row');if(!f||!d)return;
   const id=d.dataset.id,h={...H.get(id)};let v=el.value;
-  if(f==='invested'||f==='current')v=n(v);
+  if(['invested','current','units','rate'].includes(f))v=n(v);
   const patch={[f]:v};h[f]=v;
   if(f==='current'){patch.asOf=today();h.asOf=patch.asOf}
+  if(['rate','start','end','units','invested','category'].includes(f)){const v2=autoValue(h);if(v2!==null){patch.current=h.current=v2;patch.asOf=h.asOf=h.category==='Mutual Funds'&&h.navDate?h.navDate:today()}}
   H.set(id,h);fillRow(id);renderAll();save(id,patch);
 });
 $('ledger').addEventListener('click',e=>{
@@ -1223,13 +1316,61 @@ $('wizNext').addEventListener('click',async()=>{
   b.disabled=false;b.textContent='Save my plan';
 });
 
+/* ---------- investment plan ---------- */
+const INS=5e5,HELD=[['','Not sure yet'],['bank','One bank'],['multi','Several banks'],['coop','Cooperative society'],['nbfc','Company or NBFC'],['bond','Bonds'],['gold','Gold or silver']];
+const ASK=['Fixed Deposit','Salary / Business Balance','Cash / Savings','Other','P2P / Other'];
+const heldOf=h=>h.held!==undefined?h.held:/^Debt|^Bonds/.test(h.category)?'bond':h.category==='Gold'?'gold':h.category==='Salary / Business Balance'||h.category==='Cash / Savings'?'bank':/bond/i.test(h.name)?'bond':/gold|silver/i.test(h.name)?'gold':/\bbank\b/i.test(h.name)?'bank':'';
+const iv=()=>({mix:Math.round(growShare()*100),yrs:5,move:false,...(S.invest||{})});
+function safety(){
+  const banks=new Map(),r={ok:0,over:0,none:0,un:0,mkt:0},per=new Map();
+  for(const[id,h]of H){const v=n(h.current),k=heldOf(h);if(v<=0||h.category==='Receivable'||h.category==='Real Estate')continue;
+    if(GROW.includes(h.category)||h.category==='EPF / PF'||k==='gold'){r.mkt+=v;continue}
+    if(k==='bank'){const key=(h.account||'Self')+'|'+(String(h.bank||'').trim().toLowerCase()||id);if(!banks.has(key))banks.set(key,[]);banks.get(key).push([id,v])}
+    else if(k==='multi'){const top=n(h.topBank);if(top>0){const o=Math.max(0,Math.min(v,top)-INS);r.over+=o;r.ok+=v-o;per.set(id,{over:o})}else{r.un+=v;per.set(id,{ask:1})}}
+    else if(k==='')r.un+=v;else r.none+=v}
+  for(const L of banks.values()){const s=L.reduce((a,x)=>a+x[1],0),o=Math.max(0,s-INS);r.over+=o;r.ok+=s-o;for(const[id]of L)per.set(id,{over:o,many:L.length>1})}
+  return{r,per};
+}
+function renderInvest(){
+  if(document.body.dataset.view!=='invest')return;CTX.clear();
+  const V=iv(),c0=corpus(),gs=growShare(),age=n(S.age),f=base(),sip=sipOf(f),big=h=>h===null?Math.round(age+CAP/12)+'+':String(Math.round(age+h/12));
+  const e1=$('ivMix'),e2=$('ivYrs');if(e1!==document.activeElement)e1.value=V.mix;if(e2!==document.activeElement)e2.value=V.yrs;
+  $('ivMixV').textContent=V.mix+'% (now '+Math.round(gs*100)+'%)';$('ivYrsV').textContent=V.yrs+(V.yrs===1?' year':' years');$('ivMove').setAttribute('aria-pressed',V.move);
+  const st={t:V.mix===Math.round(gs*100)?gs:V.mix/100,yrs:V.yrs,move:V.move},log=[],mix=[],on=!!S.invest,a=run(c0,sip,CAP,f,on?{steer:st,log,mix}:{mix}),kmix=[],keep=run(c0,sip,CAP,f,{mix:kmix}),N=mN();if(!on)for(let m=0;m<12;m++)log.push([f.newfd?0:sip,f.newfd?sip:0,0]);
+  const hit=hitAt(a,f),h0=hitAt(keep,f),loss=x=>cr(c0*x*.4);
+  $('ivVs').innerHTML=`<div><span>Your FIRE plan now</span><b>${big(h0)}</b><span>retirement age</span><span>All new money goes to ${f.newfd?'steady':'growth'}</span></div><div class="me"><span>With your target</span><b>${on?big(hit):'?'}</b><span>${on?'retirement age':'Drag the slider to see'}</span>${on?`<span>A 40% fall in shares would cost ${loss(V.mix/100)} of today’s savings</span>`:''}</div>`;
+  const got=mix[Math.min(CAP,V.yrs*12)-1]||0,diff=Math.round(V.mix-got*100);
+  $('ivSay').textContent=!on?'Today a 40% fall in shares would cost you '+loss(gs)+'. On this plan, growth rises to about '+Math.round((kmix[N-1]||gs)*100)+'% of your money by '+n(S.retireAge)+', so a fall would hurt more later.':Math.abs(diff)>1?'New money alone gets you to about '+Math.round(got*100)+'% growth in '+V.yrs+(V.yrs===1?' year':' years')+', not '+V.mix+'%. Take longer, or switch on moving money you already hold.':V.mix/100>gs+.01?'This holds growth at '+V.mix+'% for good. Your FIRE plan lets it climb to about '+Math.round((kmix[N-1]||gs)*100)+'% by '+n(S.retireAge)+', which grows faster but falls harder in a bad year.':V.mix/100<gs-.01?'A lower growth share falls less in a bad year, but usually grows slower.':'This is the mix you hold today.';
+  const yr=log.slice(0,12),G=yr.reduce((q,x)=>q+x[0],0)/12,B=yr.reduce((q,x)=>q+x[1],0)/12,M=yr.reduce((q,x)=>q+x[2],0),T=G+B||1;
+  const ys=[0,1,2,3,4,5,7,10,15].filter(y=>y<=(on?Math.max(5,V.yrs):10)&&(y!==4||V.yrs<10&&on)),at=y=>y?mix[y*12-1]:gs;
+  $('ivSplit').innerHTML=`<div class="stk" style="margin-top:12px"><i style="flex:${G||.001};background:var(--c1)"></i><i style="flex:${B||.001};background:var(--c2)"></i></div><div class="sk"><div><i style="background:var(--c1)"></i><span>Growth</span><b class="num">${esc(inr(Math.round(G/100)*100))}</b></div><div><i style="background:var(--c2)"></i><span>Steady</span><b class="num">${esc(inr(Math.round(B/100)*100))}</b></div></div>
+   <p class="note" style="margin:0">Monthly average for the first year, from the ${esc(inr(sip))} you invest.${V.move&&Math.abs(M)>1000?' You’d also move about '+esc(cr(Math.abs(M)))+' from '+(M>0?'steady to growth':'growth to steady')+' in that year. Check tax and early-exit charges first.':''}</p>
+   <div class="yb" role="img" aria-label="Growth share by year: ${ys.map(y=>'year '+y+' '+Math.round(at(y)*100)+'%').join(', ')}">${ys.map(y=>`<div><b>${Math.round(at(y)*100)}%</b><i><u style="height:${(at(y)*100).toFixed(1)}%"></u></i>${y?'Yr '+y:'Now'}</div>`).join('')}</div>`;
+  $('ivChk').innerHTML=[1,3,5].map(y=>`<div><i style="background:var(--gold)"></i><span>${new Date(yNow()+y,new Date().getMonth(),1).toLocaleDateString('en-IN',{month:'short',year:'numeric'})}</span><b class="num">${esc(cr(a[y*12]))}</b></div>`).join('');
+  /* safety */
+  const{r,per}=safety(),P=[['Insured by DICGC',r.ok,'--up'],['Above the ₹5 lakh limit',r.over,'--down'],['No deposit insurance',r.none,'--c1'],['Not checked yet',r.un,'--mute'],['Not a deposit: funds, NPS, EPF, gold',r.mkt,'--c2']].filter(q=>q[1]>0);
+  $('ivSafe').innerHTML=P.length?`<div class="stk">${P.map(q=>`<i title="${esc(q[0]+' '+cr(q[1]))}" style="flex:${q[1]};background:var(${q[2]})"></i>`).join('')}</div><div class="sk">${P.map(q=>`<div><i style="background:var(${q[2]})"></i><span>${esc(q[0])}</span><b class="num">${esc(cr(q[1]))}</b></div>`).join('')}</div>`:'<p class="note">Add holdings to check them.</p>';
+  const box=$('ivRows');if(!(box.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')){
+    const fk=box.contains(document.activeElement)?document.activeElement.dataset.id:null;
+    box.innerHTML=[...H].filter(([,h])=>ASK.includes(h.category)&&n(h.current)>0).sort((x,y)=>n(y[1].current)-n(x[1].current)).map(([id,h])=>{const k=heldOf(h),q=per.get(id)||{},v=n(h.current);
+      const m=k==='bank'?(q.over>0?[cr(q.over)+' is above the limit'+(q.many?' across your deposits at this bank':'')+'.','bad']:['Within the limit.','good']):k==='multi'?(q.ask?['Enter the most you hold in any one bank.','']:q.over>0?['About '+cr(q.over)+' is above the limit.','bad']:['Within the limit, if each is an RBI-licensed bank.','good']):k==='coop'?['No DICGC cover. A cooperative bank is different: it has an RBI licence and is covered.','bad']:k==='nbfc'?['No DICGC cover. Check the credit rating.','bad']:k==='bond'?['No deposit insurance. Check the issuer’s credit rating.','']:k==='gold'?['Not a deposit. Its price moves with the market.','']:['Check your receipt or app for who holds it.',''];
+      return `<div class="hr"><div class="l1"><b>${esc(h.name||'Untitled')}</b><span class="num">${esc(cr(v))}</span></div><div class="l2"><select data-id="${esc(id)}" data-h="held" aria-label="Who holds ${esc(h.name||'this')}">${optd(k,HELD)}</select>${k==='bank'?`<input type="text" data-id="${esc(id)}" data-h="bank" placeholder="Bank name" aria-label="Bank name" value="${esc(h.bank||'')}">`:k==='multi'?`<input type="number" inputmode="decimal" min="0" data-id="${esc(id)}" data-h="topBank" placeholder="Most in one bank (₹)" aria-label="Most in one bank" value="${esc(h.topBank||'')}">`:''}</div><p class="${m[1]}">${esc(m[0])}</p></div>`}).join('');
+    if(readOnly)box.querySelectorAll('input,select').forEach(e=>e.disabled=true);if(fk)box.querySelector(`select[data-id="${CSS.escape(fk)}"]`)?.focus({preventScroll:true})}
+  /* cash */
+  let cash=0,fd=0;for(const[,h]of H){if(['Salary / Business Balance','Cash / Savings'].includes(h.category))cash+=n(h.current);if(h.category==='Fixed Deposit')fd+=n(h.current)}
+  const mo=n(S.exp)?cash/n(S.exp):0;$('ivCash').innerHTML=`<div class="meter" style="margin-top:10px"><div><b>${mo.toFixed(1)} months of expenses</b><span>${esc(cr(cash))} in accounts</span></div><div class="bar"><i style="width:${Math.min(100,mo/12*100).toFixed(1)}%"></i></div></div><p class="note">The bar is full at 12 months. Many planners suggest about 6.${fd?' FDs you can break early ('+esc(cr(fd))+' in total) could add to this.':''}</p>`;
+}
+const ivSet=o=>{S.invest={...iv(),...o};queueSettings();renderInvest()};
+$('ivMix').addEventListener('input',e=>ivSet({mix:+e.target.value}));$('ivYrs').addEventListener('input',e=>ivSet({yrs:+e.target.value}));$('ivMove').addEventListener('click',()=>ivSet({move:!iv().move}));
+$('ivRows').addEventListener('change',e=>{const id=e.target.dataset.id,k=e.target.dataset.h;if(!id||readOnly)return;const v=k==='topBank'?n(e.target.value):e.target.value;H.set(id,{...H.get(id),[k]:v});save(id,{[k]:v});if(e.target.tagName==='INPUT')e.target.blur();renderInvest()});
+
 fillSettings();renderAll();
 
 /* ---------- tabs ---------- */
-const VIEWS=['home','plan','goals','holdings','history'];
+const VIEWS=['home','plan','invest','goals','holdings','history'];
 function show(v){if(!VIEWS.includes(v))v='home';document.body.dataset.view=v;
   document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
-  window.scrollTo(0,0);requestAnimationFrame(()=>{renderFire();renderHist()})}
+  window.scrollTo(0,0);requestAnimationFrame(()=>{renderFire();renderHist();renderInvest()})}
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('a[data-v]');if(!t)return;e.preventDefault();show(t.dataset.v);try{history.replaceState(null,'','#'+t.dataset.v)}catch(_){}});
 show(location.hash.slice(1));
@@ -1295,8 +1436,8 @@ function showLogin(msg){$('login').classList.add('on');$('loginMsg').textContent
 function startData(uid){
   db=makeDb(uid);$('login').classList.remove('on');$('signOut').hidden=false;
   let got=false;const timer=setTimeout(()=>{if(!got)status("Can't reach your database yet. Check your connection.")},10000);
-  db.collection('holdings').onSnapshot(snap=>{applyHoldings(snap);if(!got){got=true;clearTimeout(timer);status('All changes saved')}},e=>{clearTimeout(timer);status('Your holdings could not be loaded: '+e.message)});
-  db.doc('settings/fire').onSnapshot(snap=>{if(snap.exists)S={...DEF,...snap.data()};settingsReady=true;fillSettings();renderAll()},()=>{});
+  db.collection('holdings').onSnapshot(snap=>{applyHoldings(snap);autoUpdate();if(!got){got=true;clearTimeout(timer);status('All changes saved')}},e=>{clearTimeout(timer);status('Your holdings could not be loaded: '+e.message)});
+  db.doc('settings/fire').onSnapshot(snap=>{if(snap.exists)S={...DEF,...snap.data()};settingsReady=true;if(!Q0)Q0=Object.fromEntries(Object.values(FIELDS).map(k=>[k,S[k]]));fillSettings();renderAll();autoUpdate()},()=>{});
   db.collection('milestones').onSnapshot(snap=>{const seen=new Set();for(const d of snap.docs){seen.add(d.id);const m={...d.data()};const c=cards.get(d.id),ae=document.activeElement;if(c&&c.contains(ae)&&ae.dataset.f&&MSD.has(d.id))m[ae.dataset.f]=MSD.get(d.id)[ae.dataset.f];MSD.set(d.id,m)}for(const id of [...MSD.keys()])if(!seen.has(id))MSD.delete(id);$('cardsEmpty').textContent='No milestones yet. Start with "Plan my milestones".';renderAll()},()=>{});
   db.collection('snapshots').onSnapshot(snap=>{SNAPS=snap.docs.map(d=>d.data()).filter(p=>p&&typeof p.date==='string');renderHist()},()=>{});
 }
