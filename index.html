@@ -59,7 +59,7 @@ label span{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 <header class="wrap">
   <div class="top">
     <h1>Wealth <em>Ledger</em></h1>
-    <button type="button" id="signOut" hidden>Sign out</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="lockBtn" hidden>Fingerprint lock: off</button><button type="button" id="signOut" hidden>Sign out</button></div>
   </div>
   <div id="status">Connecting to your saved data…</div>
   <div class="hero" data-tab="home">
@@ -356,6 +356,24 @@ h3.sub{font-family:'Fraunces',serif;font-weight:600;font-size:21px;margin:34px 0
     <p id="loginMsg"></p>
   </form>
 </div>
+<style>
+#lock{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;text-align:center}
+#lock.on{display:flex}
+#lock .in{width:min(360px,100%);display:grid;gap:16px;justify-items:center}
+#lock h2{font-size:38px}#lock h2 em{font-style:normal;color:var(--gold)}
+#lock svg{width:72px;height:72px;color:var(--gold)}
+#lock .pri{width:100%}
+#lockMsg{font-size:14px;color:var(--mute);min-height:1.5em;margin:0}
+#lockPw{background:none;border:0;color:var(--mute);text-decoration:underline}
+</style>
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lockT"><div class="in">
+  <h2 id="lockT">Wealth <em>Ledger</em></h2>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11v3a8 8 0 0 1-1.5 4.7M8.5 9.5A4 4 0 0 1 16 11v2c0 2-.4 4-1.2 5.7M5 15.5c.6-1.4 1-2.9 1-4.5a6 6 0 0 1 9.6-4.8M18 9.5c.3.5.5 1 .5 1.5v2c0 1.6-.2 3.1-.6 4.5M9 13v-2a3 3 0 0 1 .2-1"/></svg>
+  <p style="margin:0">Locked. Use your fingerprint or face to open.</p>
+  <button type="button" class="pri" id="lockGo">Unlock</button>
+  <p id="lockMsg"></p>
+  <button type="button" id="lockPw">Use password instead</button>
+</div></div>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -845,6 +863,42 @@ function makeDb(uid){
   return{doc:p=>{const[c,id]=p.split('/');return ref(c,id)},
     collection:c=>({doc:id=>ref(c,id||newId()),onSnapshot:(cb,e)=>sub(c,()=>cb({docs:[...M(c)].map(([id,d])=>snap(id,d)),metadata:{fromCache:false}}),e)})};
 }
+/* ---------- fingerprint / face lock (WebAuthn, this device only) ---------- */
+const LK='wl_lock_cred';
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=x=>Uint8Array.from(atob(x.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
+const lsSet=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
+let me={id:'',email:''},hiddenAt=0,unlocking=false;
+async function bioOk(){try{return !!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(_){return false}}
+function lockLabel(){$('lockBtn').textContent='Fingerprint lock: '+(lsGet(LK)?'on':'off')}
+async function unlock(){
+  if(unlocking)return;unlocking=true;$('lockMsg').textContent='';
+  try{const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:'public-key',id:unb64(lsGet(LK)),transports:['internal']}],userVerification:'required',timeout:60000}});
+    if(a){$('lock').classList.remove('on');hiddenAt=0}}
+  catch(e){$('lockMsg').textContent=e&&e.name==='NotAllowedError'?'Not unlocked. Tap Unlock to try again.':'Could not unlock: '+(e&&e.message||e)}
+  unlocking=false;
+}
+function lockNow(){if(!lsGet(LK))return;$('lock').classList.add('on');setTimeout(unlock,300)}
+$('lockGo').addEventListener('click',unlock);
+$('lockPw').addEventListener('click',async()=>{try{await sb.auth.signOut()}catch(_){}location.reload()});
+let lockArm=0;
+$('lockBtn').addEventListener('click',async()=>{
+  const b=$('lockBtn');
+  if(lsGet(LK)){if(Date.now()-lockArm>3000){lockArm=Date.now();b.textContent='Tap again to turn off';setTimeout(lockLabel,3000);return}
+    lsSet(LK,null);lockLabel();status('Fingerprint lock turned off on this device');return}
+  try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Wealth Ledger'},
+      user:{id:new TextEncoder().encode(me.id||'me').slice(0,64),name:me.email||'Wealth Ledger',displayName:me.email||'Wealth Ledger'},
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+      authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
+    lsSet(LK,b64(c.rawId));lockLabel();status('Fingerprint lock is on. The app will ask for it when you open it.')}
+  catch(e){status(e&&e.name==='NotAllowedError'?'Fingerprint lock was not turned on.':'Fingerprint lock is not available here: '+(e&&e.message||e))}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!$('lock').classList.contains('on'))hiddenAt=Date.now()}else if(lsGet(LK)&&hiddenAt&&Date.now()-hiddenAt>60000)lockNow()});
+async function afterSignIn(user,fromSaved){me={id:user.id,email:user.email||''};
+  if(await bioOk()){$('lockBtn').hidden=false;lockLabel()}
+  if(fromSaved)lockNow()}
+
 function showLogin(msg){$('login').classList.add('on');$('loginMsg').textContent=msg||'';setTimeout(()=>$('lg_email').focus(),50)}
 function startData(uid){
   db=makeDb(uid);$('login').classList.remove('on');$('signOut').hidden=false;
@@ -858,14 +912,14 @@ $('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();const b=$('lg_btn');b.disabled=true;$('loginMsg').textContent='Signing in…';
   const{data,error}=await sb.auth.signInWithPassword({email:$('lg_email').value.trim(),password:$('lg_pw').value});
   b.disabled=false;if(error){$('loginMsg').textContent='Sign-in failed: '+error.message;return}
-  $('lg_pw').value='';startData(data.user.id);
+  $('lg_pw').value='';startData(data.user.id);afterSignIn(data.user,false);
 });
 $('signOut').addEventListener('click',async()=>{await sb.auth.signOut();location.reload()});
 (async()=>{
   if(!window.supabase||!CFG.url||/YOUR_/.test(CFG.url+CFG.anonKey)){status('Setup needed: add your Supabase URL and key to config.js.');showLogin('Setup needed: add your Supabase project URL and anon key to config.js, then reload.');$('lg_btn').disabled=true;return}
   sb=window.supabase.createClient(CFG.url,CFG.anonKey,{auth:{persistSession:true,autoRefreshToken:true}});
   const{data:{session}}=await sb.auth.getSession();
-  if(session)startData(session.user.id);else{status('Sign in to see your ledger.');showLogin()}
+  if(session){startData(session.user.id);afterSignIn(session.user,true)}else{status('Sign in to see your ledger.');showLogin()}
 })();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
